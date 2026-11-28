@@ -74,3 +74,4 @@ chizma/dosmatov.jpg: https://commons.wikimedia.org/wiki/File:Hasanboy_1.jpg — 
 chizma/chusovitina.jpg: https://commons.wikimedia.org/wiki/File:Oksana_Chusovitina_Portrait.jpg — CC BY 4.0
 chizma/jalolov.jpg: https://commons.wikimedia.org/wiki/File:Baxodir_Jalolov.jpg — CC BY 4.0
 chizma/gagarin.jpg: https://commons.wikimedia.org/wiki/File:Yuri_Gagarin_with_awards_%28cropped%29_2.jpg — CC BY 4.0
+chizma/bolt.jpg: https://commons.wikimedia.org/wiki/File:Usain_Bolt_smiling_Berlin_2009.JPG — GNU FDL (qayta ishlangan nusxa ham shu litsenziya ostida)

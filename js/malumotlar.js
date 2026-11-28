@@ -422,7 +422,7 @@ const MUALLIFLAR = {
   },
   "Useyn Bolt": {
     ism_ru: "Усэйн Болт", ism_en: "Usain Bolt",
-    davr: 21, kasb: "Sportchi", yurt: "Yamayka", yillar: "1986-yilda tug'ilgan", rasm: null,
+    davr: 21, kasb: "Sportchi", yurt: "Yamayka", yillar: "1986-yilda tug'ilgan", rasm: "rasmlar/chizma/bolt.jpg",
     bio: "Yamaykalik yengil atlet, sakkiz karra olimpiya chempioni, 100 va 200 metrga yugurishda jahon rekordchisi.",
     bio_ru: "Ямайский легкоатлет, восьмикратный олимпийский чемпион, рекордсмен мира на 100 и 200 метров.",
     bio_en: "Jamaican sprinter, eight-time Olympic champion and world record holder in the 100 m and 200 m.",
