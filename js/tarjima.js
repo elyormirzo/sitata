@@ -1009,7 +1009,16 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Hozircha boshqa hech kim yo'q. «Raqib qidirish»ni bosing — kimdir kirib qidirishni boshlashi bilan duel o'zi boshlanadi.": "Пока больше никого нет. Нажмите «Найти соперника» — дуэль начнётся, как только кто-то тоже начнёт поиск.",
   "onlayn": "онлайн",
   "Saytda onlayn": "Сейчас на сайте",
-  "Saytda hozir onlayn: {n}": "Сейчас на сайте: {n}"
+  "Saytda hozir onlayn: {n}": "Сейчас на сайте: {n}",
+  "Sportchi": "Спортсмен",
+  "Aktyor": "Актёр",
+  "Tadbirkor": "Предприниматель",
+  "Raqqosa": "Танцовщица",
+  "Kosmonavt": "Космонавт",
+  "Kanada": "Канада",
+  "Gonkong": "Гонконг",
+  "Hindiston": "Индия",
+  "Yamayka": "Ямайка"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2012,5 +2021,14 @@ Object.assign(TARJIMA.en, Object.assign({
   "Hozircha boshqa hech kim yo'q. «Raqib qidirish»ni bosing — kimdir kirib qidirishni boshlashi bilan duel o'zi boshlanadi.": "Nobody else is here yet. Tap «Find an opponent» — the duel starts as soon as someone else searches too.",
   "onlayn": "online",
   "Saytda onlayn": "Online on the site",
-  "Saytda hozir onlayn: {n}": "Online on the site now: {n}"
+  "Saytda hozir onlayn: {n}": "Online on the site now: {n}",
+  "Sportchi": "Athlete",
+  "Aktyor": "Actor",
+  "Tadbirkor": "Entrepreneur",
+  "Raqqosa": "Dancer",
+  "Kosmonavt": "Astronaut",
+  "Kanada": "Canada",
+  "Gonkong": "Hong Kong",
+  "Hindiston": "India",
+  "Yamayka": "Jamaica"
 }, TARJIMA.en));
