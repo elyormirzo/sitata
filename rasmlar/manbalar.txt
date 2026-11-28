@@ -86,3 +86,5 @@ chizma/teddi.jpg: https://commons.wikimedia.org/wiki/File:Theodore_Roosevelt_by_
 chizma/napoleon.jpg: https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg — jamoat mulki (public domain)
 chizma/obama.jpg: https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg — jamoat mulki (public domain, Oq uy rasmiy surati)
 chizma/otaturk.jpg: https://commons.wikimedia.org/wiki/File:Ataturk1930s.jpg — jamoat mulki (public domain, Turkiya)
+chizma/vangog.jpg: https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_%28454045%29.jpg — jamoat mulki (public domain)
+chizma/tetcher.jpg: https://commons.wikimedia.org/wiki/File:Margaret_Thatcher_stock_portrait_%28cropped%29.jpg — CC0

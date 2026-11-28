@@ -457,7 +457,7 @@ const MUALLIFLAR = {
   },
   "Vinsent van Gog": {
     ism_ru: "Винсент ван Гог", ism_en: "Vincent van Gogh",
-    davr: 19, kasb: "Rassom", yurt: "Niderlandiya", yillar: "1853–1890", rasm: null,
+    davr: 19, kasb: "Rassom", yurt: "Niderlandiya", yillar: "1853–1890", rasm: "rasmlar/chizma/vangog.jpg",
     bio: "Niderlandiyalik rassom, postimpressionizm vakili. Hayotligida tan olinmagan, bugun dunyoning eng mashhur rassomlaridan.",
     bio_ru: "Нидерландский художник-постимпрессионист, не признанный при жизни и ставший одним из самых известных художников мира.",
     bio_en: "Dutch Post-Impressionist painter, unrecognised in his lifetime and now one of the most famous artists in the world.",
@@ -513,7 +513,7 @@ const MUALLIFLAR = {
   },
   "Margaret Tetcher": {
     ism_ru: "Маргарет Тэтчер", ism_en: "Margaret Thatcher",
-    davr: 20, kasb: "Davlat arbobi", yurt: "Angliya", yillar: "1925–2013", rasm: null,
+    davr: 20, kasb: "Davlat arbobi", yurt: "Angliya", yillar: "1925–2013", rasm: "rasmlar/chizma/tetcher.jpg",
     bio: "Buyuk Britaniyaning birinchi ayol bosh vaziri, «Temir xonim» laqabli.",
     bio_ru: "Первая женщина — премьер-министр Великобритании, «Железная леди».",
     bio_en: "Britain's first woman Prime Minister, known as the \"Iron Lady\".",
