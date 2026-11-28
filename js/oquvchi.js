@@ -105,6 +105,7 @@ function oqSozPaneli(o) {
       b.style.fontFamily = OQ_SHRIFTLAR[k]; sh.appendChild(b);
     });
     qator("Shrift", sh);
+    if (oqJoriy && !oqJoriy.himoya) p.appendChild(belgilarQismi(o));
   }
   return p;
 }
@@ -367,6 +368,9 @@ let oqTozalash = null;
 function oqTozala() {
   if (oqTozalash) { try { oqTozalash(); } catch (e) {} oqTozalash = null; }
   ocrNavbatlar.tez.length = 0;   // yopilgan o'quvchining navbatdagi sahifalari kerak emas (orqa fondagi ish davom etadi)
+  if (typeof ttsToxtat === "function") ttsToxtat();
+  if (oqTozalashQoshimcha) { try { oqTozalashQoshimcha(); } catch (e) {} oqTozalashQoshimcha = null; }
+  oqJoriy = null;
 }
 
 async function pdfjsTayyorla() {
@@ -508,6 +512,7 @@ async function pdfOquvchi(tana, url, k, joyYoz, jaminiBelgila, o, bosh, m, egasi
       }
       s.appendChild(yarat("p", "oq-raqam", `— ${n} —`));
       s.classList.add("tayyor");
+      oqBelgilarniQoll(s);
       if (tepada) tana.scrollTop += s.offsetHeight - eskiH;   // yuqoridagi sahifa o'zgarsa — o'qilayotgan joy sakramasin
     };
     kuzatuvchi = new IntersectionObserver((ys) => ys.forEach((y) => { if (y.isIntersecting) aylantir(y.target); }), { root: tana, rootMargin: "700px 0px" });
@@ -590,4 +595,307 @@ async function rasmlardanPdf(rasmlar, xabarchi) {
   }
   const nom = fayldanNom(rasmlar[0].name).replace(/\s*\d+$/, "") || "Kitob";
   return new File([doc.output("blob")], nom + ".pdf", { type: "application/pdf" });
+}
+
+// =====================================================================
+// ===== BELGILASH, IQTIBOS VA OVOZLI O'QISH (matn ko'rinishlari) =====
+// =====================================================================
+// Matnni belgilasangiz — pastda: 🖍 Belgilash · ❝ Iqtibos (lentaga) · 🖼 Karta · ⧉ Nusxa.
+// Belgilar shu qurilmada saqlanadi va «Aa» panelidagi «Belgilarim» ro'yxatida ko'rinadi.
+// 🎧 — matnni ovoz chiqarib o'qish: xatboshilar ketma-ket, o'qilayotgani ajratiladi, tezlik va uyqu taymeri.
+
+let oqJoriy = null;   // { o, tana, k, himoya, kalit }
+const belgilarKaliti = (k) => "sitataBelgilar:" + matnId(k) + ":" + (k.fayl_yoli || "");
+const belgilarOl = () => (oqJoriy ? xotiradanOl(oqJoriy.kalit, []) || [] : []);
+const belgilarYoz = (r) => { if (oqJoriy) xotiragaYoz(oqJoriy.kalit, r.slice(-500)); };
+const oqXatboshilar = (el) => [...el.querySelectorAll("p, h3, h4")].filter((p) => !p.closest(".oq-eslatma, .oq-bosh-sahifa") && !p.matches(".oq-kutish, .oq-raqam, .bosh-holat") && p.textContent.trim());
+
+function oqXabar(matn) {
+  if (!oqJoriy) return;
+  const x = yarat("div", "oq-toast", matn);
+  oqJoriy.o.appendChild(x);
+  requestAnimationFrame(() => x.classList.add("korin"));
+  setTimeout(() => { x.classList.remove("korin"); setTimeout(() => x.remove(), 300); }, 2600);
+}
+
+// O'quvchi ochilganda chaqiriladi (fayllar.js → oquvchiniOch)
+function oqQulayliklar(o, tana, k, bosh, { himoya, tur }) {
+  oqJoriy = { o, tana, k, himoya, kalit: belgilarKaliti(k) };
+  if (tur === "audio" || tur === "yuklab") return;
+  const aa = bosh.querySelector(".oq-aa");
+  if ("speechSynthesis" in window) {
+    const tingla = yarat("button", "oq-aa oq-tingla", "🎧"); tingla.type = "button";
+    tingla.title = t("Ovoz chiqarib o'qish"); tingla.setAttribute("aria-label", t("Ovoz chiqarib o'qish"));
+    tingla.addEventListener("click", (e) => { e.stopPropagation(); ttsBoshla(); });
+    bosh.insertBefore(tingla, aa);
+  }
+  if (himoya) return;   // birga o'qishda himoyalangan kitob — belgilash/nusxa yo'q
+  let kech = null;
+  const tekshir = () => { clearTimeout(kech); kech = setTimeout(tanlovniTekshir, 250); };
+  document.addEventListener("selectionchange", tekshir);
+  const eskiTozala = oqTozalashQoshimcha;
+  oqTozalashQoshimcha = () => { document.removeEventListener("selectionchange", tekshir); if (eskiTozala) eskiTozala(); };
+}
+let oqTozalashQoshimcha = null;
+
+// ---------- Belgilash paneli ----------
+function tanlovniTekshir() {
+  if (!oqJoriy) return;
+  const { o } = oqJoriy;
+  const sel = window.getSelection();
+  const eski = o.querySelector(".oq-tanlov");
+  const matn = sel && !sel.isCollapsed ? sel.toString().replace(/\s+/g, " ").trim() : "";
+  const range = matn ? sel.getRangeAt(0) : null;
+  const ichida = range && range.commonAncestorContainer && (range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement)?.closest(".oquvchi-matn");
+  if (!matn || matn.length < 2 || !ichida) { if (eski) eski.remove(); return; }
+  if (eski) eski.remove();
+  const p = yarat("div", "oq-tanlov"); p.setAttribute("role", "toolbar");
+  const tugma = (matnT, f) => { const b = yarat("button", "", matnT); b.type = "button"; b.addEventListener("mousedown", (e) => e.preventDefault()); b.addEventListener("click", (e) => { e.stopPropagation(); f(); }); p.appendChild(b); };
+  const sahifa = (() => { const el = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement; const s = el && el.closest(".oq-sahifa"); return s ? Number(s.dataset.n) : null; })();
+  tugma(t("🖍 Belgilash"), () => { belgiQosh(range, matn, sahifa); sel.removeAllRanges(); p.remove(); oqXabar(t("Belgilandi — «Aa» → Belgilarim")); });
+  tugma(t("❝ Iqtibos"), () => { p.remove(); iqtibosOynasi(matn, sahifa); });
+  tugma(t("🖼 Karta"), () => {
+    if (typeof karta === "undefined") return;
+    karta.manba = "ozim"; karta.ozim = { matn: matn.slice(0, 400), muallif: oqJoriy.k.muallif || "", asar: oqJoriy.k.kitob || "" };
+    oquvchiniYop(); location.hash = "#karta";
+  });
+  tugma(t("⧉ Nusxa"), async () => {
+    try { await navigator.clipboard.writeText(matn + (oqJoriy.k.kitob ? `\n— ${oqJoriy.k.muallif ? oqJoriy.k.muallif + ", " : ""}«${oqJoriy.k.kitob}»` : "")); oqXabar(t("Nusxa olindi")); } catch (e) {}
+    p.remove();
+  });
+  o.appendChild(p);
+}
+
+function belgiQosh(range, matn, sahifa) {
+  const konteyner = oqJoriy.tana.querySelector(".oquvchi-matn");
+  if (!konteyner) return;
+  const bolaklar = [];
+  oqXatboshilar(konteyner).forEach((p) => {
+    if (!range.intersectsNode(p)) return;
+    const r = document.createRange(); r.selectNodeContents(p);
+    if (p.contains(range.startContainer)) r.setStart(range.startContainer, range.startOffset);
+    if (p.contains(range.endContainer)) r.setEnd(range.endContainer, range.endOffset);
+    const s = r.toString().replace(/\s+/g, " ").trim();
+    if (s.length > 1) bolaklar.push(s);
+  });
+  if (!bolaklar.length) return;
+  const b = { id: Date.now().toString(36), s: bolaklar, m: matn.slice(0, 300), n: sahifa, v: Date.now() };
+  belgilarYoz([...belgilarOl(), b]);
+  oqBelgilarniQoll(konteyner);
+}
+
+// Saqlangan belgilarni chizilgan matnga qo'yish (sahifa chizilganda ham chaqiriladi)
+function oqBelgilarniQoll(el) {
+  if (!oqJoriy || !el) return;
+  const belgilar = belgilarOl();
+  if (!belgilar.length) return;
+  const xatboshilar = oqXatboshilar(el);
+  belgilar.forEach((b) => b.s.forEach((seg, i) => {
+    const id = b.id + "-" + i;
+    if (el.querySelector(`mark[data-b="${id}"]`)) return;
+    const p = xatboshilar.find((x) => x.textContent.replace(/\s+/g, " ").includes(seg));
+    if (p) matnniBelgila(p, seg, id, b.id);
+  }));
+}
+function matnniBelgila(p, seg, id, asosiyId) {
+  const toza = (x) => x.replace(/\s+/g, " ");
+  const w0 = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+  const tugunlar = []; let jami = "";
+  while (w0.nextNode()) { tugunlar.push([w0.currentNode, jami.length]); jami += toza(w0.currentNode.nodeValue); }
+  const i = jami.indexOf(seg); if (i < 0) return;
+  const j = i + seg.length;
+  const qismlar = [];
+  tugunlar.forEach(([n, a]) => {
+    const b = a + toza(n.nodeValue).length, s = Math.max(i, a), e = Math.min(j, b);
+    if (s < e && toza(n.nodeValue) === n.nodeValue) qismlar.push([n, s - a, e - a]);
+  });
+  qismlar.forEach(([n, s, e]) => {
+    try {
+      const r = document.createRange(); r.setStart(n, s); r.setEnd(n, e);
+      const m = document.createElement("mark"); m.className = "oq-belgi"; m.dataset.b = id; m.dataset.asosiy = asosiyId;
+      r.surroundContents(m);
+    } catch (x) {}
+  });
+}
+
+function belginiOchir(id) {
+  belgilarYoz(belgilarOl().filter((b) => b.id !== id));
+  if (!oqJoriy) return;
+  oqJoriy.tana.querySelectorAll(`mark[data-asosiy="${id}"]`).forEach((m) => m.replaceWith(...m.childNodes));
+}
+
+// «Aa» panelidagi «Belgilarim» qismi
+function belgilarQismi(o) {
+  const belgilar = belgilarOl();
+  const q = yarat("div", "oq-soz-qator oq-belgilar");
+  q.appendChild(yarat("span", "oq-soz-nom", t("Belgilarim") + (belgilar.length ? ` (${belgilar.length})` : "")));
+  if (!belgilar.length) { q.appendChild(yarat("small", "oq-bosh", t("Matnni belgilab, «🖍 Belgilash» ni bosing."))); return q; }
+  const r = yarat("ul", "oq-belgilar-royxat");
+  [...belgilar].reverse().forEach((b) => {
+    const li = yarat("li");
+    const bor = yarat("button", "oq-belgi-matn", (b.n ? `${b.n}-bet · ` : "") + b.m.slice(0, 90) + (b.m.length > 90 ? "…" : "")); bor.type = "button";
+    bor.addEventListener("click", () => {
+      const m = o.querySelector(`mark[data-asosiy="${b.id}"]`);
+      const p = o.querySelector(".oq-soz"); if (p) p.remove();
+      if (m) { m.scrollIntoView({ block: "center" }); m.classList.add("yonib"); setTimeout(() => m.classList.remove("yonib"), 1500); return; }
+      const s = b.n && o.querySelector(`.oq-sahifa[data-n="${b.n}"]`);
+      if (s) s.scrollIntoView({ block: "start" });
+    });
+    const ol = yarat("button", "oq-belgi-ol", "✕"); ol.type = "button"; ol.setAttribute("aria-label", t("O'chirish"));
+    ol.addEventListener("click", () => { belginiOchir(b.id); const p = o.querySelector(".oq-soz"); if (p) p.replaceWith(oqSozPaneli(o)); });
+    li.append(bor, ol); r.appendChild(li);
+  });
+  q.appendChild(r);
+  return q;
+}
+
+// ---------- Iqtibosni lentaga joylash ----------
+function iqtibosOynasi(matn, sahifa) {
+  if (!oqJoriy) return;
+  const { o, k } = oqJoriy;
+  const fon = yarat("div", "oq-oyna"); const q = yarat("div", "oq-oyna-quti");
+  fon.addEventListener("click", (e) => { if (e.target === fon) fon.remove(); });
+  const ta = yarat("textarea", "matn-maydon"); ta.rows = 5; ta.maxLength = 600; ta.value = matn.slice(0, 600);
+  const manba = yarat("p", "kichik-matn", `— ${k.muallif ? k.muallif + ", " : ""}«${k.kitob}»${sahifa ? `, ${sahifa}-bet` : ""}`);
+  const xabar = yarat("p", "kichik-matn");
+  const jo = yarat("button", "asosiy", t("Lentaga joylash")); jo.type = "button";
+  const bekor = yarat("button", "matn-tugma", t("Bekor qilish")); bekor.type = "button";
+  bekor.addEventListener("click", () => fon.remove());
+  jo.addEventListener("click", async () => {
+    const t0 = ta.value.trim();
+    if (t0.length < 3) { ta.focus(); return; }
+    if (!BAZA_YOQIQ || !mening) { xabar.textContent = t("Iqtibos joylash uchun avval profilingizga kiring."); return; }
+    jo.disabled = true; xabar.textContent = "";
+    try {
+      const m = await mijozOl();
+      const javonId = typeof matnId(k) === "number" && k.profil_id === mening.id ? matnId(k) : null;
+      const { error } = await m.from("kitob_iqtiboslari").insert({
+        manba_turi: "kitob", kitob_javoni_id: javonId, kitob: (k.kitob || "").slice(0, 120) || null, muallif: (k.muallif || "").slice(0, 60) || null,
+        matn: t0, sahifa: sahifa && sahifa <= 20000 ? sahifa : null, rasm_yoli: null,
+      });
+      if (error) throw error;
+      fon.remove(); oqXabar(t("✓ Lentaga joylandi — kitobdoshlaringiz ko'radi"));
+    } catch (e) {
+      jo.disabled = false;
+      xabar.textContent = /row-level|policy/i.test((e && e.message) || "") ? t("Bugun juda ko'p iqtibos joyladingiz — ertaga davom eting.") : t("Joylab bo'lmadi — qayta urinib ko'ring.");
+    }
+  });
+  const tugmalar = yarat("div", "oq-oyna-tugmalar"); tugmalar.append(bekor, jo);
+  q.append(yarat("b", "oq-oyna-sar", t("❝ Iqtibos joylash")), ta, manba, xabar, tugmalar);
+  fon.appendChild(q); o.appendChild(fon);
+  ta.focus();
+}
+
+// ---------- Ovoz chiqarib o'qish ----------
+const tts = { faol: false, index: 0, tezlik: Number(xotiradanOl("sitataTtsTezlik", 1)) || 1, taymer: null, tugash: 0, versiya: 0, panel: null, ovoz: null, til: "uz-UZ" };
+
+function ttsOvoziniTanla(namuna) {
+  const ovozlar = speechSynthesis.getVoices();
+  const kirill = (namuna.match(/[А-Яа-яЁёЎўҚқҒғҲҳ]/g) || []).length > (namuna.match(/[A-Za-z]/g) || []).length;
+  const ocr = oqJoriy && kitobOcrTili(oqJoriy.k.id);
+  const til = kirill ? (/[ЎўҚқҒғҲҳ]/.test(namuna) || ocr === "uzb_cyrl+rus" ? "uz" : "ru") : (ocr === "eng" || TIL === "en" && !/[ʻ‘’']/.test(namuna) ? "en" : ocr === "rus" ? "ru" : "uz");
+  let ovoz = ovozlar.find((v) => v.lang && v.lang.toLowerCase().startsWith(til));
+  if (!ovoz && til === "uz") ovoz = kirill ? ovozlar.find((v) => /^ru/i.test(v.lang)) : ovozlar.find((v) => /^tr/i.test(v.lang));
+  tts.ovoz = ovoz || null;
+  tts.til = ovoz ? ovoz.lang : { uz: "uz-UZ", ru: "ru-RU", en: "en-US" }[til];
+  return { til, bor: !!ovozlar.find((v) => v.lang && v.lang.toLowerCase().startsWith(til)) };
+}
+
+function ttsBoshla() {
+  if (!oqJoriy) return;
+  if (tts.faol) { ttsToxtat(); return; }
+  const kont = oqJoriy.tana.querySelector(".oquvchi-matn");
+  if (!kont) { oqXabar(t("Ovozli o'qish «📖 Matn» ko'rinishida ishlaydi.")); return; }
+  const xb = oqXatboshilar(kont);
+  if (!xb.length) { oqXabar(t("O'qish uchun matn hali tayyor emas.")); return; }
+  // Ekranning yuqorisida turgan xatbosh dan boshlaymiz
+  const tepa = oqJoriy.tana.getBoundingClientRect().top + 8;
+  let i = xb.findIndex((p) => p.getBoundingClientRect().bottom > tepa);
+  tts.index = Math.max(0, i);
+  const { til, bor } = ttsOvoziniTanla(xb.slice(tts.index, tts.index + 5).map((p) => p.textContent).join(" "));
+  if (!bor && til === "uz") oqXabar(t("Qurilmangizda o'zbekcha ovoz yo'q — yaqin tildagi ovoz bilan o'qiladi."));
+  tts.faol = true;
+  ttsPaneli();
+  ttsOqi();
+}
+
+async function ttsKeyingiXatbosh() {
+  const kont = oqJoriy && oqJoriy.tana.querySelector(".oquvchi-matn");
+  if (!kont) return null;
+  let xb = oqXatboshilar(kont);
+  if (tts.index < xb.length) return xb[tts.index];
+  // PDF «Matn»: keyingi sahifa hali tayyor bo'lmasa — unga surib, tayyor bo'lishini kutamiz
+  const keyingi = kont.querySelector(".oq-sahifa:not(.tayyor)");
+  if (!keyingi) return null;
+  keyingi.scrollIntoView({ block: "start" });
+  for (let n = 0; n < 240 && tts.faol; n++) {
+    await new Promise((ok) => setTimeout(ok, 500));
+    xb = oqXatboshilar(kont);
+    if (tts.index < xb.length) return xb[tts.index];
+    if (keyingi.classList.contains("tayyor") && tts.index >= xb.length) return ttsKeyingiXatbosh();
+  }
+  return null;
+}
+
+async function ttsOqi() {
+  const v = ++tts.versiya;
+  speechSynthesis.cancel();
+  if (!tts.faol || !oqJoriy) return;
+  if (tts.tugash && Date.now() >= tts.tugash) { ttsToxtat(); oqXabar(t("😴 Uyqu taymeri: o'qish to'xtatildi")); return; }
+  const p = await ttsKeyingiXatbosh();
+  if (v !== tts.versiya || !tts.faol) return;
+  if (!p) { ttsToxtat(); oqXabar(t("Kitob oxiriga yetdingiz")); return; }
+  oqJoriy.tana.querySelectorAll(".oq-oqilmoqda").forEach((x) => x.classList.remove("oq-oqilmoqda"));
+  p.classList.add("oq-oqilmoqda");
+  const r = p.getBoundingClientRect(), tr = oqJoriy.tana.getBoundingClientRect();
+  if (r.top < tr.top + 40 || r.bottom > tr.bottom - 120) p.scrollIntoView({ block: "center", behavior: "smooth" });
+  // Uzun xatboshini gaplarga bo'lamiz (ba'zi brauzerlar uzun matnni yarmida to'xtatadi)
+  const gaplar = (p.textContent.replace(/\s+/g, " ").match(/[^.!?…]+[.!?…»"”]*\s*/g) || [p.textContent]).map((x) => x.trim()).filter(Boolean);
+  gaplar.forEach((g, i) => {
+    const u = new SpeechSynthesisUtterance(g);
+    u.lang = tts.til; if (tts.ovoz) u.voice = tts.ovoz; u.rate = tts.tezlik;
+    if (i === gaplar.length - 1) u.onend = () => { if (v === tts.versiya && tts.faol) { tts.index++; ttsOqi(); } };
+    u.onerror = (e) => {
+      if (v !== tts.versiya || e.error === "interrupted" || e.error === "canceled") return;
+      ttsToxtat(); oqXabar(t("Bu qurilmada ovozli o'qish ishlamadi — telefon sozlamalarida «Matnni ovozga aylantirish» ovozini o'rnating."));
+    };
+    speechSynthesis.speak(u);
+  });
+}
+
+function ttsToxtat() {
+  tts.faol = false; tts.versiya++;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  if (tts.panel) { tts.panel.remove(); tts.panel = null; }
+  if (oqJoriy) oqJoriy.tana.querySelectorAll(".oq-oqilmoqda").forEach((x) => x.classList.remove("oq-oqilmoqda"));
+}
+
+function ttsPaneli() {
+  if (tts.panel) tts.panel.remove();
+  const p = yarat("div", "oq-tts"); p.setAttribute("role", "toolbar"); p.setAttribute("aria-label", t("Ovozli o'qish"));
+  const b = (matn, nom, f) => { const x = yarat("button", "", matn); x.type = "button"; x.title = t(nom); x.setAttribute("aria-label", t(nom)); x.addEventListener("click", (e) => { e.stopPropagation(); f(x); }); p.appendChild(x); return x; };
+  b("⏮", "Oldingi xatbosh", () => { tts.index = Math.max(0, tts.index - 1); ttsOqi(); });
+  const pauza = b("⏸", "Pauza", (x) => {
+    if (speechSynthesis.speaking && !tts.pauza) { tts.pauza = true; tts.versiya++; speechSynthesis.cancel(); x.textContent = "▶"; }
+    else { tts.pauza = false; x.textContent = "⏸"; ttsOqi(); }
+  });
+  tts.pauza = false; pauza.textContent = "⏸";
+  b("⏭", "Keyingi xatbosh", () => { tts.index++; ttsOqi(); });
+  const tez = b(tts.tezlik + "×", "Tezlik", (x) => {
+    const r = [0.8, 1, 1.2, 1.5, 1.8]; tts.tezlik = r[(r.indexOf(tts.tezlik) + 1) % r.length] || 1;
+    xotiragaYoz("sitataTtsTezlik", tts.tezlik); x.textContent = tts.tezlik + "×"; if (!tts.pauza) ttsOqi();
+  });
+  tez.classList.add("oq-tts-tez");
+  const uyqu = b("🌙", "Uyqu taymeri", (x) => {
+    const r = [0, 15, 30, 60];
+    const joriy = tts.tugash ? Math.round((tts.tugash - Date.now()) / 60000) : 0;
+    const keyingi = r.find((m) => m > joriy + 1) || 0;
+    tts.tugash = keyingi ? Date.now() + keyingi * 60000 : 0;
+    x.textContent = keyingi ? `🌙${keyingi}` : "🌙";
+    oqXabar(keyingi ? t("{n} daqiqadan keyin to'xtaydi", { n: keyingi }) : t("Uyqu taymeri o'chirildi"));
+  });
+  if (tts.tugash) uyqu.textContent = "🌙" + Math.max(1, Math.round((tts.tugash - Date.now()) / 60000));
+  b("✕", "To'xtatish", ttsToxtat);
+  tts.panel = p;
+  oqJoriy.o.appendChild(p);
 }

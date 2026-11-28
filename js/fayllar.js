@@ -188,6 +188,7 @@ async function oquvchiniOch(m, k, opts = {}) {
   const tana = yarat("div", "oquvchi-tana");
   tana.appendChild(yarat("p", "bosh-holat", "Yuklanmoqda…"));
   o.append(bosh, tana);
+  if (typeof oqQulayliklar === "function") oqQulayliklar(o, tana, k, bosh, { himoya, tur });
   if (himoya) {
     ["contextmenu", "copy", "cut", "dragstart", "selectstart"].forEach((t) => o.addEventListener(t, oquvchiBloki));
     document.addEventListener("keydown", himoyaTugmalari);
@@ -225,10 +226,12 @@ async function oquvchiniOch(m, k, opts = {}) {
       const buf = await (await fetch(korish.signedUrl)).arrayBuffer();
       const matn = matnniOch(buf);
       tana.appendChild(tur === "fb2" ? fb2niChiz(matn) : txtniChiz(matn));
+      if (typeof oqBelgilarniQoll === "function") oqBelgilarniQoll(tana);
       oqishJoyiniTikla(tana, k.id, () => joyYoz(tana.scrollTop / Math.max(1, tana.scrollHeight - tana.clientHeight)));
     } else if (tur === "docx") {
       const buf = await (await fetch(korish.signedUrl)).arrayBuffer();
       tana.appendChild(txtniChiz((await docxMatni(buf)).replace(/\n/g, "\n\n")));
+      if (typeof oqBelgilarniQoll === "function") oqBelgilarniQoll(tana);
       oqishJoyiniTikla(tana, k.id, () => joyYoz(tana.scrollTop / Math.max(1, tana.scrollHeight - tana.clientHeight)));
     } else if (tur === "epub") {
       await epubniChiz(tana, korish.signedUrl, k.id, himoya, joyYoz);
