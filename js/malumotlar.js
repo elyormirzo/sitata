@@ -408,7 +408,7 @@ const MUALLIFLAR = {
   },
   "Yuriy Gagarin": {
     ism_ru: "Юрий Гагарин", ism_en: "Yuri Gagarin",
-    davr: 20, kasb: "Kosmonavt", yurt: "Rossiya", yillar: "1934–1968", rasm: null,
+    davr: 20, kasb: "Kosmonavt", yurt: "Rossiya", yillar: "1934–1968", rasm: "rasmlar/chizma/gagarin.jpg",
     bio: "Koinotga uchgan birinchi inson: 1961-yil 12-aprelda «Vostok» kemasida Yer atrofini aylanib chiqqan.",
     bio_ru: "Первый человек в космосе: 12 апреля 1961 года облетел Землю на корабле «Восток».",
     bio_en: "The first human in space: on 12 April 1961 he orbited the Earth aboard Vostok.",
