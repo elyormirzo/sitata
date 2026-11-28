@@ -380,7 +380,7 @@ const MUALLIFLAR = {
   },
   "Uinston Cherchill": {
     ism_ru: "Уинстон Черчилль", ism_en: "Winston Churchill",
-    davr: 20, kasb: "Davlat arbobi", yurt: "Angliya", yillar: "1874–1965", rasm: null,
+    davr: 20, kasb: "Davlat arbobi", yurt: "Angliya", yillar: "1874–1965", rasm: "rasmlar/chizma/cherchill.jpg",
     bio: "Ikkinchi jahon urushi yillarida Buyuk Britaniya bosh vaziri, notiq va yozuvchi, adabiyot bo'yicha Nobel mukofoti sovrindori.",
     bio_ru: "Премьер-министр Великобритании в годы Второй мировой войны, оратор и писатель, лауреат Нобелевской премии по литературе.",
     bio_en: "Britain's wartime Prime Minister, orator and writer, winner of the Nobel Prize in Literature.",
@@ -429,14 +429,14 @@ const MUALLIFLAR = {
   },
   "Hasanboy Do'smatov": {
     ism_ru: "Хасанбой Дусматов", ism_en: "Hasanboy Dusmatov",
-    davr: 21, kasb: "Sportchi", yurt: "O'zbekiston", yillar: "1993-yilda tug'ilgan", rasm: null,
+    davr: 21, kasb: "Sportchi", yurt: "O'zbekiston", yillar: "1993-yilda tug'ilgan", rasm: "rasmlar/chizma/dosmatov.jpg",
     bio: "O'zbekistonlik bokschi, Rio-2016 olimpiadasi chempioni va turnirning eng texnik bokschisiga beriladigan Vel Barker kubogi sohibi.",
     bio_ru: "Узбекский боксёр, олимпийский чемпион Рио-2016 и обладатель Кубка Вэла Баркера как самый техничный боксёр турнира.",
     bio_en: "Uzbek boxer, Rio 2016 Olympic champion and winner of the Val Barker Trophy for the most technical boxer of the Games.",
   },
   "Oksana Chusovitina": {
     ism_ru: "Оксана Чусовитина", ism_en: "Oksana Chusovitina",
-    davr: 21, kasb: "Sportchi", yurt: "O'zbekiston", yillar: "1975-yilda tug'ilgan", rasm: null,
+    davr: 21, kasb: "Sportchi", yurt: "O'zbekiston", yillar: "1975-yilda tug'ilgan", rasm: "rasmlar/chizma/chusovitina.jpg",
     bio: "Buxoroda tug'ilgan sport gimnastikachisi, olimpiada chempioni. Sakkiz olimpiadada qatnashgan yagona gimnastikachi.",
     bio_ru: "Гимнастка, родившаяся в Бухаре, олимпийская чемпионка и единственная гимнастка, выступившая на восьми Олимпиадах.",
     bio_en: "Bukhara-born gymnast, Olympic champion and the only gymnast to compete at eight Olympic Games.",
