@@ -60,7 +60,7 @@ function rejaMatni(soni, maqsad) {
 async function javonMalumoti(m, profilId) {
   const yil = joriyYil();
   const [{ data: kitoblar }, { data: maqsad }] = await Promise.all([
-    m.from("kitob_javoni").select("id,kitob,muallif,holat,foiz,baho,sharh,boshlangan,tugatilgan,qoshilgan,fayl_yoli,fayl_nomi,fayl_hajmi,fayl_turi,muqova,sahifalar,sahifa").eq("profil_id", profilId).order("qoshilgan", { ascending: false }),
+    m.from("kitob_javoni").select("id,profil_id,kitob,muallif,holat,foiz,baho,sharh,boshlangan,tugatilgan,qoshilgan,fayl_yoli,fayl_nomi,fayl_hajmi,fayl_turi,muqova,sahifalar,sahifa").eq("profil_id", profilId).order("qoshilgan", { ascending: false }),
     m.from("yillik_maqsad").select("maqsad").eq("profil_id", profilId).eq("yil", yil).maybeSingle(),
   ]);
   const royxat = kitoblar || [];
@@ -164,9 +164,15 @@ function kitobQoshishFormasi(m) {
   const sahifaMaydon = yarat("input", "matn-maydon bir-qator"); sahifaMaydon.type = "number"; sahifaMaydon.min = 1; sahifaMaydon.max = 20000;
   sahifaMaydon.inputMode = "numeric"; sahifaMaydon.placeholder = "Sahifalar soni (ixtiyoriy)";
   const faylQuti = yarat("label", "fayl-tanlash");
-  const fayl = yarat("input"); fayl.type = "file";
-  const faylMatn = yarat("span", "", "📎 Kitob fayli (ixtiyoriy) — PDF, EPUB, FB2, TXT, audio va boshqa formatlar, 50 MB gacha");
+  const fayl = yarat("input"); fayl.type = "file"; fayl.multiple = true;
+  const faylMatn = yarat("span", "", "📎 Kitob fayli (ixtiyoriy) — PDF, EPUB, FB2, TXT, DOCX, audio yoki sahifalar surati (JPEG, PNG — bir nechtasini birdan tanlang), 50 MB gacha");
   faylQuti.append(fayl, faylMatn);
+  // Kitob tili — skanerlangan sahifalar va suratlarni matnga aylantirish uchun
+  const tilQuti = yarat("label", "kitob-tili yashirin");
+  const tilTanla = yarat("select", "tanlash");
+  Object.entries(OCR_TILLAR).forEach(([v, nom]) => { const o = yarat("option", "", nom); o.value = v; o.selected = v === standartOcrTil(); tilTanla.appendChild(o); });
+  tilQuti.append(yarat("span", "", "Kitob tili (sahifalarni matnga aylantirish uchun):"), tilTanla);
+  let tayyorFayl = null;
   // Muqova: fayldan avtomatik olinadi yoki foydalanuvchi o'zi rasm tanlaydi
   let muqova = null, muqManba = "";
   const muqQuti = yarat("div", "muqova-korinish");
@@ -191,19 +197,27 @@ function kitobQoshishFormasi(m) {
   // Fayl tanlanganda — nomi va muallifini fayl ichidan aniqlab, bo'sh (yoki avval o'zimiz to'ldirgan) maydonlarga yozamiz
   let avtoKitob = "", avtoMuallif = "", avtoSahifa = "";
   fayl.addEventListener("change", async () => {
-    const f = fayl.files[0];
-    if (!f) return;
+    tayyorFayl = null;
+    const tanlangan = fayl.files;
+    if (!tanlangan.length) return;
+    let f;
+    try { f = await fayllarniTayyorla(tanlangan, (x) => { faylMatn.textContent = "📎 " + x; }); }
+    catch (e) { faylMatn.textContent = "📎 " + faylXatosi(e); return; }
+    if (fayl.files !== tanlangan) return;
+    tayyorFayl = f;
+    tilQuti.classList.toggle("yashirin", faylTuri(f.name) !== "pdf");
     faylMatn.textContent = `📎 ${f.name} · ${hajmMatni(f.size)} — ma'lumotlar aniqlanmoqda…`;
     const ozimTanlagan = muqManba === "o'zim" || muqManba === "olindi";
     const [d, mq] = await Promise.all([faylMalumoti(f), ozimTanlagan ? null : faylMuqovasi(f)]);
-    if (fayl.files[0] !== f) return;
+    if (tayyorFayl !== f) return;
     if (!ozimTanlagan && mq) { muqova = mq; muqManba = "fayl"; muqChiz(); }
     if (!kitob.value.trim() || kitob.value === avtoKitob) { kitob.value = d.kitob; avtoKitob = d.kitob; }
     if (!muallif.value.trim() || muallif.value === avtoMuallif) { muallif.value = d.muallif; avtoMuallif = d.muallif; }
     if (d.sahifalar && (!sahifaMaydon.value || sahifaMaydon.value === avtoSahifa)) { sahifaMaydon.value = avtoSahifa = String(d.sahifalar); }
     faylMatn.textContent = `📎 ${f.name} · ${hajmMatni(f.size)}` +
       (d.manba === "fayl" ? " — nomi va muallifi fayldan olindi ✓" : " — fayl nomidan to'ldirildi, tekshirib ko'ring") +
-      (d.sahifalar ? ` · ${d.sahifalar} sahifa hisoblandi` : "");
+      (d.sahifalar ? ` · ${d.sahifalar} sahifa hisoblandi` : "") +
+      (tanlangan.length > 1 ? ` · ${tanlangan.length} ta surat bitta kitobga yig'ildi` : "");
   });
   const holat = yarat("select", "tanlash");
   Object.entries(JAVONLAR).forEach(([k, v]) => { const o = yarat("option", "", v); o.value = k; o.selected = k === javonHolati.tab; holat.appendChild(o); });
@@ -212,7 +226,8 @@ function kitobQoshishFormasi(m) {
   tugma.addEventListener("click", async () => {
     const nom = kitob.value.trim();
     if (!nom) { kitob.focus(); return; }
-    const f = fayl.files[0];
+    const f = tayyorFayl;
+    if (fayl.files.length && !f) { xabar.textContent = "Fayl hali tayyorlanmoqda — bir oz kuting."; return; }
     if (f && f.size > FAYL_CHEGARA) { xabar.textContent = "Fayl 50 MB dan katta — kichikroq faylni tanlang."; return; }
     tugma.disabled = true;
     const bugun = toshkentSana(), h = holat.value;
@@ -224,6 +239,7 @@ function kitobQoshishFormasi(m) {
     }).select("id").single();
     if (error) { tugma.disabled = false; xabar.textContent = error.code === "23505" ? "Bu kitob javoningizda allaqachon bor." : "Qo'shib bo'lmadi."; return; }
     if (f) {
+      xotiragaYoz("sitataOcrTil:" + yangi.id, tilTanla.value);
       xabar.textContent = "Fayl yuklanmoqda…";
       try { await faylniBiriktir(m, { id: yangi.id, muqova: muqova || (muqManba === "olindi" ? "yoq" : null), sahifalar: jami }, f); }
       catch (e) { tugma.disabled = false; xabar.textContent = "Kitob qo'shildi, lekin: " + faylXatosi(e); javonHolati.tab = h; setTimeout(javonChiz, 2500); return; }
@@ -232,7 +248,7 @@ function kitobQoshishFormasi(m) {
     javonHolati.tab = h;
     javonChiz();
   });
-  ichi.append(kitob, royxat, muallif, sahifaMaydon, faylQuti, muqQuti, holat, tugma, xabar,
+  ichi.append(kitob, royxat, muallif, sahifaMaydon, faylQuti, tilQuti, muqQuti, holat, tugma, xabar,
     yarat("p", "kichik-matn", "Fayllar faqat sizga ko'rinadi. Mualliflik huquqi bilan himoyalangan kitoblarni boshqalarga tarqatmang."));
   quti.appendChild(ichi);
   return quti;

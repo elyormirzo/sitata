@@ -447,7 +447,7 @@ async function oqishChiz(id) {
             m.from("oqish_azolari").update({ foiz, sahifa, yangilangan: new Date().toISOString() }).eq("oqish_id", id).eq("profil_id", mening.id).then(() => {});
           }, 1200);
         };
-        b.addEventListener("click", () => oquvchiniOch(m, { ...fk, id: "birga-" + o.id }, {
+        b.addEventListener("click", () => oquvchiniOch(m, { ...fk, id: "birga-" + o.id, matn_id: fk.id }, {
           himoya: !ozi, joy, yopilganda: () => { if (location.hash === "#birga/" + id) oqishChiz(id); },
         }));
         ich.appendChild(b);

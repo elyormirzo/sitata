@@ -1661,6 +1661,65 @@ body.panel-mobil.panel-ochiq .yon-panel-och { height: 32px; transform: rotate(18
 .eslatma-karta .telegram-quti { margin: 0; border: 0; padding: 0; background: none; box-shadow: none; }
 @media (max-width: 480px) { .tanishuv h2 { font-size: 20px; } .tanishuv { padding: 16px 12px 12px; } }
 
+
+/* ===== Qulay o'qish (js/oquvchi.js): ranglar JS dan --oq-* o'zgaruvchilari orqali beriladi ===== */
+.oquvchi { background: var(--oq-fon); color: var(--oq-rang); }
+.oquvchi .oquvchi-bosh { background: var(--oq-bosh); border-bottom-color: var(--oq-chegara); color: var(--oq-rang); gap: 8px; padding: 8px 10px; }
+.oquvchi .oquvchi-bosh b { color: var(--oq-rang); font-size: 16px; }
+.oquvchi .oquvchi-yop { color: var(--oq-rang); }
+.oquvchi .oquvchi-holat { color: var(--oq-rang); opacity: .65; }
+.oquvchi .oquvchi-tana { background: var(--oq-fon); overflow-anchor: none; }
+.oquvchi .oquvchi-matn { max-width: 720px; font-family: var(--oq-shrift); font-size: var(--oq-olcham); line-height: var(--oq-oraliq); color: var(--oq-rang);
+  padding: 22px 20px 80px; text-align: left; overflow-wrap: break-word; }
+@media (min-width: 640px) { .oquvchi .oquvchi-matn { text-align: justify; } }
+.oquvchi .oquvchi-matn .fb2-sarlavha, .oquvchi .oquvchi-matn .oq-sarlavha { font-family: var(--oq-shrift); font-size: 1.2em; text-align: center; margin: 1.4em 0 .8em; line-height: 1.35; }
+.oquvchi .oquvchi-matn .fb2-iqtibos { color: inherit; opacity: .8; }
+.oq-yuklab { text-decoration: none; font-size: 18px; padding: 4px 6px; }
+.oq-aa, .oq-rejim { flex: none; height: 34px; padding: 0 10px; border: 1px solid var(--oq-chegara); border-radius: 9px; background: transparent;
+  color: var(--oq-rang); font: 600 14px Lora, Georgia, serif; cursor: pointer; white-space: nowrap; }
+.oq-aa { font-size: 16px; min-width: 40px; }
+.oq-aa:hover, .oq-rejim:hover { background: rgba(127,110,80,.12); }
+.oq-til { flex: none; height: 34px; max-width: 128px; border: 1px solid var(--oq-chegara); border-radius: 9px; background: transparent; color: var(--oq-rang); font-size: 13px; padding: 0 6px; }
+.oq-til option { color: var(--tm-222222, #222); }
+.oq-soz { position: absolute; z-index: 5; top: 54px; right: 10px; width: min(330px, calc(100vw - 20px)); padding: 14px; border-radius: 16px;
+  background: var(--oq-bosh); color: var(--oq-rang); border: 1px solid var(--oq-chegara); box-shadow: 0 14px 34px rgba(0,0,0,.25);
+  display: flex; flex-direction: column; gap: 12px; font-family: Inter, system-ui, sans-serif; }
+.oq-soz-qator { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.oq-soz-nom { flex: 1 1 100%; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.oq-soz-tugma { flex: 1; min-width: 44px; height: 40px; border: 1px solid var(--oq-chegara); border-radius: 10px; background: var(--oq-fon); color: var(--oq-rang);
+  font: 600 15px Lora, Georgia, serif; cursor: pointer; }
+.oq-soz-tugma.faol { outline: 2px solid var(--teri); outline-offset: 1px; }
+.oq-soz-tugma.kichik-a { font-size: 14px; } .oq-soz-tugma.katta-a { font-size: 20px; }
+.oq-soz-qiymat { min-width: 48px; text-align: center; font: 600 16px Inter, system-ui, sans-serif; }
+.oq-fonlar, .oq-guruh { display: flex; gap: 8px; flex: 1; }
+.oq-fon { border-radius: 50%; width: 44px; min-width: 44px; height: 44px; flex: none; border: 1px solid var(--tc-000000-18, rgba(0,0,0,.18)); }
+.oq-pdf-matn .oq-sahifa { min-height: 30vh; }
+.oq-pdf-matn .oq-sahifa.tayyor { min-height: 0; }
+.oq-kutish { text-align: center !important; text-indent: 0 !important; font: italic 14px Lora, Georgia, serif; opacity: .6; padding-top: 12vh; }
+.oq-raqam { text-align: center !important; text-indent: 0 !important; font: 12px Inter, system-ui, sans-serif !important; opacity: .45; margin: 1.2em 0 1.8em !important; }
+.oq-eslatma { display: flex; flex-direction: column; gap: 4px; margin: 0 0 22px; padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--oq-chegara);
+  font: 13.5px/1.5 Inter, system-ui, sans-serif; text-align: left; }
+.oq-bosh-sahifa { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 0; text-align: center; font: italic 14px Lora, Georgia, serif; opacity: .75; }
+.oq-rasm { display: block; width: 100%; max-width: 700px; margin: 0 auto; border-radius: 4px; }
+.oquvchi .oquvchi-pdf-sahifalar { background: var(--oq-orqa); align-items: safe center; }
+.oquvchi .oquvchi-pdf-sahifalar.oq-zum { align-items: flex-start; overflow-x: auto; }
+.oquvchi .oquvchi-pdf-sahifalar.oq-zum .pdf-sahifa { max-width: none; flex: none; }
+.oquvchi .pdf-sahifa { background: var(--oq-fon); isolation: isolate; }
+.oquvchi .pdf-sahifa canvas { mix-blend-mode: multiply; }
+.oquvchi[data-fon="tun"] .pdf-sahifa canvas { mix-blend-mode: normal; filter: invert(.88) hue-rotate(180deg) contrast(.95); }
+.oquvchi .oquvchi-boshqaruv { background: var(--oq-bosh); border-top-color: var(--oq-chegara); color: var(--oq-rang); }
+.ishlov-belgi:empty { display: none; }
+.ishlov-belgi { display: block; flex-basis: 100%; margin-top: 6px; font: 12.5px Inter, system-ui, sans-serif; color: var(--teri); }
+.ishlov-belgi.jarayon { padding-bottom: 6px; background: linear-gradient(var(--teri), var(--teri)) left bottom / var(--ulush, 3%) 3px no-repeat,
+  linear-gradient(var(--chegara), var(--chegara)) left bottom / 100% 3px no-repeat; }
+.kitob-tili { display: flex; flex-direction: column; gap: 4px; font: 13px Inter, system-ui, sans-serif; color: var(--kulrang); }
+.kitob-tili.yashirin { display: none; }
+@media (max-width: 520px) {
+  .oquvchi .oquvchi-holat { display: none; }
+  .oq-til { max-width: 92px; }
+  .oquvchi .oquvchi-matn { padding: 18px 16px 80px; }
+}
+
 /* ===== TUN REJIMI (avto: asboblar/tun-rejimi.py) ===== */
 html[data-mavzu="tun"] {
   color-scheme: dark;
@@ -1730,6 +1789,7 @@ html[data-mavzu="tun"] {
   --tb-ffffff-14: rgba(54,54,54,.14);
   --tb-ffffff-3: rgba(54,54,54,.3);
   --tb-ffffff-35: rgba(54,54,54,.35);
+  --tc-000000-18: rgba(204,204,204,.18);
   --tc-000000-2: rgba(204,204,204,.2);
   --tc-353d26: #ced2c6;
   --tc-5a3220: #d8c7c0;
@@ -1753,6 +1813,7 @@ html[data-mavzu="tun"] {
   --tc-fbf5e6: #64593c;
   --tc-fbf5e6-35: rgba(100,89,60,.35);
   --tc-ffffff: #555555;
+  --tm-222222: #dbdbdb;
   --tm-2b2119: #e0dbd6;
   --tm-2f4a1e: #d1ddc9;
   --tm-2f5a1e: #caddc3;

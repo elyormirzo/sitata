@@ -45,6 +45,8 @@ async function faylniBiriktir(m, kitob, fayl) {
   const { error: e2 } = await m.from("kitob_javoni").update(q).eq("id", kitob.id);
   if (e2) { await m.storage.from("kitoblar").remove([yol]); throw new Error("yuklanmadi"); }
   if (kitob.fayl_yoli) await m.storage.from("kitoblar").remove([kitob.fayl_yoli]);
+  // PDF (shu jumladan rasmlardan yig'ilgan) — orqa fonda qulay o'qish formatiga o'giriladi
+  if (typeof kitobniNavbatga === "function") kitobniNavbatga(m, { id: kitob.id, fayl_yoli: yol, fayl_nomi: fayl.name, sahifalar: q.sahifalar || kitob.sahifalar || null }, fayl);
 }
 
 async function faylniOlibTashla(m, kitob) {
@@ -54,6 +56,8 @@ async function faylniOlibTashla(m, kitob) {
 }
 
 const faylXatosi = (e) => ({
+  aralash: "Yoki bitta kitob faylini, yoki faqat rasmlarni (sahifalar suratini) tanlang.",
+  rasm: "Rasmlardan birini ochib bo'lmadi — JPEG yoki PNG formatda tanlang.",
   katta: "Fayl 50 MB dan katta — kichikroq faylni tanlang.",
   chegara: "Fayllar soni chegarasiga yetdingiz (30 ta). Keraksizlarini olib tashlang.",
 }[e.message] || "Fayl yuklanmadi — internetni tekshirib, qayta urinib ko'ring.");
@@ -73,6 +77,7 @@ function faylQatori(m, k, yangila) {
       await faylniOlibTashla(m, k); yangila();
     });
     q.append(och, ol);
+    if (tur === "pdf" && mening && k.profil_id === mening.id && typeof ishlovBelgisi === "function") q.appendChild(ishlovBelgisi(m, k));
     if (!k.muqova && /^(epub|fb2|pdf|mobi|azw3?|prc|docx|mp3)$/.test(kengaytma(k.fayl_nomi || k.fayl_yoli))) {
       const mt = yarat("button", "matn-tugma", "🖼 muqovani fayldan olish"); mt.type = "button";
       mt.addEventListener("click", async () => {
@@ -86,13 +91,17 @@ function faylQatori(m, k, yangila) {
       q.appendChild(mt);
     }
   } else {
-    const kirit = yarat("input"); kirit.type = "file"; kirit.className = "yashirin";
+    const kirit = yarat("input"); kirit.type = "file"; kirit.className = "yashirin"; kirit.multiple = true;
     const tanla = yarat("button", "matn-tugma", "📎 Kitob faylini biriktirish"); tanla.type = "button";
     tanla.addEventListener("click", () => kirit.click());
     kirit.addEventListener("change", async () => {
-      const f = kirit.files[0]; if (!f) return;
+      if (!kirit.files.length) return;
       tanla.disabled = true; xabar.textContent = "Yuklanmoqda…";
-      try { await faylniBiriktir(m, k, f); yangila(); }
+      try {
+        const f = await fayllarniTayyorla(kirit.files, (x) => { xabar.textContent = x; });
+        xabar.textContent = "Yuklanmoqda…";
+        await faylniBiriktir(m, k, f); yangila();
+      }
       catch (e) { tanla.disabled = false; xabar.textContent = faylXatosi(e); }
     });
     q.append(tanla, kirit);
@@ -129,6 +138,7 @@ function oquvchiniYop() {
   const o = $("oquvchi");
   if (o) o.remove();
   if (epubKitob) { try { epubKitob.destroy(); } catch (e) {} epubKitob = null; }
+  if (typeof oqTozala === "function") oqTozala();
   document.body.classList.remove("oquvchi-ochiq");
   document.removeEventListener("keydown", oquvchiTugmalari);
   document.removeEventListener("keydown", himoyaTugmalari);
@@ -159,7 +169,8 @@ async function oquvchiniOch(m, k, opts = {}) {
   const bosh = yarat("div", "oquvchi-bosh");
   const yop = yarat("button", "oquvchi-yop", "✕"); yop.type = "button"; yop.setAttribute("aria-label", "Yopish");
   yop.addEventListener("click", oquvchiniYop);
-  const yuklab = yarat("a", "matn-tugma", "⬇ Yuklab olish"); yuklab.target = "_blank"; yuklab.rel = "noopener";
+  const yuklab = yarat("a", "matn-tugma oq-yuklab", "⬇"); yuklab.target = "_blank"; yuklab.rel = "noopener";
+  yuklab.title = t("Yuklab olish"); yuklab.setAttribute("aria-label", t("Yuklab olish"));
   // Qayerdaligi: «25 / 170 sahifa · 15%»
   const holatMatn = yarat("span", "oquvchi-holat");
   let jamiSahifa = k.sahifalar || null;
@@ -171,7 +182,9 @@ async function oquvchiniOch(m, k, opts = {}) {
     if (opts.joy) opts.joy(jamiSahifa ? sahifa : null, foiz, jamiSahifa);
   };
   const jaminiBelgila = (n) => { if (!jamiSahifa) jamiSahifa = n; };
-  bosh.append(yarat("b", "", k.kitob), holatMatn, ...(himoya ? [yarat("span", "himoya-belgi", "🔒 faqat o'qish")] : [yuklab]), yop);
+  const aa = tur === "audio" || tur === "yuklab" ? null : oqAaTugmasi(o);
+  bosh.append(yarat("b", "", k.kitob), holatMatn, ...(himoya ? [yarat("span", "himoya-belgi", "🔒")] : [yuklab]), ...(aa ? [aa] : []), yop);
+  oqSozQoll(o);
   const tana = yarat("div", "oquvchi-tana");
   tana.appendChild(yarat("p", "bosh-holat", "Yuklanmoqda…"));
   o.append(bosh, tana);
@@ -196,7 +209,7 @@ async function oquvchiniOch(m, k, opts = {}) {
   tana.innerHTML = "";
   try {
     if (tur === "pdf") {
-      await pdfniChiz(tana, korish.signedUrl, k.id, joyYoz, jaminiBelgila);
+      await pdfOquvchi(tana, korish.signedUrl, k, joyYoz, jaminiBelgila, o, bosh, m, !himoya && !!mening && k.profil_id === mening.id);
     } else if (tur === "audio") {
       const a = yarat("audio", "oquvchi-audio"); a.controls = true; a.src = korish.signedUrl; a.preload = "metadata";
       a.setAttribute("controlsList", "nodownload noplaybackrate"); a.addEventListener("contextmenu", oquvchiBloki);
@@ -303,6 +316,7 @@ async function epubniChiz(tana, url, id, himoya, joyYoz) {
   const r = epubKitob.renderTo(joy, { width: "100%", height: "100%", flow: "paginated", spread: "none" });
   epubKitob.rendition = r;
   r.themes.default({ body: { "font-family": "Lora, Georgia, serif !important", "line-height": "1.6", color: "#3B2A1A", background: "#FBF5E6" } });
+  if (typeof oqEpubQoll === "function") oqEpubQoll(r);
   if (himoya) {
     r.themes.default({ body: { "-webkit-user-select": "none", "user-select": "none", "-webkit-touch-callout": "none" } });
     r.hooks.content.register((c) => ["contextmenu", "copy", "cut", "dragstart", "selectstart"].forEach((t) => c.document.addEventListener(t, oquvchiBloki)));
@@ -327,52 +341,7 @@ async function epubniChiz(tana, url, id, himoya, joyYoz) {
   r.on("touchend", (e) => { if (x0 == null) return; const d = e.changedTouches[0].screenX - x0; if (Math.abs(d) > 50) (d < 0 ? r.next() : r.prev()); x0 = null; });
 }
 
-// PDF: PDF.js bilan sahifalarni chizamiz (telefondagi brauzerlar ichki PDF ko'ruvchisiga ega emas).
-// Sahifalar ekranga yaqinlashganda chiziladi; qayergacha o'qilgani eslab qolinadi.
-async function pdfniChiz(tana, url, id, joyYoz, jaminiBelgila) {
-  if (!window.pdfjsLib) await skriptYukla(PDFJS + "pdf.min.js");
-  window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.js";
-  const data = new Uint8Array(await (await fetch(url)).arrayBuffer());
-  const hujjat = await window.pdfjsLib.getDocument({ data }).promise;
-  if (jaminiBelgila) jaminiBelgila(hujjat.numPages);
-  const quti = yarat("div", "oquvchi-pdf-sahifalar");
-  tana.appendChild(quti);
-  const kenglik = Math.min(tana.clientWidth - 16, 900);
-  const birinchi = await hujjat.getPage(1);
-  const v1 = birinchi.getViewport({ scale: 1 });
-  const nisbat = v1.height / v1.width;
-  const sahifalar = [];
-  for (let n = 1; n <= hujjat.numPages; n++) {
-    const s = yarat("div", "pdf-sahifa"); s.style.height = Math.round(kenglik * nisbat) + "px"; s.style.width = kenglik + "px"; s.dataset.n = n;
-    s.appendChild(yarat("span", "pdf-raqam", `${n} / ${hujjat.numPages}`));
-    quti.appendChild(s); sahifalar.push(s);
-  }
-  const chizilgan = new Set();
-  const chiz = async (s) => {
-    const n = Number(s.dataset.n); if (chizilgan.has(n)) return; chizilgan.add(n);
-    const sahifa = await hujjat.getPage(n);
-    const v = sahifa.getViewport({ scale: 1 });
-    const zichlik = Math.min(window.devicePixelRatio || 1, 2);
-    const masshtab = (kenglik / v.width) * zichlik;
-    const vp = sahifa.getViewport({ scale: masshtab });
-    const c = yarat("canvas"); c.width = vp.width; c.height = vp.height; c.style.width = "100%";
-    await sahifa.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
-    s.insertBefore(c, s.firstChild);
-    s.style.height = "auto";   // balandlikni chizilgandan keyin bo'shatamiz — aks holda sahifa sakrab ketadi
-  };
-  const kuzatuvchi = new IntersectionObserver((yozuvlar) => yozuvlar.forEach((y) => { if (y.isIntersecting) chiz(y.target); }),
-    { root: tana, rootMargin: "800px 0px" });
-  sahifalar.forEach((s) => kuzatuvchi.observe(s));
-  // Ekranning yuqori uchdan biridagi sahifa — hozirgi sahifa; oxirigacha surilsa — oxirgi sahifa
-  const joriySahifa = () => {
-    if (tana.scrollTop + tana.clientHeight >= tana.scrollHeight - 4) return hujjat.numPages;
-    const chiziq = tana.scrollTop + tana.clientHeight / 3;
-    let n = 1;
-    for (const s of sahifalar) { if (s.offsetTop <= chiziq) n = Number(s.dataset.n); else break; }
-    return n;
-  };
-  oqishJoyiniTikla(tana, id, () => { if (joyYoz) { const n = joriySahifa(); joyYoz(n / hujjat.numPages, n); } });
-}
+// PDF o'quvchi — js/oquvchi.js (pdfOquvchi: «Matn» va «Asl» ko'rinishlari, skaner sahifalarini tanish)
 
 // ===== FAYLDAN KITOB NOMI VA MUALLIFINI ANIQLASH =====
 // EPUB (OPF), FB2, PDF (xossalar), MOBI/AZW3 (EXTH), DOCX (core.xml), MP3 (ID3v2), qolganlari — fayl nomidan.
