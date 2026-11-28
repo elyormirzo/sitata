@@ -1621,6 +1621,46 @@ html[data-mavzu="tun"] .onlayn-son { color: #8FD86B; }
   .yon-guruh-yakka { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--chegara); }
 }
 
+
+/* ===== Telefonda yon panel yig'iladi (js/panel.js — panel-mobil / panel-ochiq) ===== */
+.yon-panel-och { display: none; }
+body.panel-mobil .yon-panel { left: 0; width: auto; padding: 0; gap: 0; border-radius: 0 16px 16px 0; top: 58%; }
+body.panel-mobil .yon-panel > :not(.yon-panel-och) { display: none; }
+body.panel-mobil .yon-panel-och { display: flex; align-items: center; justify-content: center; width: 22px; height: 52px; padding: 0; border: 0;
+  background: none; color: var(--teri); cursor: pointer; }
+body.panel-mobil.panel-ochiq .yon-panel { padding: 8px 6px 8px 4px; gap: 2px; border-radius: 0 24px 24px 0; }
+body.panel-mobil.panel-ochiq .yon-panel > :not(.yon-panel-och) { display: flex; }
+body.panel-mobil.panel-ochiq .yon-panel > hr.yon-panel-chiziq { display: block; }
+body.panel-mobil.panel-ochiq .yon-panel-och { height: 32px; transform: rotate(180deg); }
+
+
+/* ===== Yangi kelganni kutib olish (js/kutibol.js) ===== */
+.tanishuv { position: relative; margin: 4px 0 14px; padding: 18px 18px 14px; border-radius: 16px; text-align: center;
+  background: linear-gradient(160deg, var(--tb-fbf3df, #FBF3DF), var(--tb-f3e3c3, #F3E3C3)); border: 1px solid var(--chegara);
+  box-shadow: 0 6px 20px rgba(80,50,20,.10); animation: tanishuvKir .5s ease-out; }
+@keyframes tanishuvKir { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.tanishuv h2 { margin: 2px 0 6px; font: 600 23px/1.25 Lora, Georgia, serif; color: var(--qora); }
+.tanishuv-kichik { margin: 0; font: 700 11px Inter, system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--teri); }
+.tanishuv-matn { margin: 0 auto 12px; max-width: 460px; font: italic 15.5px/1.5 Lora, Georgia, serif; color: var(--tm-5a4632, #5A4632); }
+.tanishuv-qadamlar { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; }
+.tanishuv-qadamlar li { display: flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 99px; background: var(--tb-fffaf0-7, rgba(255,250,240,.7));
+  border: 1px solid var(--chegara); font: 13px Inter, system-ui, sans-serif; color: var(--qora); }
+.tanishuv-qadamlar b { font-weight: 600; }
+.tanishuv-son { margin: 0; font: 12.5px Inter, system-ui, sans-serif; color: var(--kulrang); }
+.tanishuv-yop { position: absolute; top: 6px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: none;
+  font-size: 22px; line-height: 1; color: var(--kulrang); cursor: pointer; }
+.tanishuv-yop:hover { background: rgba(140,74,47,.09); color: var(--teri); }
+#oyinSahifa.tanishuvli > header > p { display: none; }
+.sovga-yozuv { margin: -4px auto 10px; text-align: center; font: italic 14px Lora, Georgia, serif; color: var(--teri); animation: tanishuvKir .5s ease-out; }
+.eslatma-karta { margin: 16px 0 6px; padding: 16px; border-radius: 14px; text-align: left;
+  background: var(--tb-fffaf0, #FFFAF0); border: 1.5px solid var(--teri); box-shadow: 0 6px 18px rgba(140,74,47,.12); }
+.eslatma-karta-sar { display: block; margin-bottom: 4px; font: 600 17px Lora, Georgia, serif; color: var(--qora); }
+.eslatma-karta > p { margin: 0 0 12px; font: 14.5px/1.5 Lora, Georgia, serif; color: var(--tm-5a4632, #5A4632); }
+.eslatma-karta .tg-kirish { margin: 0; }
+.eslatma-karta .eslatma-google { margin-top: 8px; width: 100%; justify-content: center; }
+.eslatma-karta .telegram-quti { margin: 0; border: 0; padding: 0; background: none; box-shadow: none; }
+@media (max-width: 480px) { .tanishuv h2 { font-size: 20px; } .tanishuv { padding: 16px 12px 12px; } }
+
 /* ===== TUN REJIMI (avto: asboblar/tun-rejimi.py) ===== */
 html[data-mavzu="tun"] {
   color-scheme: dark;
@@ -1656,6 +1696,7 @@ html[data-mavzu="tun"] {
   --tb-f2d06b: #272315;
   --tb-f2d06b-14: rgba(39,35,21,.14);
   --tb-f2d06b-35: rgba(39,35,21,.35);
+  --tb-f3e3c3: #352e21;
   --tb-f3ead7: #373125;
   --tb-f4b266: #271e15;
   --tb-f4ead5: #373124;
@@ -1668,6 +1709,7 @@ html[data-mavzu="tun"] {
   --tb-fbeee4: #3e2f24;
   --tb-fbf0df: #3d3323;
   --tb-fbf1ec: #3e2e27;
+  --tb-fbf3df: #3d3623;
   --tb-fbf5e6: #3e3725;
   --tb-fbf5e6-2: rgba(62,55,37,.2);
   --tb-fbf5e6-35: rgba(62,55,37,.35);
@@ -1680,7 +1722,9 @@ html[data-mavzu="tun"] {
   --tb-fffaeb-0: rgba(68,60,33,0);
   --tb-fffaeb-7: rgba(68,60,33,.7);
   --tb-fffaeb-8: rgba(68,60,33,.8);
+  --tb-fffaf0: #453921;
   --tb-fffaf0-6: rgba(69,57,33,.6);
+  --tb-fffaf0-7: rgba(69,57,33,.7);
   --tb-fffdf6: #473e22;
   --tb-ffffff: #363636;
   --tb-ffffff-14: rgba(54,54,54,.14);
@@ -1716,6 +1760,7 @@ html[data-mavzu="tun"] {
   --tm-3b2a1a: #e0d7cf;
   --tm-3c4043: #cdced0;
   --tm-3f8a2e: #b6d2b0;
+  --tm-5a4632: #d3cbc3;
   --tm-6b3e06: #e1d3c1;
   --tm-6e685e: #c0bdba;
   --tm-7a6448: #c8c0b6;

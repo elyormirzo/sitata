@@ -1025,7 +1025,23 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Meksika": "Мексика",
   "Turkiya": "Турция",
   "O'yinlar": "Игры",
-  "Kitobxonlik": "Чтение"
+  "Kitobxonlik": "Чтение",
+  "sitata.uz haqida": "О sitata.uz",
+  "Harfni bosing": "Нажмите на букву",
+  "Portret ochiladi": "Открывается портрет",
+  "5 ta xatogacha imkon": "До 5 ошибок",
+  "Buyuk insonlarning hikmatli so'zlari": "Мудрые слова великих людей",
+  "Har kuni bitta iqtibos. Muallifini toping — har bir to'g'ri harf uning portretidan bir bo'lak ochadi.": "Каждый день — одна цитата. Угадайте автора: каждая верная буква открывает часть его портрета.",
+  "{m} muallif · {i} iqtibos · o'zbek, rus va ingliz tillarida": "{m} авторов · {i} цитат · на узбекском, русском и английском",
+  "🎁 Birinchi o'yiningiz uchun sovg'a: bitta harf ochib qo'yildi": "🎁 Подарок за первую игру: одна буква уже открыта",
+  "🔔 Ertangi iqtibosni o'tkazib yubormang": "🔔 Не пропустите завтрашнюю цитату",
+  "Telegram'ni ulang — o'ynamagan kuningiz bot kechqurun eslatib qo'yadi.": "Подключите Telegram — если вы не сыграете, бот вечером напомнит.",
+  "🔥 Zo'r boshlanish! Natijangiz saqlansinmi?": "🔥 Отличное начало! Сохранить результат?",
+  "🔔 Ertaga yangi iqtibos — yana urinib ko'ring!": "🔔 Завтра новая цитата — попробуйте снова!",
+  "Telegram orqali kiring: natijalaringiz va ketma-ket kunlaringiz saqlanadi, bot esa yangi iqtibos haqida eslatib turadi.": "Войдите через Telegram: ваши результаты и серия дней сохранятся, а бот будет напоминать о новой цитате.",
+  "yoki Google bilan kirish": "или войти через Google",
+  "Onlayn duel": "Онлайн-дуэль",
+  "Saytdagi o'yinchi bilan bellashing": "Сразитесь с игроком на сайте"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2044,5 +2060,21 @@ Object.assign(TARJIMA.en, Object.assign({
   "Meksika": "Mexico",
   "Turkiya": "Turkey",
   "O'yinlar": "Games",
-  "Kitobxonlik": "Reading"
+  "Kitobxonlik": "Reading",
+  "sitata.uz haqida": "About sitata.uz",
+  "Harfni bosing": "Tap a letter",
+  "Portret ochiladi": "The portrait appears",
+  "5 ta xatogacha imkon": "Up to 5 mistakes",
+  "Buyuk insonlarning hikmatli so'zlari": "Wise words of great people",
+  "Har kuni bitta iqtibos. Muallifini toping — har bir to'g'ri harf uning portretidan bir bo'lak ochadi.": "One quote every day. Guess who said it — each correct letter reveals a piece of their portrait.",
+  "{m} muallif · {i} iqtibos · o'zbek, rus va ingliz tillarida": "{m} authors · {i} quotes · in Uzbek, Russian and English",
+  "🎁 Birinchi o'yiningiz uchun sovg'a: bitta harf ochib qo'yildi": "🎁 A gift for your first game: one letter is already revealed",
+  "🔔 Ertangi iqtibosni o'tkazib yubormang": "🔔 Don't miss tomorrow's quote",
+  "Telegram'ni ulang — o'ynamagan kuningiz bot kechqurun eslatib qo'yadi.": "Connect Telegram — on days you haven't played, the bot will remind you in the evening.",
+  "🔥 Zo'r boshlanish! Natijangiz saqlansinmi?": "🔥 Great start! Want to keep your result?",
+  "🔔 Ertaga yangi iqtibos — yana urinib ko'ring!": "🔔 A new quote tomorrow — try again!",
+  "Telegram orqali kiring: natijalaringiz va ketma-ket kunlaringiz saqlanadi, bot esa yangi iqtibos haqida eslatib turadi.": "Sign in with Telegram: your results and streak are saved, and the bot will remind you about new quotes.",
+  "yoki Google bilan kirish": "or sign in with Google",
+  "Onlayn duel": "Online duel",
+  "Saytdagi o'yinchi bilan bellashing": "Challenge a player on the site"
 }, TARJIMA.en));

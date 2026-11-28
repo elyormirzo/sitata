@@ -268,6 +268,16 @@ function yonPanel() {
   saqla.addEventListener("click", () => sahifaniSaqla(saqla));
   p.append(uchqun, yoqdi, yoqmadi, fikr, yarat("hr", "yon-panel-chiziq"), tg, ul, saqla);
 
+  // Telefonda panel yig'ilgan turadi: chetda kichik til, bosilganda ochiladi (kontentni to'smaydi)
+  const och = yarat("button", "yon-panel-och"); och.type = "button";
+  och.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  och.setAttribute("aria-label", t("Sahifa amallari")); och.setAttribute("aria-expanded", "false");
+  const ochiqmi = (v) => { document.body.classList.toggle("panel-ochiq", v); och.setAttribute("aria-expanded", String(v)); };
+  och.addEventListener("click", (e) => { e.stopPropagation(); ochiqmi(!document.body.classList.contains("panel-ochiq")); });
+  p.addEventListener("click", (e) => { if (e.target.closest(".yon-panel-tugma")) setTimeout(() => ochiqmi(false), 150); });
+  document.addEventListener("click", (e) => { if (!p.contains(e.target)) ochiqmi(false); });
+  p.prepend(och);
+
   panelYangila = () => {
     saqlashniChiz(saqla);
     bahoniYukla(yoqdi, yoqmadi);
@@ -285,6 +295,11 @@ function panelJoyiniTop() {
   const kenglik = p.offsetWidth || 52;
   const menyu = document.querySelector(".yon-menyu");
   const mr = menyu && getComputedStyle(menyu).display !== "none" ? menyu.getBoundingClientRect().right : 0;   // kompyuterdagi chap menyu
+  // Telefon (tor ekran): panel yig'iladi va ekran chetiga yopishadi
+  const mobil = window.innerWidth < 720;
+  document.body.classList.toggle("panel-mobil", mobil);
+  if (mobil) { document.body.classList.remove("panel-tor"); p.style.left = "0px"; return; }
+  document.body.classList.remove("panel-ochiq");
   const chap = r.left - kenglik - 18;
   const tor = chap < mr + 8;
   document.body.classList.toggle("panel-tor", tor);

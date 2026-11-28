@@ -80,7 +80,7 @@ async function natijaJonliQismi() {
   [["#viktorina", "❓", "Viktorina", "10 ta iqtibos — 10 ta muallif"],
    ...(TIL === "uz" ? [["#viktorina", "📚", "Maktab testlari", "O'tkan kunlar, Alpomish, Navoiy…"]] : [["#mualliflar", "🏛", "Buyuk siymolar", "Navoiy, Shekspir, Tolstoy…"]]),
    ["#lenta/hammasi", "❝", "Iqtiboslar", "Buyuk adiblarning hikmatlari"],
-   ["#mualliflar", "🪶", "Mualliflar", "Hayoti va asarlari"]].forEach(([h, belgi, nom, izoh]) => {
+   ["#duellar", "✒️", "Onlayn duel", "Saytdagi o'yinchi bilan bellashing"]].forEach(([h, belgi, nom, izoh]) => {
     const a = havola(h, "jonli-karta", "");
     a.append(yarat("span", "", belgi), yarat("b", "", t(nom)), yarat("small", "", t(izoh)));
     kartalar.appendChild(a);

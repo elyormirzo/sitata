@@ -219,6 +219,8 @@ function profilQutiniChiz() {
     }
     return;
   }
+  // Profil yo'q: kirish taklifi «eslatma kartasida» (js/kutibol.js) — Telegram va Google bilan
+  if (typeof eslatmaKartasi === "function") { quti.classList.add("yashirin"); return; }
   const p = document.createElement("p");
   p.textContent = t("Natijangiz saqlanishi, reytingga kirish va do'stlaringizga ulashish uchun Google bilan profil oching — bir bosishda:");
   quti.append(p, googleKirishTugmasi("#kim-aytgan", t("Google bilan profil ochish")));
