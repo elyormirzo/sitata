@@ -1596,6 +1596,31 @@ html[data-mavzu="tun"] .onlayn-son { color: #8FD86B; }
 .jang-tile-belgi { right: 6px; top: 8px; width: 40px; height: 40px; border-radius: 12px; font-size: 22px; opacity: .9; }
 .jang-onlayn-son { right: 50px; top: 6px; }
 
+
+/* ===== Guruhlangan menyu (telefon «Menyu» oynasi va kompyuterdagi chap menyu) ===== */
+.menyu { width: min(330px, calc(100vw - 24px)); max-height: calc(100vh - 90px); overflow-y: auto; padding: 12px 0 10px; }
+.menyu .menyu-sarlavha { margin: 10px 16px 6px; font: 700 11px Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; font-style: normal; color: var(--kulrang); }
+.menyu-tor { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 10px; }
+.menyu-tor-bir { grid-template-columns: 1fr; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--chegara); }
+.menyu a.menyu-band { display: flex; align-items: center; justify-content: flex-start; gap: 10px; padding: 9px 10px; border-radius: 10px;
+  border: 1px solid var(--chegara); background: var(--tb-fffaf0-6, rgba(255,250,240,.6)); font: 500 14.5px Lora, Georgia, serif; line-height: 1.2; min-height: 44px; }
+.menyu a.menyu-band svg { flex: none; width: 20px; height: 20px; color: var(--teri); }
+.menyu a.menyu-band span { min-width: 0; overflow-wrap: anywhere; }
+.menyu a.menyu-band.faol { box-shadow: none; border-color: var(--teri); background: rgba(140,74,47,.09); color: var(--teri); font-weight: 700; }
+.menyu-pastki { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 12px 16px 0; padding-top: 10px; border-top: 1px solid var(--chegara); }
+.menyu .menyu-pastki a { padding: 4px 0; font: italic 13.5px Lora, Georgia, serif; color: var(--kulrang); }
+.menyu .menyu-pastki a:hover { background: none; color: var(--teri); }
+.menyu .menyu-pastki a.faol { box-shadow: none; color: var(--teri); }
+.yon-guruh { display: flex; flex-direction: column; gap: 1px; }
+.yon-guruh + .yon-guruh { margin-top: 10px; }
+.yon-sarlavha { margin: 4px 12px 4px; font: 700 10.5px Inter, system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--kulrang); }
+@media (min-width: 1100px) {
+  .yon-menyu .yon-band { padding: 8px 12px; font-size: 16px; gap: 14px; }
+  .yon-menyu .yon-band svg { width: 22px; height: 22px; }
+  .yon-logo { margin-bottom: 12px; }
+  .yon-guruh-yakka { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--chegara); }
+}
+
 /* ===== TUN REJIMI (avto: asboblar/tun-rejimi.py) ===== */
 html[data-mavzu="tun"] {
   color-scheme: dark;
@@ -1655,6 +1680,7 @@ html[data-mavzu="tun"] {
   --tb-fffaeb-0: rgba(68,60,33,0);
   --tb-fffaeb-7: rgba(68,60,33,.7);
   --tb-fffaeb-8: rgba(68,60,33,.8);
+  --tb-fffaf0-6: rgba(69,57,33,.6);
   --tb-fffdf6: #473e22;
   --tb-ffffff: #363636;
   --tb-ffffff-14: rgba(54,54,54,.14);
