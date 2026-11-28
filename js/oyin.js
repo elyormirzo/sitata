@@ -24,7 +24,7 @@ const TOPLAM_ALMASHDI = 20782, ESKI_TOPLAM = 11;
 // yangi qo'shilganlari (53-dan keyingilari) birinchi navbatda chiqadi
 // TOPLAM2_SONI — shu kundan boshlab o'yinga kiradigan iqtiboslar soni (keyin qo'shilganlari kun o'rtasida o'yinni o'zgartirmasin).
 // Yangi to'plamni o'yinga qo'shish uchun: TOPLAM2_ALMASHDI ni ertangi kunga va TOPLAM2_SONI ni yangi songa o'zgartiring.
-const TOPLAM2_ALMASHDI = 20786, ESKI_TOPLAM2 = 53, TOPLAM2_SONI = 93;
+const TOPLAM2_ALMASHDI = 20786, ESKI_TOPLAM2 = 53, TOPLAM2_SONI = 105;
 // Bir muallif ketma-ket kunlarda chiqmasligi uchun — mualliflar bo'yicha navbatma-navbat (aylanma) tartib
 const KUNLIK_TOPLAM = (() => {
   const r = [...IQTIBOSLAR.slice(ESKI_TOPLAM2, TOPLAM2_SONI), ...IQTIBOSLAR.slice(0, ESKI_TOPLAM2)]
