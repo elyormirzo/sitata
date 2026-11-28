@@ -58,3 +58,14 @@ chizma/dante.jpg: https://commons.wikimedia.org/wiki/File:Portrait_de_Dante.jpg 
 chizma/navoiy.jpg: Alisher Navoiyning moyli bo'yoqdagi portreti (sayt egasi taqdim etgan surat) asosida gravyura uslubida qayta ishlangan
 chizma/laoszi.jpg: Laozining zamonaviy raqamli illyustratsiyasi (internetdan, «Fearless Soul» sayti) asosida gravyura uslubida qayta ishlangan
 chizma/martin.jpg: Jorj R. R. Martinning matbuot fotosurati (internetdan, RBK) asosida gravyura uslubida qayta ishlangan
+chizma/ali.jpg: https://commons.wikimedia.org/wiki/File:Muhammad_Ali_NYWTS.jpg — jamoat mulki (public domain)
+chizma/jordan.jpg: https://commons.wikimedia.org/wiki/File:Michael_Jordan_in_2014.jpg — jamoat mulki (public domain, AQSh harbiylari surati)
+chizma/gretzky.jpg: https://commons.wikimedia.org/wiki/File:Andrew_Scheer_with_Wayne_Gretzky_%2848055697168%29_%28cropped%29.jpg — CC0
+chizma/ronaldo.jpg: https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg — CC BY-SA 4.0
+chizma/kobe.jpg: https://commons.wikimedia.org/wiki/File:Kobe_Bryant_Dec_2014.jpg — CC BY-SA 2.0
+chizma/bruslee.jpg: https://commons.wikimedia.org/wiki/File:Bruce_Lee_as_Chen_Zhen_%284x5_cropped%29.jpg — jamoat mulki (public domain)
+chizma/jobs.jpg: https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010_%28cropped_6%29.jpg — CC BY-SA 3.0
+chizma/gandi.jpg: https://commons.wikimedia.org/wiki/File:Mahatma-Gandhi%2C_studio%2C_1931.jpg — jamoat mulki (public domain)
+chizma/linkoln.jpg: https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg — jamoat mulki (public domain)
+chizma/grem.jpg: https://commons.wikimedia.org/wiki/File:Martha_Graham_1948.jpg — jamoat mulki (public domain)
+chizma/armstrong.jpg: https://commons.wikimedia.org/wiki/File:Neil_Armstrong_pose.jpg — jamoat mulki (public domain, NASA)
