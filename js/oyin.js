@@ -22,10 +22,12 @@ const bugungiKun = Math.floor((Date.now() + 5 * 3600 * 1000) / 86400000) + KUN_S
 const TOPLAM_ALMASHDI = 20782, ESKI_TOPLAM = 11;
 // 2-kengaytirish (2026-11-29 dan): kunlik o'yinga faqat portreti bor mualliflar iqtiboslari kiradi,
 // yangi qo'shilganlari (53-dan keyingilari) birinchi navbatda chiqadi
-const TOPLAM2_ALMASHDI = 20786, ESKI_TOPLAM2 = 53;
+// TOPLAM2_SONI — shu kundan boshlab o'yinga kiradigan iqtiboslar soni (keyin qo'shilganlari kun o'rtasida o'yinni o'zgartirmasin).
+// Yangi to'plamni o'yinga qo'shish uchun: TOPLAM2_ALMASHDI ni ertangi kunga va TOPLAM2_SONI ni yangi songa o'zgartiring.
+const TOPLAM2_ALMASHDI = 20786, ESKI_TOPLAM2 = 53, TOPLAM2_SONI = 93;
 // Bir muallif ketma-ket kunlarda chiqmasligi uchun — mualliflar bo'yicha navbatma-navbat (aylanma) tartib
 const KUNLIK_TOPLAM = (() => {
-  const r = [...IQTIBOSLAR.slice(ESKI_TOPLAM2), ...IQTIBOSLAR.slice(0, ESKI_TOPLAM2)]
+  const r = [...IQTIBOSLAR.slice(ESKI_TOPLAM2, TOPLAM2_SONI), ...IQTIBOSLAR.slice(0, ESKI_TOPLAM2)]
     .filter((iq) => MUALLIFLAR[iq.muallif] && MUALLIFLAR[iq.muallif].rasm);
   const guruh = new Map();
   r.forEach((iq) => { if (!guruh.has(iq.muallif)) guruh.set(iq.muallif, []); guruh.get(iq.muallif).push(iq); });

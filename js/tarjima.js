@@ -1018,7 +1018,12 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Kanada": "Канада",
   "Gonkong": "Гонконг",
   "Hindiston": "Индия",
-  "Yamayka": "Ямайка"
+  "Yamayka": "Ямайка",
+  "Rassom": "Художник",
+  "Musiqachi": "Музыкант",
+  "Niderlandiya": "Нидерланды",
+  "Meksika": "Мексика",
+  "Turkiya": "Турция"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2030,5 +2035,10 @@ Object.assign(TARJIMA.en, Object.assign({
   "Kanada": "Canada",
   "Gonkong": "Hong Kong",
   "Hindiston": "India",
-  "Yamayka": "Jamaica"
+  "Yamayka": "Jamaica",
+  "Rassom": "Painter",
+  "Musiqachi": "Musician",
+  "Niderlandiya": "Netherlands",
+  "Meksika": "Mexico",
+  "Turkiya": "Turkey"
 }, TARJIMA.en));
