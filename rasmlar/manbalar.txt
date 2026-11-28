@@ -88,3 +88,15 @@ chizma/obama.jpg: https://commons.wikimedia.org/wiki/File:President_Barack_Obama
 chizma/otaturk.jpg: https://commons.wikimedia.org/wiki/File:Ataturk1930s.jpg — jamoat mulki (public domain, Turkiya)
 chizma/vangog.jpg: https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_%28454045%29.jpg — jamoat mulki (public domain)
 chizma/tetcher.jpg: https://commons.wikimedia.org/wiki/File:Margaret_Thatcher_stock_portrait_%28cropped%29.jpg — CC0
+chizma/kyuri.jpg: https://commons.wikimedia.org/wiki/File:Marie_Curie_c._1920s.jpg — jamoat mulki (public domain)
+chizma/darvin.jpg: https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated_crop.jpg — jamoat mulki (public domain)
+chizma/galiley.jpg: https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Portrait_of_Galileo_Galilei%2C_1636.jpg — jamoat mulki (public domain)
+chizma/xoking.jpg: https://commons.wikimedia.org/wiki/File:Stephen_Hawking.StarChild.jpg — jamoat mulki (public domain, NASA)
+chizma/seygan.jpg: https://commons.wikimedia.org/wiki/File:Carl_Sagan_Planetary_Society.JPG — jamoat mulki (public domain, NASA)
+chizma/feynman.jpg: https://commons.wikimedia.org/wiki/File:Richard_Feynman_Los_Alamos_ID_badge.jpg — jamoat mulki (public domain, AQSh hukumati)
+chizma/gyugo.jpg: https://commons.wikimedia.org/wiki/File:Victor_Hugo_by_%C3%89tienne_Carjat_1876_-_full.jpg — jamoat mulki (public domain)
+chizma/rouling.jpg: https://commons.wikimedia.org/wiki/File:J._K._Rowling_2010.jpg — CC BY 2.0
+chizma/koelo.jpg: https://commons.wikimedia.org/wiki/File:Paulo_Coelho%2C_June_2024.jpg — CC BY-SA 2.0
+chizma/gorkiy.jpg: https://commons.wikimedia.org/wiki/File:Maxim_Gorky_LOC_Restored_edit1.jpg — jamoat mulki (public domain)
+chizma/gafur.jpg: https://commons.wikimedia.org/wiki/File:%D0%93%D0%B0%D1%84%D1%83%D1%80_%D0%93%D1%83%D0%BB%D1%8F%D0%BC_%28%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%29.jpg — jamoat mulki (public domain, O'zbekiston)
+chizma/vohidov.jpg: https://commons.wikimedia.org/wiki/File:Erkin_Vohidov_6.jpg — CC BY-SA 4.0
