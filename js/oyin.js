@@ -23,8 +23,19 @@ const TOPLAM_ALMASHDI = 20782, ESKI_TOPLAM = 11;
 // 2-kengaytirish (2026-11-29 dan): kunlik o'yinga faqat portreti bor mualliflar iqtiboslari kiradi,
 // yangi qo'shilganlari (53-dan keyingilari) birinchi navbatda chiqadi
 const TOPLAM2_ALMASHDI = 20786, ESKI_TOPLAM2 = 53;
-const KUNLIK_TOPLAM = [...IQTIBOSLAR.slice(ESKI_TOPLAM2), ...IQTIBOSLAR.slice(0, ESKI_TOPLAM2)]
-  .filter((iq) => MUALLIFLAR[iq.muallif] && MUALLIFLAR[iq.muallif].rasm);
+// Bir muallif ketma-ket kunlarda chiqmasligi uchun — mualliflar bo'yicha navbatma-navbat (aylanma) tartib
+const KUNLIK_TOPLAM = (() => {
+  const r = [...IQTIBOSLAR.slice(ESKI_TOPLAM2), ...IQTIBOSLAR.slice(0, ESKI_TOPLAM2)]
+    .filter((iq) => MUALLIFLAR[iq.muallif] && MUALLIFLAR[iq.muallif].rasm);
+  const guruh = new Map();
+  r.forEach((iq) => { if (!guruh.has(iq.muallif)) guruh.set(iq.muallif, []); guruh.get(iq.muallif).push(iq); });
+  const natija = [];
+  for (let qoldi = true; qoldi;) {
+    qoldi = false;
+    guruh.forEach((q) => { if (q.length) { natija.push(q.shift()); qoldi = true; } });
+  }
+  return natija;
+})();
 const bugungi = bugungiKun < TOPLAM_ALMASHDI
   ? IQTIBOSLAR[bugungiKun % ESKI_TOPLAM]
   : bugungiKun < TOPLAM2_ALMASHDI
