@@ -427,6 +427,27 @@ const MUALLIFLAR = {
     bio_ru: "Ямайский легкоатлет, восьмикратный олимпийский чемпион, рекордсмен мира на 100 и 200 метров.",
     bio_en: "Jamaican sprinter, eight-time Olympic champion and world record holder in the 100 m and 200 m.",
   },
+  "Hasanboy Do'smatov": {
+    ism_ru: "Хасанбой Дусматов", ism_en: "Hasanboy Dusmatov",
+    davr: 21, kasb: "Sportchi", yurt: "O'zbekiston", yillar: "1993-yilda tug'ilgan", rasm: null,
+    bio: "O'zbekistonlik bokschi, Rio-2016 olimpiadasi chempioni va turnirning eng texnik bokschisiga beriladigan Vel Barker kubogi sohibi.",
+    bio_ru: "Узбекский боксёр, олимпийский чемпион Рио-2016 и обладатель Кубка Вэла Баркера как самый техничный боксёр турнира.",
+    bio_en: "Uzbek boxer, Rio 2016 Olympic champion and winner of the Val Barker Trophy for the most technical boxer of the Games.",
+  },
+  "Oksana Chusovitina": {
+    ism_ru: "Оксана Чусовитина", ism_en: "Oksana Chusovitina",
+    davr: 21, kasb: "Sportchi", yurt: "O'zbekiston", yillar: "1975-yilda tug'ilgan", rasm: null,
+    bio: "Buxoroda tug'ilgan sport gimnastikachisi, olimpiada chempioni. Sakkiz olimpiadada qatnashgan yagona gimnastikachi.",
+    bio_ru: "Гимнастка, родившаяся в Бухаре, олимпийская чемпионка и единственная гимнастка, выступившая на восьми Олимпиадах.",
+    bio_en: "Bukhara-born gymnast, Olympic champion and the only gymnast to compete at eight Olympic Games.",
+  },
+  "Bahodir Jalolov": {
+    ism_ru: "Баходир Жалолов", ism_en: "Bakhodir Jalolov",
+    davr: 21, kasb: "Sportchi", yurt: "O'zbekiston", yillar: "1994-yilda tug'ilgan", rasm: null,
+    bio: "O'zbekistonlik bokschi, og'ir vazn toifasida ikki karra olimpiada chempioni (Tokio-2020, Parij-2024).",
+    bio_ru: "Узбекский боксёр, двукратный олимпийский чемпион в супертяжёлом весе (Токио-2020, Париж-2024).",
+    bio_en: "Uzbek boxer, two-time Olympic super-heavyweight champion (Tokyo 2020, Paris 2024).",
+  },
 };
 
 // Iqtiboslar. «Kim aytgan?» o'yinida har kuni ro'yxatdan navbatdagisi chiqadi.
@@ -502,6 +523,14 @@ const IQTIBOSLAR = [
   { matn: "Ketdik!", ru: "Поехали!", en: "Let's go!", muallif: "Yuriy Gagarin", asar: "1961-yil 12-aprel, parvoz oldidan", asar_ru: "12 апреля 1961 года, перед стартом", asar_en: "12 April 1961, at liftoff" },
   { matn: "Bu inson uchun kichik bir qadam, insoniyat uchun esa ulkan sakrash.", ru: "Это один маленький шаг для человека, но гигантский скачок для человечества.", en: "That's one small step for man, one giant leap for mankind.", muallif: "Nil Armstrong", asar: "1969-yil, Oyda", asar_ru: "1969 год, на Луне", asar_en: "1969, on the Moon" },
   { matn: "Men endi afsonaman.", ru: "Теперь я легенда.", en: "I'm now a legend.", muallif: "Useyn Bolt", asar: "London olimpiadasi, 2012", asar_ru: "Олимпиада в Лондоне, 2012", asar_en: "London Olympics, 2012" },
+  { matn: "Bolaligimda Abdullayevning oltin medal olganini ko'rganman. O'shanda men ham shu tarixni takrorlab, yurtimga yana bir oltin keltirishni orzu qilganman.", ru: "В детстве я видел, как Абдуллаев получает золотую медаль. Тогда я мечтал повторить эту историю и принести стране ещё одно золото.", en: "When I was a kid, I saw Abdullayev getting the gold medal. At the time, I had a dream to repeat the story and get another gold for my country.", muallif: "Hasanboy Do'smatov", asar: "Rio-2016, finaldan keyin", asar_ru: "Рио-2016, после финала", asar_en: "Rio 2016, after the final" },
+  { matn: "Shohsupada hamma barobar — 40 yoshda bo'lasanmi, 16 yoshda.", ru: "На пьедестале все равны — тебе 40 или 16.", en: "On the podium, everyone is the same whether you are 40 or 16.", muallif: "Oksana Chusovitina", asar: "2016-yil, intervyu", asar_ru: "2016 год, интервью", asar_en: "2016 interview" },
+  { matn: "Sport menga quvonch bag'ishlayotgan ekan, nega undan ketishim kerak?", ru: "Зачем мне уходить из спорта, если он приносит мне радость?", en: "Why should I leave the sport if it brings me joy?", muallif: "Oksana Chusovitina", asar: "Olympics.com intervyusi", asar_ru: "Интервью Olympics.com", asar_en: "Olympics.com interview" },
+  { matn: "Menga chempionlik jangini berishsa, har qachon uni bajonidil qabul qilaman.", ru: "Если мне предложат чемпионский бой, я всегда с радостью его приму.", en: "If I'm offered a title fight, I will always gladly accept it.", muallif: "Bahodir Jalolov", asar: "Intervyu", asar_ru: "Интервью", asar_en: "Interview" },
+  { matn: "Buyuk ish qilishning yagona yo'li — qilayotgan ishingizni sevish.", ru: "Единственный способ делать великую работу — любить то, что вы делаете.", en: "The only way to do great work is to love what you do.", muallif: "Stiv Jobs", asar: "Stenford nutqi, 2005", asar_ru: "Речь в Стэнфорде, 2005", asar_en: "Stanford speech, 2005" },
+  { matn: "Biz hech qachon taslim bo'lmaymiz.", ru: "Мы никогда не сдадимся.", en: "We shall never surrender.", muallif: "Uinston Cherchill", asar: "1940-yil 4-iyun, parlamentdagi nutq", asar_ru: "4 июня 1940 года, речь в парламенте", asar_en: "Speech to Parliament, 4 June 1940" },
+  { matn: "Hech kimga yomonlik tilamay, hammaga mehr bilan.", ru: "Ни к кому не питая злобы, ко всем — с милосердием.", en: "With malice toward none, with charity for all.", muallif: "Avraam Linkoln", asar: "Ikkinchi inauguratsiya nutqi, 1865", asar_ru: "Вторая инаугурационная речь, 1865", asar_en: "Second Inaugural Address, 1865" },
+  { matn: "Dunyoga 50 yoshida ham 20 yoshidagidek qaragan odam hayotining 30 yilini behuda o'tkazgan.", ru: "Человек, который в 50 лет смотрит на мир так же, как в 20, потратил впустую 30 лет жизни.", en: "The man who views the world at 50 the same as he did at 20 has wasted 30 years of his life.", muallif: "Muhammad Ali", asar: "1975-yil, intervyu", asar_ru: "1975 год, интервью", asar_en: "1975 interview" },
 ];
 
 // Muallif sahifasi manzili uchun qisqa nom: "Mirzo Ulug'bek" → "mirzo-ulugbek"
