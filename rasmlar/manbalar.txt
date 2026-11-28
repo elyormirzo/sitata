@@ -69,3 +69,7 @@ chizma/gandi.jpg: https://commons.wikimedia.org/wiki/File:Mahatma-Gandhi%2C_stud
 chizma/linkoln.jpg: https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg — jamoat mulki (public domain)
 chizma/grem.jpg: https://commons.wikimedia.org/wiki/File:Martha_Graham_1948.jpg — jamoat mulki (public domain)
 chizma/armstrong.jpg: https://commons.wikimedia.org/wiki/File:Neil_Armstrong_pose.jpg — jamoat mulki (public domain, NASA)
+chizma/cherchill.jpg: https://commons.wikimedia.org/wiki/File:Sir_Winston_Churchill_-_19086236948.jpg — jamoat mulki (public domain, Kanada)
+chizma/dosmatov.jpg: https://commons.wikimedia.org/wiki/File:Hasanboy_1.jpg — CC BY 4.0
+chizma/chusovitina.jpg: https://commons.wikimedia.org/wiki/File:Oksana_Chusovitina_Portrait.jpg — CC BY 4.0
+chizma/jalolov.jpg: https://commons.wikimedia.org/wiki/File:Baxodir_Jalolov.jpg — CC BY 4.0

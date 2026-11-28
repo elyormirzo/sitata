@@ -443,7 +443,7 @@ const MUALLIFLAR = {
   },
   "Bahodir Jalolov": {
     ism_ru: "Баходир Жалолов", ism_en: "Bakhodir Jalolov",
-    davr: 21, kasb: "Sportchi", yurt: "O'zbekiston", yillar: "1994-yilda tug'ilgan", rasm: null,
+    davr: 21, kasb: "Sportchi", yurt: "O'zbekiston", yillar: "1994-yilda tug'ilgan", rasm: "rasmlar/chizma/jalolov.jpg",
     bio: "O'zbekistonlik bokschi, og'ir vazn toifasida ikki karra olimpiada chempioni (Tokio-2020, Parij-2024).",
     bio_ru: "Узбекский боксёр, двукратный олимпийский чемпион в супертяжёлом весе (Токио-2020, Париж-2024).",
     bio_en: "Uzbek boxer, two-time Olympic super-heavyweight champion (Tokyo 2020, Paris 2024).",
