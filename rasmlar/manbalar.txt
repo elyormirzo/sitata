@@ -75,3 +75,14 @@ chizma/chusovitina.jpg: https://commons.wikimedia.org/wiki/File:Oksana_Chusoviti
 chizma/jalolov.jpg: https://commons.wikimedia.org/wiki/File:Baxodir_Jalolov.jpg — CC BY 4.0
 chizma/gagarin.jpg: https://commons.wikimedia.org/wiki/File:Yuri_Gagarin_with_awards_%28cropped%29_2.jpg — CC BY 4.0
 chizma/bolt.jpg: https://commons.wikimedia.org/wiki/File:Usain_Bolt_smiling_Berlin_2009.JPG — GNU FDL (qayta ishlangan nusxa ham shu litsenziya ostida)
+chizma/pikasso.jpg: https://commons.wikimedia.org/wiki/File:Pablo_picasso_1.jpg — jamoat mulki (public domain)
+chizma/leonardo.jpg: https://commons.wikimedia.org/wiki/File:Francesco_Melzi_-_Portrait_of_Leonardo_%28colour_correction%29.png — jamoat mulki (public domain)
+chizma/frida.jpg: https://commons.wikimedia.org/wiki/File:Frida_Kahlo%2C_by_Guillermo_Kahlo.jpg — jamoat mulki (public domain)
+chizma/marli.jpg: https://commons.wikimedia.org/wiki/File:Bob_Marley_circa_1976_%28cropped%29.jpg — jamoat mulki (public domain)
+chizma/lennon.jpg: https://commons.wikimedia.org/wiki/File:John_Lennon_%22Walls_and_Bridges%22_1974_press_photo_2_%28color%29_%28cropped%29.jpg — jamoat mulki (public domain)
+chizma/kennedi.jpg: https://commons.wikimedia.org/wiki/File:John_F._Kennedy%2C_White_House_color_photo_portrait.jpg — jamoat mulki (public domain, Oq uy surati)
+chizma/fdr.jpg: https://commons.wikimedia.org/wiki/File:FDR-1944-Campaign-Portrait_%283x4_retouched%2C_cropped%29.jpg — CC BY 2.0
+chizma/teddi.jpg: https://commons.wikimedia.org/wiki/File:Theodore_Roosevelt_by_the_Pach_Bros_%284x5_cropped%29_%283%29.jpg — jamoat mulki (public domain)
+chizma/napoleon.jpg: https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg — jamoat mulki (public domain)
+chizma/obama.jpg: https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg — jamoat mulki (public domain, Oq uy rasmiy surati)
+chizma/otaturk.jpg: https://commons.wikimedia.org/wiki/File:Ataturk1930s.jpg — jamoat mulki (public domain, Turkiya)
