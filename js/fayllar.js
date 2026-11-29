@@ -71,6 +71,10 @@ function faylQatori(m, k, yangila) {
     q.appendChild(yarat("span", "fayl-belgi", `📄 ${(kengaytma(k.fayl_nomi || k.fayl_yoli) || "fayl").toUpperCase()} · ${hajmMatni(k.fayl_hajmi)}`));
     const och = yarat("button", "amal tanlangan", tur === "audio" ? "▶ Tinglash" : tur === "yuklab" ? "⬇ Yuklab olish" : "📖 O'qish"); och.type = "button";
     och.addEventListener("click", () => oquvchiniOch(m, k, { joy: oqishJoyiniYozgich(m, k), yopilganda: yangila }));
+    // Sayt yangilanganda ochiq turgan kitob qayta ochiladi
+    try {
+      if (sessionStorage.getItem("sitataQaytaOch") === String(k.id)) { sessionStorage.removeItem("sitataQaytaOch"); setTimeout(() => och.click(), 400); }
+    } catch (e) {}
     const ol = yarat("button", "matn-tugma", "faylni olib tashlash"); ol.type = "button";
     ol.addEventListener("click", async () => {
       if (!confirm("Faylni o'chirasizmi? Kitob javonda qoladi.")) return;

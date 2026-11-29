@@ -13,18 +13,25 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     setInterval(tekshir, 20 * 60 * 1000);
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") tekshir(); });
   }).catch(() => {}));
-  // Yangi versiya ishga tushdi — sahifani yangilaymiz (kitob o'qilayotgan yoki matn yozilayotgan bo'lsa — keyinroq)
+  // Yangi versiya ishga tushdi — sahifani yangilaymiz.
+  // Matn yozilayotgan bo'lsa — kutamiz. Kitob ochiq bo'lsa — yangilanib, o'sha kitob qayta ochiladi (o'qilgan joy saqlangan).
   const boshidanBor = !!navigator.serviceWorker.controller;
-  let yangilanadi = false;
+  let yangilanishKutmoqda = false;
   const yangila = () => {
-    const band = document.body.classList.contains("oquvchi-ochiq") || /^(TEXTAREA|INPUT)$/.test((document.activeElement || {}).tagName || "");
-    if (band) { setTimeout(yangila, 30000); return; }
+    if (/^(TEXTAREA|INPUT)$/.test((document.activeElement || {}).tagName || "")) { setTimeout(yangila, 20000); return; }
+    try {
+      if (document.body.classList.contains("oquvchi-ochiq") && typeof oqJoriy !== "undefined" && oqJoriy && oqJoriy.k)
+        sessionStorage.setItem("sitataQaytaOch", String(oqJoriy.k.id));
+    } catch (e) {}
     location.reload();
   };
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!boshidanBor || yangilanadi) return;
-    yangilanadi = true; yangila();
+    if (!boshidanBor || yangilanishKutmoqda) return;
+    yangilanishKutmoqda = true;
+    // Foydalanuvchi ekranda bo'lsa — darhol; fonda bo'lsa — qaytganida
+    if (document.visibilityState === "visible") yangila();
   });
+  document.addEventListener("visibilitychange", () => { if (yangilanishKutmoqda && document.visibilityState === "visible") yangila(); });
 }
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
