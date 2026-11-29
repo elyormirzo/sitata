@@ -1179,7 +1179,16 @@ Object.assign(TARJIMA.ru, Object.assign({
   "🔒 Yopiq guruh": "🔒 Закрытая группа",
   "{a} ishtirokchi · {b} to'g'ri javob": "{a} участников · {b} верных ответов",
   "📣 Guruhingizda ham o'ynang!": "📣 Играйте и в своей группе!",
-  "Botni Telegram guruhiga qo'shing — har kuni 10:00 da yangi savol, kim birinchi topadi?": "Добавьте бота в Telegram-группу — каждый день в 10:00 новый вопрос, кто угадает первым?"
+  "Botni Telegram guruhiga qo'shing — har kuni 10:00 da yangi savol, kim birinchi topadi?": "Добавьте бота в Telegram-группу — каждый день в 10:00 новый вопрос, кто угадает первым?",
+  "Qaysi joy nomi «{k}» kitobida tilga olinadi?": "Какое место упоминается в книге «{k}»?",
+  "«{k}» kitobida qaysi yil tilga olinadi?": "Какой год упоминается в книге «{k}»?",
+  "Gapni davom ettiring: «{g} …»": "Продолжите фразу: «{g} …»",
+  "📍 joylar": "📍 места",
+  "📅 yillar": "📅 годы",
+  "✂️ gapni davom ettirish": "✂️ продолжить фразу",
+  "Qayerda tug'ilgan?": "Где родился?",
+  "Adib va olimlarning tug'ilgan joyi": "Где родились писатели и учёные",
+  "{0} qayerda tug'ilgan?": "Где родился {0}?"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2351,5 +2360,14 @@ Object.assign(TARJIMA.en, Object.assign({
   "🔒 Yopiq guruh": "🔒 Private group",
   "{a} ishtirokchi · {b} to'g'ri javob": "{a} players · {b} correct answers",
   "📣 Guruhingizda ham o'ynang!": "📣 Play in your group too!",
-  "Botni Telegram guruhiga qo'shing — har kuni 10:00 da yangi savol, kim birinchi topadi?": "Add the bot to a Telegram group — a new question every day at 10:00, who guesses first?"
+  "Botni Telegram guruhiga qo'shing — har kuni 10:00 da yangi savol, kim birinchi topadi?": "Add the bot to a Telegram group — a new question every day at 10:00, who guesses first?",
+  "Qaysi joy nomi «{k}» kitobida tilga olinadi?": "Which place is mentioned in “{k}”?",
+  "«{k}» kitobida qaysi yil tilga olinadi?": "Which year is mentioned in “{k}”?",
+  "Gapni davom ettiring: «{g} …»": "Finish the sentence: “{g} …”",
+  "📍 joylar": "📍 places",
+  "📅 yillar": "📅 years",
+  "✂️ gapni davom ettirish": "✂️ finish the sentence",
+  "Qayerda tug'ilgan?": "Where were they born?",
+  "Adib va olimlarning tug'ilgan joyi": "Birthplaces of writers and scholars",
+  "{0} qayerda tug'ilgan?": "Where was {0} born?"
 }, TARJIMA.en));

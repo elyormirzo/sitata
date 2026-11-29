@@ -177,6 +177,21 @@ const ADABIYOT_MAVZULARI = {
       ["«Monte-Kristo grafi»", "Aleksandr Dyuma"], ["«Martin Iden»", "Jek London"], ["«Iliada»", "Gomer"], ["«Yuz yillik tanholik»", "Gabriel Garsia Markes"],
     ],
   },
+  joy: {
+    nom: "Qayerda tug'ilgan?", belgi: "📍", izoh: "Adib va olimlarning tug'ilgan joyi", aralash: true,
+    shablon: "{0} qayerda tug'ilgan?",
+    // [shaxs, tug'ilgan joy] — variantlar boshqa joylardan olinadi
+    juftlar: [
+      ["Alisher Navoiy", "Hirot"], ["Zahiriddin Muhammad Bobur", "Andijon"], ["Amir Temur", "Kesh (Shahrisabz)"], ["Mirzo Ulug'bek", "Sultoniya (Eron)"],
+      ["Abu Ali ibn Sino", "Afshona (Buxoro yaqinida)"], ["Abu Rayhon Beruniy", "Kat (Xorazm)"], ["Imom al-Buxoriy", "Buxoro"],
+      ["Yusuf Xos Hojib", "Bolasog'un"], ["Abdulla Qodiriy", "Toshkent"], ["Cho'lpon", "Andijon"], ["Oybek", "Toshkent"],
+      ["Abdulla Qahhor", "Qo'qon"], ["Hamza Hakimzoda Niyoziy", "Qo'qon"], ["Mahmudxo'ja Behbudiy", "Samarqand"], ["Abdurauf Fitrat", "Buxoro"],
+      ["Furqat", "Qo'qon"], ["Uvaysiy", "Marg'ilon"], ["Ogahiy", "Xiva"], ["Erkin Vohidov", "Oltiariq"], ["Abdulla Oripov", "Koson"],
+      ["Fyodor Dostoyevskiy", "Moskva"], ["Aleksandr Pushkin", "Moskva"], ["Lev Tolstoy", "Yasnaya Polyana"], ["Uilyam Shekspir", "Stratford"],
+      ["Viktor Gyugo", "Bezanson"], ["Iogann Volfgang Gyote", "Frankfurt"], ["Dante Aligyeri", "Florensiya"], ["Chingiz Aytmatov", "Sheker (Talas)"],
+      ["Ernest Xeminguey", "Ouk-Park (Chikago yaqinida)"],
+    ],
+  },
   qahramon: {
     nom: "Qahramon qaysi asardan?", belgi: "🎭", izoh: "Qahramonni asari bilan moslang", aralash: true,
     shablon: "{0} — qaysi asar qahramoni?",

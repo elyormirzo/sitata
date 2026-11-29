@@ -127,12 +127,112 @@ function qahramonSavollari(xatboshilar, k, soni = 2) {
       if (i > 0 && !/[.!?…:»"”—–-]$/.test(sozlar[i - 1])) ortada.add(w);   // gap o'rtasida ham bosh harf bilan — demak ism
     });
   });
-  const ismlar = [...kattasi.entries()].filter(([w, n]) => n >= 3 && ortada.has(w) && (kichigi.get(w.toLowerCase()) || 0) < n * 0.2).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([w]) => w);
+  const ismlar = [...kattasi.entries()].filter(([w, n]) => n >= 3 && ortada.has(w) && !joyniTop(w.replace(/[ʻ’‘`]/g, "'")) && (kichigi.get(w.toLowerCase()) || 0) < n * 0.2).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([w]) => w);
   if (!ismlar.length) return [];
   const begona = BEGONA_ISMLAR.filter((x) => !kattasi.has(x) && !xatboshilar.some((p) => p.includes(x)));
   return aralashtir(ismlar.slice(0, 5), Math.random).slice(0, soni).map((ism) => ({
     tur: "q", s: t("Qaysi ism «{k}» kitobida uchraydi?", { k: k.kitob }), togri: ism, v: aralashtir([ism, ...aralashtir(begona, Math.random).slice(0, 3)], Math.random),
   })).filter((q) => q.v.length === 4);
+}
+
+// ---------- Joy nomlari: shaharlar, viloyatlar, davlatlar, daryolar ----------
+// [nom, tur] — tur: s (shahar), v (viloyat/o'lka), d (davlat), y (daryo/ko'l/tog'). Lotin, kirill va inglizcha shakllar.
+const JOY_INGLIZ_SHAHAR = ["Tashkent", "Samarkand", "Bukhara", "Khiva", "Moscow", "Paris", "London", "Berlin", "Rome", "Vienna", "Madrid", "Istanbul", "Tehran",
+  "Baghdad", "Delhi", "Kabul", "Beijing", "Tokyo", "Boston", "Chicago", "Washington", "Dublin", "Edinburgh", "Oxford", "Cambridge"];
+const JOY_INGLIZ_DAVLAT = ["England", "France", "Germany", "America", "Russia", "India", "China", "Italy", "Spain", "Egypt"];
+const JOY_INGLIZ = new Set([...JOY_INGLIZ_SHAHAR, ...JOY_INGLIZ_DAVLAT, "Thames"]);
+const JOYLAR = [
+  ...["Toshkent", "Samarqand", "Buxoro", "Xiva", "Qo'qon", "Marg'ilon", "Andijon", "Namangan", "Farg'ona", "Termiz", "Qarshi", "Nukus", "Jizzax",
+    "Guliston", "Navoiy", "Urganch", "Shahrisabz", "Kattaqo'rg'on", "Chirchiq", "Angren", "Olmaliq", "Denov", "Kogon", "G'ijduvon", "Rishton",
+    "Chust", "Kosonsoy", "Asaka", "Quvasoy", "Bekobod", "Zomin", "Nurota", "Xo'jand", "O'sh", "Hirot", "Kobul", "Balx", "Marv", "Nishopur",
+    "Mashhad", "Tehron", "Isfahon", "Sheroz", "Bag'dod", "Damashq", "Makka", "Madina", "Qohira", "Istanbul", "Anqara", "Dehli", "Agra",
+    "Moskva", "Peterburg", "Qozon", "Dushanbe", "Bishkek", "Olmaota", "Ashxobod", "Parij", "London", "Berlin", "Rim", "Vena", "Praga",
+    "Madrid", "Pekin", "Tokio", "Nyu-York", "Vashington"].map((x) => [x, "s"]),
+  ...["Ташкент", "Самарканд", "Бухара", "Хива", "Коканд", "Маргилан", "Андижан", "Наманган", "Фергана", "Термез", "Москва", "Петербург",
+    "Казань", "Киев", "Париж", "Лондон", "Берлин", "Рим", "Вена", "Стамбул", "Тегеран", "Багдад", "Дели", "Кабул", "Герат"].map((x) => [x, "s"]),
+  ...JOY_INGLIZ_SHAHAR.map((x) => [x, "s"]),
+  ...["Xorazm", "Qoraqalpog'iston", "Turkiston", "Movarounnahr", "Xuroson", "Qashqadaryo", "Surxondaryo", "Sibir", "Kavkaz", "Qrim",
+    "Туркестан", "Хорезм", "Сибирь", "Кавказ", "Крым"].map((x) => [x, "v"]),
+  ...["O'zbekiston", "Rossiya", "Hindiston", "Xitoy", "Eron", "Afg'oniston", "Turkiya", "Misr", "Arabiston", "Fransiya", "Angliya", "Germaniya",
+    "Amerika", "Yaponiya", "Italiya", "Ispaniya", "Qozog'iston", "Tojikiston", "Qirg'iziston", "Turkmaniston",
+    "Узбекистан", "Россия", "Индия", "Китай", "Иран", "Турция", "Египет", "Франция", "Англия", "Германия", "Америка", "Япония",
+    ...JOY_INGLIZ_DAVLAT].map((x) => [x, "d"]),
+  ...["Amudaryo", "Sirdaryo", "Zarafshon", "Orol", "Volga", "Nil", "Dnepr", "Амударья", "Сырдарья", "Волга", "Нева", "Thames"].map((x) => [x, "y"]),
+];
+const JOY_XARITA = new Map(JOYLAR.map(([n, tur]) => [n.toLocaleLowerCase(), { n, tur }]));
+// So'z oxiridagi qo'shimchalar: Toshkentga, Samarqanddan, Buxoroning, Moskvada, Москве …
+const JOY_QOSHIMCHA = /^(ga|ka|qa|da|ta|dan|tan|ning|ni|dagi|dagilar|lik|liklar|gacha|day|dek|в|е|у|а|ы|ом|ой|ую|ский|ская|ские|'s)?$/i;
+const yozuvi = (x) => (/[А-Яа-яЁё]/.test(x) ? "k" : JOY_INGLIZ.has(x) ? "e" : "l");   // kirill / inglizcha / o'zbek lotin
+// Kirill nomlarning asosi: Москва → москв (Москве, Москву, Москвой), Сибирь → сибир (Сибири)
+const JOY_ASOS = new Map(JOYLAR.filter(([n]) => /[а-яё]/i.test(n) && /[аяь]$/i.test(n)).map(([n, tur]) => [n.toLocaleLowerCase().slice(0, -1), { n, tur }]));
+function joyniTop(soz) {
+  const w = soz.toLocaleLowerCase();
+  if (JOY_XARITA.has(w)) return JOY_XARITA.get(w);
+  if (/[а-яё]/.test(w)) {
+    for (let i = w.length - 1; i >= 3; i--) if (JOY_ASOS.has(w.slice(0, i)) && /^(а|я|е|у|ю|ы|и|ой|ей|ою|ью|ь)$/.test(w.slice(i))) return JOY_ASOS.get(w.slice(0, i));
+  }
+  for (let i = Math.min(w.length - 1, 16); i >= 3; i--) {
+    const bosh = w.slice(0, i);
+    if (JOY_XARITA.has(bosh) && JOY_QOSHIMCHA.test(w.slice(i))) return JOY_XARITA.get(bosh);
+  }
+  return null;
+}
+function joySavollari(xatboshilar, k, soni = 1) {
+  const sanoq = new Map();
+  xatboshilar.forEach((x) => x.split(/\s+/).forEach((w0) => {
+    const w = duelSozi(w0).replace(/[ʻ’‘`]/g, "'");
+    if (!/^\p{Lu}/u.test(w)) return;
+    const j = joyniTop(w);
+    if (j) sanoq.set(j.n, (sanoq.get(j.n) || 0) + 1);
+  }));
+  const topilgan = [...sanoq.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).map(([n]) => n);
+  if (!topilgan.length) return [];
+  return aralashtir(topilgan.slice(0, 5), Math.random).slice(0, soni).map((joy) => {
+    const { tur } = JOY_XARITA.get(joy.toLocaleLowerCase());
+    const yoz = yozuvi(joy);
+    // Chalg'ituvchilar: shu turdagi (shahar → shahar), shu yozuvdagi va kitobda uchramaydigan joylar
+    let xato = aralashtir(JOYLAR.filter(([n, tr]) => tr === tur && yozuvi(n) === yoz && !sanoq.has(n)).map(([n]) => n), Math.random).slice(0, 3);
+    if (xato.length < 3) xato = [...xato, ...aralashtir(JOYLAR.filter(([n]) => yozuvi(n) === yoz && !sanoq.has(n) && !xato.includes(n)).map(([n]) => n), Math.random).slice(0, 3 - xato.length)];
+    return { tur: "j", s: t("Qaysi joy nomi «{k}» kitobida tilga olinadi?", { k: k.kitob }), togri: joy, v: aralashtir([joy, ...xato], Math.random) };
+  }).filter((q) => q.v.length === 4);
+}
+
+// ---------- Yillar: «Kitobda qaysi yil tilga olinadi?» ----------
+function yilSavollari(xatboshilar, k, soni = 1) {
+  const sanoq = new Map();
+  xatboshilar.forEach((x) => (x.match(/(?<![\d.,])(1[0-9]{3}|20[0-2][0-9])(?=(-?yil|-?йил|\s*(yil|йил|год|г\.)|[\s,.;:)]|$))/g) || []).forEach((y) => {
+    const n = Number(y);
+    if (n >= 1000 && n <= 2030) sanoq.set(n, (sanoq.get(n) || 0) + 1);
+  }));
+  const yillar = [...sanoq.keys()];
+  if (!yillar.length) return [];
+  return aralashtir(yillar, Math.random).slice(0, soni).map((y) => {
+    const xato = new Set();
+    for (let u = 0; xato.size < 3 && u < 50; u++) {
+      const d = (Math.random() < 0.5 ? -1 : 1) * (3 + Math.floor(Math.random() * 45));
+      const z = y + d;
+      if (z >= 1000 && z <= 2030 && !sanoq.has(z)) xato.add(z);
+    }
+    return { tur: "y", s: t("«{k}» kitobida qaysi yil tilga olinadi?", { k: k.kitob }), togri: String(y), v: aralashtir([String(y), ...[...xato].map(String)], Math.random) };
+  }).filter((q) => q.v.length === 4);
+}
+
+// ---------- Gapni davom ettiring: jumlaning boshi beriladi, to'g'ri davomini topish ----------
+function davomSavollari(xatboshilar, soni = 2) {
+  const gaplar = [];
+  xatboshilar.forEach((x) => (x.match(/[^.!?…]+[.!?…]+/g) || []).forEach((g) => {
+    g = g.replace(/\s+/g, " ").trim();
+    const n = g.split(" ").length;
+    if (n >= 10 && n <= 28 && g.length <= 180 && matnSifati(g) >= 0.85) gaplar.push(g);
+  }));
+  if (gaplar.length < 8) return [];
+  const bolakla = (g) => { const w = g.split(" "), o = Math.ceil(w.length / 2); return [w.slice(0, o).join(" "), w.slice(o).join(" ")]; };
+  const juftlar = gaplar.map(bolakla).filter(([, b]) => b.length <= 90 && b.length >= 12);
+  return aralashtir(juftlar, Math.random).slice(0, soni).map(([bosh, davom]) => {
+    const yaqin = juftlar.filter(([b2, d2]) => b2 !== bosh && d2 !== davom && Math.abs(d2.length - davom.length) <= davom.length * 0.4).map(([, d2]) => d2);
+    const xato = aralashtir(yaqin.length >= 3 ? yaqin : juftlar.filter(([b2]) => b2 !== bosh).map(([, d2]) => d2), Math.random).slice(0, 3);
+    return { tur: "d", s: t("Gapni davom ettiring: «{g} …»", { g: bosh }), togri: davom, v: aralashtir([davom, ...xato], Math.random) };
+  }).filter((q) => q.v.length === 4);
 }
 
 // Kitobxonlar yozgan savollar (shu nomdagi kitob bo'yicha)
@@ -269,12 +369,14 @@ async function kitobDueli(id) {
   try {
     const xb = await kitobXatboshilari(m, k, (x) => { holat.textContent = x; });
     // Tarkib: kitobxonlar savollari (5 tagacha) + muallif + qahramonlar + kitobdagi jumlalar (qolgani)
-    const qolda = aralashtir(ozimiz, Math.random).slice(0, 5).map((x) => ({ tur: "u", id: x.id, s: x.savol, togri: x.togri, v: aralashtir([x.togri, ...x.xatolar], Math.random) }));
+    const qolda = aralashtir(ozimiz, Math.random).slice(0, 3).map((x) => ({ tur: "u", id: x.id, s: x.savol, togri: x.togri, v: aralashtir([x.togri, ...x.xatolar], Math.random) }));
     const muallif = muallifSavoli(k);
-    const qahramonlar = qahramonSavollari(xb, k, 2);
-    const boshqa = [...qolda, ...(muallif ? [muallif] : []), ...qahramonlar];
+    const qahramonlar = qahramonSavollari(xb, k, 1);
+    // Har turdan ozroq — duel xilma-xil bo'lsin: joy, yil, gapni davom ettirish
+    const boshqa = [...qolda, ...(muallif ? [muallif] : []), ...qahramonlar, ...joySavollari(xb, k, 1), ...yilSavollari(xb, k, 1), ...davomSavollari(xb, 1)];
     const jumlalar = kitobdanSavollar(xb, Math.max(0, JANG_SAVOL_SONI - boshqa.length));
-    savollar = aralashtir([...boshqa, ...jumlalar], Math.random).slice(0, JANG_SAVOL_SONI);
+    // Avval kitobxonlar savollari va har turdan bittadan, qolgani — kitobdagi jumlalar; keyin aralashtiramiz
+    savollar = aralashtir([...boshqa, ...jumlalar].slice(0, JANG_SAVOL_SONI), Math.random);
     if (jumlalar.length < 3 && boshqa.length < 5) savollar = [];
   } catch (e) {
     holat.textContent = e && e.message === "format" ? t("Bu format bo'yicha duel qilib bo'lmaydi (PDF, EPUB, FB2, TXT yoki DOCX kerak).") : t("Kitob matnini o'qib bo'lmadi.");
@@ -289,7 +391,7 @@ async function kitobDueli(id) {
   jangKitob = { mavzu, savollar };
   // Namuna savol
   const namuna = yarat("div", "jang-namuna");
-  const sanoq = [[(x) => x.k, "📝 kitobdagi jumladan so'z topish"], [(x) => x.tur === "m", "✍️ muallif"], [(x) => x.tur === "q", "🎭 qahramonlar"], [(x) => x.tur === "u", "👥 kitobxonlar savollari"]]
+  const sanoq = [[(x) => x.k, "📝 kitobdagi jumladan so'z topish"], [(x) => x.tur === "m", "✍️ muallif"], [(x) => x.tur === "q", "🎭 qahramonlar"], [(x) => x.tur === "j", "📍 joylar"], [(x) => x.tur === "y", "📅 yillar"], [(x) => x.tur === "d", "✂️ gapni davom ettirish"], [(x) => x.tur === "u", "👥 kitobxonlar savollari"]]
     .map(([f, nom]) => [savollar.filter(f).length, nom]).filter(([n]) => n > 0).map(([n, nom]) => `${t(nom)}: ${n}`);
   namuna.append(yarat("p", "jang-mavzu-sarlavha", t("Savollar shunday bo'ladi:")),
     yarat("blockquote", "jang-iqtibos jang-kitob-gap", (savollar.find((x) => x.k) || savollar[0]).s),
