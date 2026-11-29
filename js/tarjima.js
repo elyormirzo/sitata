@@ -1170,7 +1170,16 @@ Object.assign(TARJIMA.ru, Object.assign({
   "✓ Rahmat! Shikoyatingiz admin tomonidan ko'rib chiqiladi.": "✓ Спасибо! Администратор рассмотрит жалобу.",
   "Bugun juda ko'p shikoyat yubordingiz.": "Сегодня вы отправили слишком много жалоб.",
   "Yuborib bo'lmadi — qayta urinib ko'ring.": "Не удалось отправить — попробуйте ещё раз.",
-  "Bu savolni kitobxon yozgan. Nima noto'g'ri?": "Этот вопрос написал читатель. Что не так?"
+  "Bu savolni kitobxon yozgan. Nima noto'g'ri?": "Этот вопрос написал читатель. Что не так?",
+  "Telegram guruhingizga «Kunning savoli»": "«Вопрос дня» в вашу Telegram-группу",
+  "Botni sinf, oila yoki do'stlar guruhiga qo'shing — har kuni soat 10:00 da mashhur iqtibos tashlaydi. Kim birinchi bo'lib muallifni topadi? Har dushanba — haftaning chempionlari.": "Добавьте бота в группу класса, семьи или друзей — каждый день в 10:00 он присылает известную цитату. Кто первым угадает автора? По понедельникам — чемпионы недели.",
+  "➕ Botni guruhga qo'shish": "➕ Добавить бота в группу",
+  "Bot {n} ta guruhda ishlayapti": "Бот работает в {n} группах",
+  "Shu haftaning eng faol guruhlari": "Самые активные группы недели",
+  "🔒 Yopiq guruh": "🔒 Закрытая группа",
+  "{a} ishtirokchi · {b} to'g'ri javob": "{a} участников · {b} верных ответов",
+  "📣 Guruhingizda ham o'ynang!": "📣 Играйте и в своей группе!",
+  "Botni Telegram guruhiga qo'shing — har kuni 10:00 da yangi savol, kim birinchi topadi?": "Добавьте бота в Telegram-группу — каждый день в 10:00 новый вопрос, кто угадает первым?"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2333,5 +2342,14 @@ Object.assign(TARJIMA.en, Object.assign({
   "✓ Rahmat! Shikoyatingiz admin tomonidan ko'rib chiqiladi.": "✓ Thanks! An admin will review your report.",
   "Bugun juda ko'p shikoyat yubordingiz.": "You've sent too many reports today.",
   "Yuborib bo'lmadi — qayta urinib ko'ring.": "Couldn't send — please try again.",
-  "Bu savolni kitobxon yozgan. Nima noto'g'ri?": "A reader wrote this question. What's wrong?"
+  "Bu savolni kitobxon yozgan. Nima noto'g'ri?": "A reader wrote this question. What's wrong?",
+  "Telegram guruhingizga «Kunning savoli»": "“Question of the day” for your Telegram group",
+  "Botni sinf, oila yoki do'stlar guruhiga qo'shing — har kuni soat 10:00 da mashhur iqtibos tashlaydi. Kim birinchi bo'lib muallifni topadi? Har dushanba — haftaning chempionlari.": "Add the bot to your class, family or friends group — every day at 10:00 it posts a famous quote. Who will guess the author first? Every Monday — champions of the week.",
+  "➕ Botni guruhga qo'shish": "➕ Add the bot to a group",
+  "Bot {n} ta guruhda ishlayapti": "The bot is active in {n} groups",
+  "Shu haftaning eng faol guruhlari": "Most active groups this week",
+  "🔒 Yopiq guruh": "🔒 Private group",
+  "{a} ishtirokchi · {b} to'g'ri javob": "{a} players · {b} correct answers",
+  "📣 Guruhingizda ham o'ynang!": "📣 Play in your group too!",
+  "Botni Telegram guruhiga qo'shing — har kuni 10:00 da yangi savol, kim birinchi topadi?": "Add the bot to a Telegram group — a new question every day at 10:00, who guesses first?"
 }, TARJIMA.en));

@@ -16,10 +16,41 @@ function guruhXatosi(e) {
 }
 
 // ---------- #guruhlar ----------
+// Telegram guruhlari: «Kunning savoli» boti (har kuni 10:00) — qo'shish tugmasi va haftalik reyting
+function telegramGuruhKartasi() {
+  const k = yarat("section", "tg-guruh-karta");
+  k.append(yarat("p", "tg-guruh-belgi", "📣"), yarat("h3", "", t("Telegram guruhingizga «Kunning savoli»")),
+    yarat("p", "", t("Botni sinf, oila yoki do'stlar guruhiga qo'shing — har kuni soat 10:00 da mashhur iqtibos tashlaydi. Kim birinchi bo'lib muallifni topadi? Har dushanba — haftaning chempionlari.")));
+  const tugma = yarat("a", "tg-guruh-tugma", t("➕ Botni guruhga qo'shish")); tugma.target = "_blank"; tugma.rel = "noopener";
+  tugma.href = "https://t.me/";
+  k.appendChild(tugma);
+  if (typeof telegramBotNomi === "function") telegramBotNomi().then((bot) => { if (bot) tugma.href = `https://t.me/${bot}?startgroup=sitata`; else tugma.remove(); });
+  const reyting = yarat("div", "tg-guruh-reyting");
+  k.appendChild(reyting);
+  if (BAZA_YOQIQ) mijozOl().then((m) => m.rpc("tg_guruhlar_reytingi")).then(({ data }) => {
+    if (!data) return;
+    reyting.appendChild(yarat("p", "tg-guruh-son", t("Bot {n} ta guruhda ishlayapti", { n: data.guruhlar || 0 })));
+    const r = (data.royxat || []).slice(0, 10);
+    if (!r.length) return;
+    reyting.appendChild(yarat("p", "jang-mavzu-sarlavha", t("Shu haftaning eng faol guruhlari")));
+    const ol = yarat("ol", "tg-guruh-royxat");
+    r.forEach((g) => {
+      const li = yarat("li");
+      const nom = g.username ? havola("https://t.me/" + g.username, "", g.nom || "@" + g.username) : yarat("span", "", t("🔒 Yopiq guruh"));
+      if (g.username) { nom.target = "_blank"; nom.rel = "noopener"; }
+      li.append(nom, yarat("small", "", t("{a} ishtirokchi · {b} to'g'ri javob", { a: g.ishtirokchi, b: g.togri })));
+      ol.appendChild(li);
+    });
+    reyting.appendChild(ol);
+  }).catch(() => {});
+  return k;
+}
+
 async function guruhlarniChiz() {
   const s = $("guruhlarSahifa");
   s.innerHTML = "";
   s.appendChild(yarat("h2", "sahifa-sarlavha", "Sinf va guruhlar"));
+  s.appendChild(telegramGuruhKartasi());
   s.appendChild(yarat("p", "kichik-matn markaz", "Sinfdoshlaringiz yoki kursdoshlaringiz bilan kim ko'p o'qishini bellashing."));
   const m = await profilniTekshir(s);
   if (!m) return;

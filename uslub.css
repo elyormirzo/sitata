@@ -1822,6 +1822,26 @@ body.panel-mobil.panel-ochiq .yon-panel-och { height: 32px; transform: rotate(18
 .admin-sabablar { margin: 2px 0; padding-left: 18px; font: 13px Inter, system-ui, sans-serif; }
 .admin-tugmalar { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
 
+
+/* Telegram guruhlari: «Kunning savoli» (js/guruhlar.js, js/oyinjon.js) */
+.tg-guruh-karta { margin: 10px 0 18px; padding: 18px; border-radius: 16px; text-align: center; color: #fff;
+  background: linear-gradient(135deg, #2AABEE, #1E88C8); box-shadow: 0 8px 22px rgba(30,136,200,.28); }
+.tg-guruh-karta h3 { margin: 2px 0 6px; font: 600 20px Lora, Georgia, serif; color: #fff; }
+.tg-guruh-karta > p { margin: 0 auto 12px; max-width: 460px; font: 14.5px/1.5 Inter, system-ui, sans-serif; color: rgba(255,255,255,.92); }
+.tg-guruh-belgi { font-size: 30px; margin: 0 !important; }
+.tg-guruh-tugma { display: inline-block; padding: 12px 20px; border-radius: 12px; background: var(--tb-ffffff, #fff); color: #1E88C8; font: 700 15px Inter, system-ui, sans-serif; text-decoration: none; }
+.tg-guruh-reyting { margin-top: 12px; text-align: left; }
+.tg-guruh-reyting .jang-mavzu-sarlavha { color: rgba(255,255,255,.8); }
+.tg-guruh-son { text-align: center; font: 12.5px Inter, system-ui, sans-serif; color: rgba(255,255,255,.85); margin: 0 0 8px; }
+.tg-guruh-royxat { margin: 0; padding-left: 22px; font: 14px Inter, system-ui, sans-serif; }
+.tg-guruh-royxat li { margin: 4px 0; }
+.tg-guruh-royxat a, .tg-guruh-royxat span { color: #fff; font-weight: 600; }
+.tg-guruh-royxat small { display: block; color: rgba(255,255,255,.75); }
+.jonli-tg { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; padding: 12px 14px; border-radius: 12px; text-decoration: none;
+  background: linear-gradient(135deg, #2AABEE, #1E88C8); color: #fff; }
+.jonli-tg b { font: 600 15px Lora, Georgia, serif; }
+.jonli-tg small { font: 12.5px Inter, system-ui, sans-serif; opacity: .9; }
+
 /* ===== TUN REJIMI (avto: asboblar/tun-rejimi.py) ===== */
 html[data-mavzu="tun"] {
   color-scheme: dark;

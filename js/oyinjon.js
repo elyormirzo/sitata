@@ -86,4 +86,8 @@ async function natijaJonliQismi() {
     kartalar.appendChild(a);
   });
   q.append(yarat("p", "jonli-sarlavha", t("Kutish zerikarli bo'lmasin:")), kartalar);
+  // Telegram guruhiga «Kunning savoli»
+  const tgk = havola("#guruhlar", "jonli-tg", "");
+  tgk.append(yarat("b", "", t("📣 Guruhingizda ham o'ynang!")), yarat("small", "", t("Botni Telegram guruhiga qo'shing — har kuni 10:00 da yangi savol, kim birinchi topadi?")));
+  q.appendChild(tgk);
 }
