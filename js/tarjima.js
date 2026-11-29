@@ -1159,7 +1159,18 @@ Object.assign(TARJIMA.ru, Object.assign({
   "✍️ muallif": "✍️ автор",
   "🎭 qahramonlar": "🎭 герои",
   "👥 kitobxonlar savollari": "👥 вопросы читателей",
-  "{0} — qaysi asar qahramoni?": "{0} — герой какого произведения?"
+  "{0} — qaysi asar qahramoni?": "{0} — герой какого произведения?",
+  "⚑ Shikoyat qilish": "⚑ Пожаловаться",
+  "Javobi noto'g'ri": "Неверный ответ",
+  "Savol tushunarsiz yoki ma'nosiz": "Вопрос непонятный или бессмысленный",
+  "Haqoratli yoki nomaqbul": "Оскорбительный или неуместный",
+  "Boshqa sabab": "Другая причина",
+  "Izoh (ixtiyoriy), masalan: to'g'ri javob — …": "Комментарий (необязательно), например: правильный ответ — …",
+  "Sababni tanlang.": "Выберите причину.",
+  "✓ Rahmat! Shikoyatingiz admin tomonidan ko'rib chiqiladi.": "✓ Спасибо! Администратор рассмотрит жалобу.",
+  "Bugun juda ko'p shikoyat yubordingiz.": "Сегодня вы отправили слишком много жалоб.",
+  "Yuborib bo'lmadi — qayta urinib ko'ring.": "Не удалось отправить — попробуйте ещё раз.",
+  "Bu savolni kitobxon yozgan. Nima noto'g'ri?": "Этот вопрос написал читатель. Что не так?"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2311,5 +2322,16 @@ Object.assign(TARJIMA.en, Object.assign({
   "✍️ muallif": "✍️ author",
   "🎭 qahramonlar": "🎭 characters",
   "👥 kitobxonlar savollari": "👥 readers' questions",
-  "{0} — qaysi asar qahramoni?": "{0} — a character from which book?"
+  "{0} — qaysi asar qahramoni?": "{0} — a character from which book?",
+  "⚑ Shikoyat qilish": "⚑ Report",
+  "Javobi noto'g'ri": "Wrong answer",
+  "Savol tushunarsiz yoki ma'nosiz": "Unclear or meaningless question",
+  "Haqoratli yoki nomaqbul": "Offensive or inappropriate",
+  "Boshqa sabab": "Other reason",
+  "Izoh (ixtiyoriy), masalan: to'g'ri javob — …": "Comment (optional), e.g.: the correct answer is …",
+  "Sababni tanlang.": "Choose a reason.",
+  "✓ Rahmat! Shikoyatingiz admin tomonidan ko'rib chiqiladi.": "✓ Thanks! An admin will review your report.",
+  "Bugun juda ko'p shikoyat yubordingiz.": "You've sent too many reports today.",
+  "Yuborib bo'lmadi — qayta urinib ko'ring.": "Couldn't send — please try again.",
+  "Bu savolni kitobxon yozgan. Nima noto'g'ri?": "A reader wrote this question. What's wrong?"
 }, TARJIMA.en));

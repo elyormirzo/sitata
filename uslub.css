@@ -1810,6 +1810,18 @@ body.panel-mobil.panel-ochiq .yon-panel-och { height: 32px; transform: rotate(18
 .kitob-savol-forma[open] { display: flex; flex-direction: column; gap: 8px; }
 .kitob-savol-forma[open] > summary { margin-bottom: 2px; }
 
+
+/* Kitobxon savollariga shikoyat va admin tekshiruvi */
+.shikoyat-tugma { margin-top: 10px; font-size: 13px; }
+.shikoyat-quti { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--chegara); }
+.shikoyat-sabablar { display: flex; flex-wrap: wrap; gap: 6px; }
+.admin-shikoyatlar { margin: 12px 0; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--chegara); background: var(--qogoz); }
+.admin-shikoyatlar summary { cursor: pointer; font: 600 15px Lora, Georgia, serif; }
+.admin-shikoyat { padding: 10px 0; border-top: 1px solid var(--chegara); display: flex; flex-direction: column; gap: 4px; }
+.admin-shikoyat-bosh { margin: 0; font: 12.5px Inter, system-ui, sans-serif; color: var(--kulrang); }
+.admin-sabablar { margin: 2px 0; padding-left: 18px; font: 13px Inter, system-ui, sans-serif; }
+.admin-tugmalar { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+
 /* ===== TUN REJIMI (avto: asboblar/tun-rejimi.py) ===== */
 html[data-mavzu="tun"] {
   color-scheme: dark;

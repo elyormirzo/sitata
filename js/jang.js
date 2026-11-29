@@ -408,6 +408,7 @@ function natijaEkrani(s, st) {
       b.addEventListener("click", () => {
         const o = panelOynasi(`${k + 1}-savol`);
         o.ichi.append(yarat("blockquote", "panel-iqtibos", sv.s ? sv.s : "«" + jangSavolMatni(sv) + "»"), yarat("p", "panel-muallif", "✓ " + jangVariantMatni(sv, sv.togri)));
+        if (sv.tur === "u" && sv.id && typeof shikoyatTugmasi === "function") o.ichi.appendChild(shikoyatTugmasi(sv));
       });
       p.appendChild(b);
     });

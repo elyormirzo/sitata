@@ -138,7 +138,7 @@ function qahramonSavollari(xatboshilar, k, soni = 2) {
 // Kitobxonlar yozgan savollar (shu nomdagi kitob bo'yicha)
 async function kitobxonSavollari(m, k) {
   try {
-    const { data } = await m.from("kitob_savollari").select("id,savol,togri,xatolar,profil_id").eq("kitob_kalit", kitobKaliti(k.kitob)).order("id", { ascending: false }).limit(200);
+    const { data } = await m.from("kitob_savollari").select("id,savol,togri,xatolar,profil_id,holat").eq("kitob_kalit", kitobKaliti(k.kitob)).eq("holat", "faol").order("id", { ascending: false }).limit(200);
     return data || [];
   } catch (e) { return []; }
 }
@@ -168,6 +168,87 @@ function savolQoshishFormasi(m, k, tayyor) {
   return d;
 }
 
+// Kitobxon savoliga shikoyat: sabab tanlanadi; 3 ta shikoyatdan keyin savol admin tekshirguncha yashiriladi
+const SHIKOYAT_SABABLARI = [["xato", "Javobi noto'g'ri"], ["manosiz", "Savol tushunarsiz yoki ma'nosiz"], ["haqorat", "Haqoratli yoki nomaqbul"], ["boshqa", "Boshqa sabab"]];
+function shikoyatTugmasi(sv) {
+  const b = yarat("button", "matn-tugma shikoyat-tugma", t("⚑ Shikoyat qilish")); b.type = "button";
+  b.addEventListener("click", () => {
+    const quti = yarat("div", "shikoyat-quti");
+    const tanlov = yarat("div", "shikoyat-sabablar");
+    let sabab = null;
+    SHIKOYAT_SABABLARI.forEach(([k, nom]) => {
+      const x = yarat("button", "filtr", t(nom)); x.type = "button";
+      x.addEventListener("click", () => { sabab = k; tanlov.querySelectorAll(".filtr").forEach((y) => y.classList.toggle("faol", y === x)); });
+      tanlov.appendChild(x);
+    });
+    const izoh = yarat("input", "matn-maydon bir-qator"); izoh.maxLength = 300; izoh.placeholder = t("Izoh (ixtiyoriy), masalan: to'g'ri javob — …");
+    const yubor = yarat("button", "asosiy", t("Yuborish")); yubor.type = "button";
+    const xabar = yarat("p", "kichik-matn");
+    yubor.addEventListener("click", async () => {
+      if (!sabab) { xabar.textContent = t("Sababni tanlang."); return; }
+      yubor.disabled = true;
+      try {
+        const m = await mijozOl();
+        const { error } = await m.from("savol_shikoyatlari").insert({ savol_id: sv.id, sabab, izoh: izoh.value.trim() || null });
+        if (error && error.code !== "23505") throw error;
+        quti.replaceWith(yarat("p", "kichik-matn", t("✓ Rahmat! Shikoyatingiz admin tomonidan ko'rib chiqiladi.")));
+      } catch (e) {
+        yubor.disabled = false;
+        xabar.textContent = /row-level|policy/i.test((e && e.message) || "") ? t("Bugun juda ko'p shikoyat yubordingiz.") : t("Yuborib bo'lmadi — qayta urinib ko'ring.");
+      }
+    });
+    quti.append(yarat("p", "kichik-matn", t("Bu savolni kitobxon yozgan. Nima noto'g'ri?")), tanlov, izoh, yubor, xabar);
+    b.replaceWith(quti);
+  });
+  return b;
+}
+
+// Admin: shikoyat qilingan va yashirilgan kitobxon savollari (#admin)
+function adminSavolShikoyatlari(m) {
+  const d = yarat("details", "admin-shikoyatlar");
+  const sar = yarat("summary", "", "⚑ Shikoyat qilingan savollar…");
+  d.appendChild(sar);
+  const ichi = yarat("div", "admin-shikoyat-royxat");
+  d.appendChild(ichi);
+  const SABAB_NOMI = Object.fromEntries(SHIKOYAT_SABABLARI);
+  const chiz = async () => {
+    ichi.innerHTML = "";
+    const { data: savollar } = await m.from("kitob_savollari").select("id,kitob,savol,togri,xatolar,holat,shikoyatlar,vaqt")
+      .or("shikoyatlar.gt.0,holat.eq.yashirin").order("shikoyatlar", { ascending: false }).limit(100);
+    const r = savollar || [];
+    sar.textContent = `⚑ Shikoyat qilingan savollar: ${r.length}`;
+    if (r.length) d.open = true;
+    if (!r.length) { ichi.appendChild(yarat("p", "kichik-matn", "Shikoyat yo'q.")); return; }
+    const { data: shikoyatlar } = await m.from("savol_shikoyatlari").select("savol_id,sabab,izoh").in("savol_id", r.map((x) => x.id));
+    r.forEach((x) => {
+      const q = yarat("div", "admin-shikoyat");
+      const sabablar = (shikoyatlar || []).filter((y) => y.savol_id === x.id);
+      q.append(
+        yarat("p", "admin-shikoyat-bosh", `📖 «${x.kitob}» · ⚑ ${x.shikoyatlar}` + (x.holat === "yashirin" ? " · 🙈 yashirilgan" : "")),
+        yarat("b", "", x.savol),
+        yarat("p", "kichik-matn", `✓ ${x.togri}   ✗ ${(x.xatolar || []).join(" · ")}`),
+      );
+      if (sabablar.length) {
+        const ul = yarat("ul", "admin-sabablar");
+        sabablar.forEach((y) => ul.appendChild(yarat("li", "", (SABAB_NOMI[y.sabab] || y.sabab) + (y.izoh ? ` — «${y.izoh}»` : ""))));
+        q.appendChild(ul);
+      }
+      const tugmalar = yarat("div", "admin-tugmalar");
+      const amal = (matn, f) => { const b = yarat("button", "filtr", matn); b.type = "button"; b.addEventListener("click", async () => { b.disabled = true; await f(); chiz(); }); tugmalar.appendChild(b); };
+      amal("✓ Qoldirish", async () => {
+        await m.from("savol_shikoyatlari").delete().eq("savol_id", x.id);
+        await m.from("kitob_savollari").update({ holat: "faol", shikoyatlar: 0 }).eq("id", x.id);
+      });
+      if (x.holat !== "yashirin") amal("🙈 Yashirish", () => m.from("kitob_savollari").update({ holat: "yashirin" }).eq("id", x.id));
+      amal("🗑 O'chirish", async () => { if (confirm("Savol butunlay o'chirilsinmi?")) await m.from("kitob_savollari").delete().eq("id", x.id); });
+      q.appendChild(tugmalar);
+      ichi.appendChild(q);
+    });
+  };
+  chiz();
+  return d;
+}
+
 // #jang/kitob/<id> — savollarni tayyorlash va raqib chaqirish
 async function kitobDueli(id) {
   jangniTozala();
@@ -188,7 +269,7 @@ async function kitobDueli(id) {
   try {
     const xb = await kitobXatboshilari(m, k, (x) => { holat.textContent = x; });
     // Tarkib: kitobxonlar savollari (5 tagacha) + muallif + qahramonlar + kitobdagi jumlalar (qolgani)
-    const qolda = aralashtir(ozimiz, Math.random).slice(0, 5).map((x) => ({ tur: "u", s: x.savol, togri: x.togri, v: aralashtir([x.togri, ...x.xatolar], Math.random) }));
+    const qolda = aralashtir(ozimiz, Math.random).slice(0, 5).map((x) => ({ tur: "u", id: x.id, s: x.savol, togri: x.togri, v: aralashtir([x.togri, ...x.xatolar], Math.random) }));
     const muallif = muallifSavoli(k);
     const qahramonlar = qahramonSavollari(xb, k, 2);
     const boshqa = [...qolda, ...(muallif ? [muallif] : []), ...qahramonlar];

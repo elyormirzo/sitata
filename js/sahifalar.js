@@ -1044,6 +1044,7 @@ async function adminniChiz() {
   yuqori.appendChild(chiq);
   s.appendChild(yuqori);
   // Yon paneldagi 💬 fikrlar va 👍/👎 baholar (oxirgilari)
+  if (typeof adminSavolShikoyatlari === "function") s.appendChild(adminSavolShikoyatlari(m));
   const fikrQuti = yarat("details", "admin-fikrlar"); s.appendChild(fikrQuti);
   (async () => {
     const [{ data: fikrlar }, { data: baholar }] = await Promise.all([

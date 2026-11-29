@@ -285,3 +285,9 @@ grant execute on function public.onlayn_soni() to anon, authenticated;
 -- Kitobni o'qigan kitobxon shu kitob bo'yicha savol yozadi (savol, to'g'ri javob, 3 ta noto'g'ri javob).
 -- kitob_kalit — kitob nomidan kichik harfli, tinish belgilarisiz kalit: bir xil kitobni yuklaganlar savollarni baham ko'radi.
 -- O'qish: barcha kirgan foydalanuvchilar; yozish: o'zi (kuniga 50 tagacha); o'chirish: faqat o'zi yozganini.
+
+-- ===== Shikoyat va admin tekshiruvi («kitob_savollari_shikoyat» migratsiyasi) =====
+-- kitob_savollari.holat ('faol' | 'yashirin'), .shikoyatlar — shikoyatlar soni.
+-- savol_shikoyatlari(savol_id, profil_id, sabab: xato|manosiz|haqorat|boshqa, izoh) — bir kishi bir savolga bir marta, kuniga 30 tagacha.
+-- Trigger savol_shikoyati_sana: sanoqni oshiradi; 3 ta shikoyatda savol admin ko'rib chiqquncha yashiriladi.
+-- Yashirilgan savolni faqat muallifi va admin (public.adminmi()) ko'radi. Admin: qoldirish (holat='faol', sanoq 0), yashirish, o'chirish.
