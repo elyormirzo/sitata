@@ -29,3 +29,11 @@ alter table public.tg_kirish enable row level security;
 revoke all on public.tg_kirish from anon, authenticated;
 grant select, insert, update, delete on public.tg_kirish to service_role;
 grant select, insert, update, delete on public.telegram_ulanishlar to service_role;
+
+-- ===== Telegram guruhlari: «Kunning savoli» («tg_guruh_savollari» migratsiyasi) =====
+-- Bot guruhga qo'shilsa yoki /sitata yozilsa — guruh ro'yxatga olinadi va bugungi savol yuboriladi.
+-- cron «sitata-telegram-guruh» — har kuni 05:00 UTC (10:00 Toshkent): telegram_chaqir('{"turi":"guruh_kunlik"}').
+-- tg_guruhlar(chat_id, nom, username, til, faol) · tg_guruh_savollari(chat_id, kun, iqtibos, variantlar, togri, message_id)
+-- tg_guruh_javoblari(savol_id, tg_id, ism, togri, sekund) — har kim bir marta. Faqat service_role yozadi/o'qiydi.
+-- tg_guruhlar_reytingi() — saytdagi haftalik reyting (yopiq guruh nomi ko'rsatilmaydi).
+-- Iqtiboslar: sayt fayli malumot/iqtiboslar.json (js/malumotlar.js dan hosil qilinadi: scratchpad jsp/iqtibos-ts.js).
