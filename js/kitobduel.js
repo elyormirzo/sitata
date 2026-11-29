@@ -51,12 +51,16 @@ async function kitobXatboshilari(m, k, xabar) {
 
 // Savollar: kitob bo'ylab tekis tarqalgan jumlalardan
 function kitobdanSavollar(xatboshilar, soni = 10) {
-  const chastota = new Map();
+  const chastota = new Map(), boshHarfli = new Map();
   xatboshilar.forEach((x) => x.split(/\s+/).forEach((w0) => {
-    const w = duelKichik(duelSozi(w0));
-    if (w.length >= 4 && /^[\p{L}ʻʼ'’‘-]+$/u.test(w)) chastota.set(w, (chastota.get(w) || 0) + 1);
+    const asl = duelSozi(w0), w = duelKichik(asl);
+    if (w.length >= 4 && /^[\p{L}ʻʼ'’‘-]+$/u.test(w)) {
+      chastota.set(w, (chastota.get(w) || 0) + 1);
+      if (/^\p{Lu}/u.test(asl)) boshHarfli.set(w, (boshHarfli.get(w) || 0) + 1);
+    }
   }));
-  const lugat = [...chastota.keys()];
+  // Ismlar (asosan bosh harf bilan yoziladi) chalg'ituvchi variant bo'lmaydi
+  const lugat = [...chastota.keys()].filter((w) => (boshHarfli.get(w) || 0) * 2 < chastota.get(w));
   const gaplar = [];
   xatboshilar.forEach((x) => (x.match(/[^.!?…]+[.!?…]+/g) || []).forEach((g) => {
     g = g.replace(/\s+/g, " ").trim();
@@ -94,6 +98,76 @@ function kitobdanSavollar(xatboshilar, soni = 10) {
   return natija;
 }
 
+// Kitob nomidan kalit: bir xil kitobni yuklagan barcha kitobxonlar savollarni baham ko'radi
+const kitobKaliti = (nom) => String(nom || "").toLocaleLowerCase().replace(/[ʻʼ’‘`]/g, "'").replace(/[«»"“”„()\[\].,:;!?—–-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 160);
+
+// «Bu kitobni kim yozgan?» — muallif kitob ma'lumotidan, variantlar — boshqa mualliflar
+function muallifSavoli(k) {
+  const mu = String(k.muallif || "").trim();
+  if (mu.length < 3 || /^(o'?zim|o'zim|noma'?lum|-+|\?+)$/i.test(mu.replace(/[ʻ’]/g, "'"))) return null;
+  const mualliflar = [...new Set(((ADABIYOT_MAVZULARI.kim || {}).juftlar || []).map((j) => j[1]))]
+    .filter((x) => !x.toLowerCase().includes(mu.toLowerCase()) && !mu.toLowerCase().includes(x.toLowerCase()));
+  if (mualliflar.length < 3) return null;
+  return { tur: "m", s: t("«{k}» kitobini kim yozgan?", { k: k.kitob }), togri: mu, v: aralashtir([mu, ...aralashtir(mualliflar, Math.random).slice(0, 3)], Math.random) };
+}
+
+// Kitobdagi qahramon ismlari: gap o'rtasida bosh harf bilan yoziladigan va kichik harf bilan deyarli uchramaydigan so'zlar
+const BEGONA_ISMLAR = ["Aziz", "Dilnoza", "Sardor", "Malika", "Jasur", "Nodira", "Bekzod", "Gulnora", "Rustam", "Shahlo", "Farrux", "Zarina", "Otabek", "Kumush",
+  "Raskolnikov", "Hoshimjon", "Barchin", "Natasha", "Sancho", "Voland", "Chichikov", "Daniyar", "Zebi", "Gulnor"];
+function qahramonSavollari(xatboshilar, k, soni = 2) {
+  const kattasi = new Map(), kichigi = new Map(), ortada = new Set();
+  xatboshilar.forEach((x) => {
+    const sozlar = x.split(/\s+/);
+    sozlar.forEach((w0, i) => {
+      const w = duelSozi(w0);
+      if (!w) return;
+      if (/^\p{Ll}/u.test(w)) { kichigi.set(w, (kichigi.get(w) || 0) + 1); return; }
+      if (!/^\p{Lu}\p{Ll}{2,}$/u.test(w) || DUEL_TOXTASH_SOZLARI.has(w.toLowerCase())) return;
+      kattasi.set(w, (kattasi.get(w) || 0) + 1);
+      if (i > 0 && !/[.!?…:»"”—–-]$/.test(sozlar[i - 1])) ortada.add(w);   // gap o'rtasida ham bosh harf bilan — demak ism
+    });
+  });
+  const ismlar = [...kattasi.entries()].filter(([w, n]) => n >= 3 && ortada.has(w) && (kichigi.get(w.toLowerCase()) || 0) < n * 0.2).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([w]) => w);
+  if (!ismlar.length) return [];
+  const begona = BEGONA_ISMLAR.filter((x) => !kattasi.has(x) && !xatboshilar.some((p) => p.includes(x)));
+  return aralashtir(ismlar.slice(0, 5), Math.random).slice(0, soni).map((ism) => ({
+    tur: "q", s: t("Qaysi ism «{k}» kitobida uchraydi?", { k: k.kitob }), togri: ism, v: aralashtir([ism, ...aralashtir(begona, Math.random).slice(0, 3)], Math.random),
+  })).filter((q) => q.v.length === 4);
+}
+
+// Kitobxonlar yozgan savollar (shu nomdagi kitob bo'yicha)
+async function kitobxonSavollari(m, k) {
+  try {
+    const { data } = await m.from("kitob_savollari").select("id,savol,togri,xatolar,profil_id").eq("kitob_kalit", kitobKaliti(k.kitob)).order("id", { ascending: false }).limit(200);
+    return data || [];
+  } catch (e) { return []; }
+}
+
+function savolQoshishFormasi(m, k, tayyor) {
+  const d = yarat("details", "kitob-savol-forma");
+  d.appendChild(yarat("summary", "", t("✍️ O'zingiz savol yozing")));
+  const savol = yarat("textarea", "matn-maydon"); savol.rows = 2; savol.maxLength = 300; savol.placeholder = t("Savol, masalan: Otabek Marg'ilonga nima uchun bordi?");
+  const togri = yarat("input", "matn-maydon bir-qator"); togri.maxLength = 120; togri.placeholder = t("To'g'ri javob");
+  const xatolar = [1, 2, 3].map((n) => { const x = yarat("input", "matn-maydon bir-qator"); x.maxLength = 120; x.placeholder = t("Noto'g'ri javob {n}", { n }); return x; });
+  const xabar = yarat("p", "kichik-matn");
+  const tugma = yarat("button", "asosiy", t("Savolni qo'shish")); tugma.type = "button";
+  tugma.addEventListener("click", async () => {
+    const qiymat = [savol, togri, ...xatolar].map((x) => x.value.trim());
+    if (qiymat[0].length < 5 || qiymat.slice(1).some((x) => !x)) { xabar.textContent = t("Savol va to'rtala javobni to'ldiring."); return; }
+    if (new Set(qiymat.slice(1).map((x) => x.toLowerCase())).size < 4) { xabar.textContent = t("Javoblar bir-biridan farq qilsin."); return; }
+    tugma.disabled = true;
+    const { error } = await m.from("kitob_savollari").insert({ kitob_kalit: kitobKaliti(k.kitob), kitob: String(k.kitob).slice(0, 160), savol: qiymat[0], togri: qiymat[1], xatolar: qiymat.slice(2) });
+    tugma.disabled = false;
+    if (error) { xabar.textContent = /row-level|policy/i.test(error.message || "") ? t("Bugun juda ko'p savol qo'shdingiz — ertaga davom eting.") : t("Qo'shib bo'lmadi — qayta urinib ko'ring."); return; }
+    [savol, togri, ...xatolar].forEach((x) => { x.value = ""; });
+    xabar.textContent = t("✓ Savol qo'shildi — endi duellarda chiqadi.");
+    if (tayyor) tayyor();
+  });
+  d.append(savol, togri, ...xatolar, tugma, xabar,
+    yarat("p", "kichik-matn", t("Savolingizni shu kitobni o'qigan barcha kitobxonlar duellarda ko'radi. Xato yoki haqoratli savol yozmang.")));
+  return d;
+}
+
 // #jang/kitob/<id> — savollarni tayyorlash va raqib chaqirish
 async function kitobDueli(id) {
   jangniTozala();
@@ -110,9 +184,17 @@ async function kitobDueli(id) {
   const holat = yarat("p", "bosh-holat", t("Savollar tayyorlanmoqda…"));
   s.append(bosh, holat);
   let savollar = [];
+  const ozimiz = await kitobxonSavollari(m, k);
   try {
     const xb = await kitobXatboshilari(m, k, (x) => { holat.textContent = x; });
-    savollar = kitobdanSavollar(xb, JANG_SAVOL_SONI);
+    // Tarkib: kitobxonlar savollari (5 tagacha) + muallif + qahramonlar + kitobdagi jumlalar (qolgani)
+    const qolda = aralashtir(ozimiz, Math.random).slice(0, 5).map((x) => ({ tur: "u", s: x.savol, togri: x.togri, v: aralashtir([x.togri, ...x.xatolar], Math.random) }));
+    const muallif = muallifSavoli(k);
+    const qahramonlar = qahramonSavollari(xb, k, 2);
+    const boshqa = [...qolda, ...(muallif ? [muallif] : []), ...qahramonlar];
+    const jumlalar = kitobdanSavollar(xb, Math.max(0, JANG_SAVOL_SONI - boshqa.length));
+    savollar = aralashtir([...boshqa, ...jumlalar], Math.random).slice(0, JANG_SAVOL_SONI);
+    if (jumlalar.length < 3 && boshqa.length < 5) savollar = [];
   } catch (e) {
     holat.textContent = e && e.message === "format" ? t("Bu format bo'yicha duel qilib bo'lmaydi (PDF, EPUB, FB2, TXT yoki DOCX kerak).") : t("Kitob matnini o'qib bo'lmadi.");
     return;
@@ -126,9 +208,25 @@ async function kitobDueli(id) {
   jangKitob = { mavzu, savollar };
   // Namuna savol
   const namuna = yarat("div", "jang-namuna");
-  namuna.append(yarat("p", "jang-mavzu-sarlavha", t("Savollar shunday bo'ladi:")), yarat("blockquote", "jang-iqtibos jang-kitob-gap", savollar[0].s),
-    yarat("p", "kichik-matn", t("Kitobdan olingan jumlada bitta so'z yashirilgan — {n} ta savol, har biriga 15 soniya. Raqibingiz kitobni o'qigan bo'lsa — qiziq bellashuv!", { n: savollar.length })));
+  const sanoq = [[(x) => x.k, "📝 kitobdagi jumladan so'z topish"], [(x) => x.tur === "m", "✍️ muallif"], [(x) => x.tur === "q", "🎭 qahramonlar"], [(x) => x.tur === "u", "👥 kitobxonlar savollari"]]
+    .map(([f, nom]) => [savollar.filter(f).length, nom]).filter(([n]) => n > 0).map(([n, nom]) => `${t(nom)}: ${n}`);
+  namuna.append(yarat("p", "jang-mavzu-sarlavha", t("Savollar shunday bo'ladi:")),
+    yarat("blockquote", "jang-iqtibos jang-kitob-gap", (savollar.find((x) => x.k) || savollar[0]).s),
+    yarat("p", "kichik-matn", t("{n} ta savol, har biriga 15 soniya.", { n: savollar.length }) + " " + sanoq.join(" · ")));
   s.appendChild(namuna);
+  // Kitobxonlar savollari: qo'shish va o'zingiznikini o'chirish
+  const menikilar = ozimiz.filter((x) => mening && x.profil_id === mening.id);
+  const ozBolim = yarat("div", "kitob-savollar");
+  ozBolim.appendChild(yarat("p", "jang-mavzu-sarlavha", t("Kitobxonlar savollari: {n} ta", { n: ozimiz.length })));
+  menikilar.slice(0, 20).forEach((x) => {
+    const q = yarat("div", "kitob-savol-qator");
+    const ol = yarat("button", "matn-tugma", "✕"); ol.type = "button"; ol.title = t("O'chirish");
+    ol.addEventListener("click", async () => { await m.from("kitob_savollari").delete().eq("id", x.id); q.remove(); });
+    q.append(yarat("span", "", `${x.savol} — ✓ ${x.togri}`), ol);
+    ozBolim.appendChild(q);
+  });
+  ozBolim.appendChild(savolQoshishFormasi(m, k, () => setTimeout(() => kitobDueli(id), 900)));
+  s.appendChild(ozBolim);
   const yangiSavollar = yarat("button", "jang-ikkinchi", t("🔄 Boshqa savollar")); yangiSavollar.type = "button";
   yangiSavollar.addEventListener("click", () => kitobDueli(id));
   s.appendChild(yangiSavollar);

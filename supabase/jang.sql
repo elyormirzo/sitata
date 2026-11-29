@@ -280,3 +280,8 @@ grant execute on function public.onlayn_soni() to anon, authenticated;
 -- jang_taklif2(p_raqib, p_savollar, p_oldingi, p_mavzu) — chaqiruv va qasos mavzu bilan.
 -- jang_qidiruvlar() — har mavzu bo'yicha hozir raqib qidirayotganlar soni.
 -- Savol formati: iqtibos — { i, togri, v }; boshqalar — { s: savol, togri, v, k?: 1 (kitobdan jumla, bo'sh joy) }.
+
+-- ===== Kitobxonlar savollari («kitob_savollari» migratsiyasi) =====
+-- Kitobni o'qigan kitobxon shu kitob bo'yicha savol yozadi (savol, to'g'ri javob, 3 ta noto'g'ri javob).
+-- kitob_kalit — kitob nomidan kichik harfli, tinish belgilarisiz kalit: bir xil kitobni yuklaganlar savollarni baham ko'radi.
+-- O'qish: barcha kirgan foydalanuvchilar; yozish: o'zi (kuniga 50 tagacha); o'chirish: faqat o'zi yozganini.

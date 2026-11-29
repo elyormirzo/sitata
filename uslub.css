@@ -1802,6 +1802,14 @@ body.panel-mobil.panel-ochiq .yon-panel-och { height: 32px; transform: rotate(18
 .jang-royxat-sarlavha { margin: 18px 0 8px; font: 600 16px Lora, Georgia, serif; }
 .amal.kitob-duel { text-decoration: none; }
 
+
+/* Kitob duelida kitobxonlar savollari */
+.kitob-savollar { margin: 12px 0; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--chegara); background: var(--qogoz); }
+.kitob-savol-qator { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--chegara); font: 14px/1.4 Lora, Georgia, serif; }
+.kitob-savol-forma summary { cursor: pointer; padding: 8px 0; font: 600 15px Lora, Georgia, serif; color: var(--teri); }
+.kitob-savol-forma[open] { display: flex; flex-direction: column; gap: 8px; }
+.kitob-savol-forma[open] > summary { margin-bottom: 2px; }
+
 /* ===== TUN REJIMI (avto: asboblar/tun-rejimi.py) ===== */
 html[data-mavzu="tun"] {
   color-scheme: dark;

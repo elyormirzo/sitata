@@ -156,6 +156,45 @@ const ADABIYOT_MAVZULARI = {
       ["O'zbekiston davlat madhiyasi so'zlari", "Abdulla Oripov"], ["«O'zbegim» qasidasi", "Erkin Vohidov"],
       ["«Ruhlar isyoni» dostoni", "Erkin Vohidov"], ["«Oq kema»", "Chingiz Aytmatov"],
       ["«Padarkush»", "Mahmudxo'ja Behbudiy"], ["«Abulfayzxon»", "Abdurauf Fitrat"], ["«Kecha va kunduz»", "Cho'lpon"],
+      // O'zbek mumtoz va zamonaviy adabiyoti
+      ["«O'tkan kunlar»", "Abdulla Qodiriy"], ["«Xamsa»", "Alisher Navoiy"], ["«Mahbub ul-qulub»", "Alisher Navoiy"],
+      ["«Lison ut-tayr»", "Alisher Navoiy"], ["«Devonu lug'otit turk»", "Mahmud Koshg'ariy"], ["«Qutadg'u bilig»", "Yusuf Xos Hojib"],
+      ["«Hibat ul-haqoyiq»", "Ahmad Yugnakiy"], ["«Shajarayi turk»", "Abulg'ozi Bahodirxon"], ["«Ulug'bek xazinasi»", "Odil Yoqubov"],
+      ["«Diyonat»", "Odil Yoqubov"], ["«Ufq»", "Said Ahmad"], ["«Otamdan qolgan dalalar»", "Tog'ay Murod"],
+      ["«Bahor qaytmaydi»", "O'tkir Hoshimov"], ["«Daftar hoshiyasidagi bitiklar»", "O'tkir Hoshimov"], ["«Yodgor» qissasi", "G'afur G'ulom"],
+      ["«Sinchalak»", "Abdulla Qahhor"], ["«O'g'ri» hikoyasi", "Abdulla Qahhor"], ["«Bemor» hikoyasi", "Abdulla Qahhor"],
+      ["«Zaharli hayot»", "Hamza Hakimzoda Niyoziy"], ["«Maysaraning ishi»", "Hamza Hakimzoda Niyoziy"], ["«Avlodlar dovoni»", "Pirimqul Qodirov"],
+      ["«Jamila»", "Chingiz Aytmatov"], ["«Shohnoma»", "Abulqosim Firdavsiy"],
+      // Jahon adabiyoti
+      ["«Jinoyat va jazo»", "Fyodor Dostoyevskiy"], ["«Urush va tinchlik»", "Lev Tolstoy"], ["«Anna Karenina»", "Lev Tolstoy"],
+      ["«Hamlet»", "Uilyam Shekspir"], ["«Romeo va Julyetta»", "Uilyam Shekspir"], ["«Xorlanganlar»", "Viktor Gyugo"],
+      ["«Parij Bibi Maryam ibodatxonasi»", "Viktor Gyugo"], ["«Don Kixot»", "Migel de Servantes"], ["«Chol va dengiz»", "Ernest Xeminguey"],
+      ["«Kichkina shahzoda»", "Antuan de Sent-Ekzyuperi"], ["«Alkimyogar»", "Paulu Koelyu"], ["«1984»", "Jorj Oruell"],
+      ["«Garri Potter» turkumi", "Joan Rouling"], ["«Robinzon Kruzo»", "Daniel Defo"], ["«Gulliverning sayohatlari»", "Jonatan Svift"],
+      ["«Faust»", "Iogann Volfgang Gyote"], ["«Ona» romani", "Maksim Gorkiy"], ["«Tom Soyerning sarguzashtlari»", "Mark Tven"],
+      ["«Yevgeniy Onegin»", "Aleksandr Pushkin"], ["«O'lik jonlar»", "Nikolay Gogol"], ["«Usta va Margarita»", "Mixail Bulgakov"],
+      ["«Ilohiy komediya»", "Dante Aligyeri"], ["«Oliver Tvist»", "Charlz Dikkens"], ["«Uch mushketyor»", "Aleksandr Dyuma"],
+      ["«Monte-Kristo grafi»", "Aleksandr Dyuma"], ["«Martin Iden»", "Jek London"], ["«Iliada»", "Gomer"], ["«Yuz yillik tanholik»", "Gabriel Garsia Markes"],
+    ],
+  },
+  qahramon: {
+    nom: "Qahramon qaysi asardan?", belgi: "🎭", izoh: "Qahramonni asari bilan moslang", aralash: true,
+    shablon: "{0} — qaysi asar qahramoni?",
+    // [qahramon, asar] — variantlar boshqa asarlardan olinadi
+    juftlar: [
+      ["Otabek", "«O'tkan kunlar»"], ["Kumush", "«O'tkan kunlar»"], ["Yusufbek hoji", "«O'tkan kunlar»"], ["Homid", "«O'tkan kunlar»"],
+      ["Anvar va Ra'no", "«Mehrobdan chayon»"], ["Solih maxdum", "«Mehrobdan chayon»"],
+      ["Yo'lchi", "«Qutlug' qon»"], ["Gulnor", "«Qutlug' qon»"], ["Mirzakarimboy", "«Qutlug' qon»"],
+      ["Zebi", "«Kecha va kunduz»"], ["Akbarali mingboshi", "«Kecha va kunduz»"],
+      ["Hoshimjon", "«Sariq devni minib»"], ["Yong'oq qori", "«Sariq devni minib»"],
+      ["Barchin", "«Alpomish»"], ["Qorajon", "«Alpomish»"], ["Sariboy", "«Shum bola»"],
+      ["Farhod", "«Farhod va Shirin»"], ["Majnun", "«Layli va Majnun»"], ["Iskandar", "«Saddi Iskandariy»"],
+      ["Raskolnikov", "«Jinoyat va jazo»"], ["Jan Valjan", "«Xorlanganlar»"], ["Kvazimodo", "«Parij Bibi Maryam ibodatxonasi»"],
+      ["Sancho Pansa", "«Don Kixot»"], ["Ofeliya", "«Hamlet»"], ["Natasha Rostova", "«Urush va tinchlik»"], ["Pyer Bezuxov", "«Urush va tinchlik»"],
+      ["Levin", "«Anna Karenina»"], ["Germiona Greynjer", "«Garri Potter»"], ["Juma (Robinzonning hamrohi)", "«Robinzon Kruzo»"],
+      ["Tom Soyer", "«Tom Soyerning sarguzashtlari»"], ["D'Artanyan", "«Uch mushketyor»"], ["Edmon Dantes", "«Monte-Kristo grafi»"],
+      ["Voland", "«Usta va Margarita»"], ["Chichikov", "«O'lik jonlar»"], ["Tatyana Larina", "«Yevgeniy Onegin»"],
+      ["Pavel Vlasov", "«Ona»"], ["Daniyar", "«Jamila»"], ["Mo'min bobo", "«Oq kema»"], ["Mefistofel", "«Faust»"],
     ],
   },
 };
@@ -168,7 +207,7 @@ function adabiyotSavollari(k) {
   let savollar;
   if (mv.aralash) {
     const mualliflar = [...new Set(mv.juftlar.map((j) => j[1]))];
-    savollar = mv.juftlar.map(([asar, muallif]) => [`${asar} — kimning asari?`, muallif,
+    savollar = mv.juftlar.map(([asar, muallif]) => [mv.shablon ? mv.shablon.replace("{0}", asar) : `${asar} — kimning asari?`, muallif,
       ...aralashtir(mualliflar.filter((x) => x !== muallif), Math.random).slice(0, 3)]);
   } else savollar = mv.savollar;
   return aralashtir(savollar, Math.random).slice(0, ADABIYOT_SAVOLLARI)
