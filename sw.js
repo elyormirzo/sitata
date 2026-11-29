@@ -1,6 +1,6 @@
 // sitata.uz xizmat ishchisi (service worker): oflayn ishlash va push-eslatmalar.
 // Sayt fayllari o'zgarganda VERSIYA ni oshiring — eski kesh tozalanadi.
-const VERSIYA = "sitata-v113";
+const VERSIYA = "sitata-v114";
 const ASOSIY = [
   "./", "index.html", "uslub.css", "manifest.webmanifest",
   "js/mavzu.js", "js/til.js", "js/tarjima.js", "js/malumotlar.js", "js/oyin.js", "js/oyinjon.js", "js/profil.js", "js/yonmenyu.js", "js/sahifalar.js", "js/birga.js", "js/daraja.js", "js/kitobcha.js", "js/liga.js", "js/javon.js", "js/fayllar.js", "js/oquvchi.js", "js/rasm-tahrir.js", "js/avatar.js", "js/iqtiboslar.js", "js/guruhlar.js", "js/tayyorgarlik.js", "js/nishonlar.js", "js/adabiyot.js", "js/duel.js", "js/jang.js", "js/xulosa.js", "js/telegram.js", "js/tgkirish.js", "js/kutibol.js", "js/pwa.js", "js/panel.js", "js/qidiruv.js", "js/yuqori.js", "js/boshlash.js",
@@ -13,7 +13,7 @@ self.addEventListener("install", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
-    .then((k) => Promise.all(k.filter((n) => n !== VERSIYA).map((n) => caches.delete(n))))
+    .then((k) => Promise.all(k.filter((n) => n !== VERSIYA && !n.startsWith("sitata-kitob")).map((n) => caches.delete(n))))   // yuklab olingan kitoblar saqlanadi
     .then(() => self.clients.claim()));
 });
 

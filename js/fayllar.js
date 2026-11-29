@@ -1,8 +1,42 @@
 // ===== KITOB FAYLLARI: yuklash va saytning o'zida o'qish =====
-// Ombor: Supabase Storage «kitoblar» (maxfiy, har bir fayl ≤ 50 MB, foydalanuvchiga 30 tagacha, istalgan format).
+// Ombor: Supabase Storage «kitoblar» (maxfiy, foydalanuvchiga 30 tagacha fayl, istalgan format).
+// Ombor bitta faylni 50 MB gacha qabul qiladi — kattaroq kitob 45 MB lik qismlarga bo'lib yuklanadi
+// (<yo'l>, <yo'l>.q2, <yo'l>.q3 …; kitob_javoni.fayl_qismlar) va o'qishda qayta birlashtiriladi.
+// Yuklab olingan kitob qurilmada saqlanadi (Cache «sitata-kitob-fayllar») — qayta ochilganda internet sarflanmaydi.
 // Saytda ochiladi: PDF, EPUB, FB2, TXT, audio. Qolganlari (MOBI, AZW3, DJVU, DOCX, ...) — yuklab olinadi.
 
-const FAYL_CHEGARA = 50 * 1024 * 1024;
+const FAYL_CHEGARA = 300 * 1024 * 1024;
+const QISM_HAJMI = 45 * 1024 * 1024;
+const KITOB_KESHI = "sitata-kitob-fayllar";
+const qismYollari = (k) => { const r = [k.fayl_yoli]; for (let i = 2; i <= (k.fayl_qismlar || 1); i++) r.push(`${k.fayl_yoli}.q${i}`); return r; };
+const keshKaliti = (bucket, yol) => new Request(location.origin + "/__kitob/" + encodeURIComponent(bucket + "/" + yol));
+
+async function keshgaQoy(bucket, yol, blob) {
+  try { if ("caches" in window) await (await caches.open(KITOB_KESHI)).put(keshKaliti(bucket, yol), new Response(blob, { headers: { "Content-Type": blob.type || "application/octet-stream" } })); } catch (e) {}
+}
+// Kitob faylini olish: avval qurilmadagi keshdan, bo'lmasa ombordan (qismlarini birlashtirib). jarayon(0…1)
+async function kitobFayliniOl(m, k, bucket = "kitoblar", jarayon) {
+  try {
+    if ("caches" in window) { const bor = await (await caches.open(KITOB_KESHI)).match(keshKaliti(bucket, k.fayl_yoli)); if (bor) return await bor.blob(); }
+  } catch (e) {}
+  const yollar = qismYollari(k);
+  const { data, error } = await m.storage.from(bucket).createSignedUrls(yollar, 900);
+  if (error || !data || data.some((d) => !d.signedUrl)) throw new Error("ochilmadi");
+  const jami = k.fayl_hajmi || 0;
+  let olindi = 0;
+  const bolaklar = [];
+  for (const d of data) {
+    const j = await fetch(d.signedUrl);
+    if (!j.ok) throw new Error("ochilmadi");
+    if (j.body && j.body.getReader && jarayon) {
+      const o = j.body.getReader();
+      for (;;) { const { done, value } = await o.read(); if (done) break; bolaklar.push(value); olindi += value.length; if (jami) jarayon(Math.min(1, olindi / jami)); }
+    } else { const b = await j.arrayBuffer(); bolaklar.push(new Uint8Array(b)); olindi += b.byteLength; }
+  }
+  const blob = new Blob(bolaklar, { type: k.fayl_turi || "application/octet-stream" });
+  keshgaQoy(bucket, k.fayl_yoli, blob);
+  return blob;
+}
 const EPUB_SKRIPTLAR = [
   "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js",
   "https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js",
@@ -30,35 +64,48 @@ function hajmMatni(b) {
 const fayldanNom = (nom) => String(nom).replace(/\.[^.]+$/, "").replace(/[_\-.]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
 
 // Faylni yuklab, javondagi kitobga biriktirish (eski fayl bo'lsa — o'chiriladi)
-async function faylniBiriktir(m, kitob, fayl) {
+async function faylniBiriktir(m, kitob, fayl, jarayon) {
   if (fayl.size > FAYL_CHEGARA) throw new Error("katta");
   const uid = await kirish();
   const k = kengaytma(fayl.name);
   const yol = `${uid}/${crypto.randomUUID()}${k ? "." + k : ""}`;
-  const { error } = await m.storage.from("kitoblar").upload(yol, fayl, {
-    contentType: fayl.type || "application/octet-stream", upsert: false, cacheControl: "3600",
-  });
-  if (error) throw new Error(/row-level|policy|403/i.test(error.message || "") ? "chegara" : "yuklanmadi");
-  const q = { fayl_yoli: yol, fayl_nomi: fayl.name.slice(0, 200), fayl_hajmi: fayl.size, fayl_turi: (fayl.type || "").slice(0, 100) || null };
+  const qismlar = Math.max(1, Math.ceil(fayl.size / QISM_HAJMI));
+  const yuklangan = [];
+  for (let i = 1; i <= qismlar; i++) {
+    const qy = i === 1 ? yol : `${yol}.q${i}`;
+    if (jarayon && qismlar > 1) jarayon(i, qismlar);
+    const bolak = qismlar > 1 ? fayl.slice((i - 1) * QISM_HAJMI, i * QISM_HAJMI) : fayl;
+    const { error } = await m.storage.from("kitoblar").upload(qy, bolak, {
+      contentType: qismlar > 1 ? "application/octet-stream" : (fayl.type || "application/octet-stream"), upsert: false, cacheControl: "3600",
+    });
+    if (error) {
+      if (yuklangan.length) await m.storage.from("kitoblar").remove(yuklangan);
+      throw new Error(/row-level|policy|403/i.test(error.message || "") ? "chegara" : "yuklanmadi");
+    }
+    yuklangan.push(qy);
+  }
+  const q = { fayl_yoli: yol, fayl_nomi: fayl.name.slice(0, 200), fayl_hajmi: fayl.size, fayl_turi: (fayl.type || "").slice(0, 100) || null, fayl_qismlar: qismlar > 1 ? qismlar : null };
   if (!kitob.muqova) { const mq = await faylMuqovasi(fayl); if (mq) q.muqova = mq; }
   if (!kitob.sahifalar) { const d = await faylMalumoti(fayl); if (d.sahifalar) q.sahifalar = d.sahifalar; }
   const { error: e2 } = await m.from("kitob_javoni").update(q).eq("id", kitob.id);
-  if (e2) { await m.storage.from("kitoblar").remove([yol]); throw new Error("yuklanmadi"); }
-  if (kitob.fayl_yoli) await m.storage.from("kitoblar").remove([kitob.fayl_yoli]);
+  if (e2) { await m.storage.from("kitoblar").remove(yuklangan); throw new Error("yuklanmadi"); }
+  if (kitob.fayl_yoli) await m.storage.from("kitoblar").remove(qismYollari(kitob));
+  keshgaQoy("kitoblar", yol, fayl);   // birinchi ochilishda qayta yuklab olinmasin
   // PDF (shu jumladan rasmlardan yig'ilgan) — orqa fonda qulay o'qish formatiga o'giriladi
   if (typeof kitobniNavbatga === "function") kitobniNavbatga(m, { id: kitob.id, fayl_yoli: yol, fayl_nomi: fayl.name, sahifalar: q.sahifalar || kitob.sahifalar || null }, fayl);
 }
 
 async function faylniOlibTashla(m, kitob) {
   if (!kitob.fayl_yoli) return;
-  await m.storage.from("kitoblar").remove([kitob.fayl_yoli]);
-  await m.from("kitob_javoni").update({ fayl_yoli: null, fayl_nomi: null, fayl_hajmi: null, fayl_turi: null }).eq("id", kitob.id);
+  await m.storage.from("kitoblar").remove(qismYollari(kitob));
+  try { if ("caches" in window) await (await caches.open(KITOB_KESHI)).delete(keshKaliti("kitoblar", kitob.fayl_yoli)); } catch (e) {}
+  await m.from("kitob_javoni").update({ fayl_yoli: null, fayl_nomi: null, fayl_hajmi: null, fayl_turi: null, fayl_qismlar: null }).eq("id", kitob.id);
 }
 
 const faylXatosi = (e) => ({
   aralash: "Yoki bitta kitob faylini, yoki faqat rasmlarni (sahifalar suratini) tanlang.",
   rasm: "Rasmlardan birini ochib bo'lmadi — JPEG yoki PNG formatda tanlang.",
-  katta: "Fayl 50 MB dan katta — kichikroq faylni tanlang.",
+  katta: "Fayl 300 MB dan katta — kichikroq faylni tanlang.",
   chegara: "Fayllar soni chegarasiga yetdingiz (30 ta). Keraksizlarini olib tashlang.",
 }[e.message] || "Fayl yuklanmadi — internetni tekshirib, qayta urinib ko'ring.");
 
@@ -86,7 +133,7 @@ function faylQatori(m, k, yangila) {
       const mt = yarat("button", "matn-tugma", "🖼 muqovani fayldan olish"); mt.type = "button";
       mt.addEventListener("click", async () => {
         mt.disabled = true; xabar.textContent = "Muqova qidirilmoqda…";
-        const { data: blob } = await m.storage.from("kitoblar").download(k.fayl_yoli);
+        const blob = await kitobFayliniOl(m, k).catch(() => null);
         const mq = blob && await faylMuqovasi(new File([blob], k.fayl_nomi || k.fayl_yoli));
         if (!mq) { mt.disabled = false; xabar.textContent = "Faylda muqova topilmadi."; return; }
         await m.from("kitob_javoni").update({ muqova: mq }).eq("id", k.id);
@@ -104,7 +151,7 @@ function faylQatori(m, k, yangila) {
       try {
         const f = await fayllarniTayyorla(kirit.files, (x) => { xabar.textContent = x; });
         xabar.textContent = "Yuklanmoqda…";
-        await faylniBiriktir(m, k, f); yangila();
+        await faylniBiriktir(m, k, f, (i, n) => { xabar.textContent = t("Yuklanmoqda: {i} / {n} qism", { i, n }); }); yangila();
       }
       catch (e) { tanla.disabled = false; xabar.textContent = faylXatosi(e); }
     });
@@ -138,9 +185,11 @@ function oqishJoyiniYozgich(m, k) {
 let epubKitob = null;
 let oquvchiYopilganda = null;
 
+let oquvchiBlobUrl = null;
 function oquvchiniYop() {
   const o = $("oquvchi");
   if (o) o.remove();
+  if (oquvchiBlobUrl) { const u = oquvchiBlobUrl; oquvchiBlobUrl = null; setTimeout(() => URL.revokeObjectURL(u), 5000); }
   if (epubKitob) { try { epubKitob.destroy(); } catch (e) {} epubKitob = null; }
   if (typeof oqTozala === "function") oqTozala();
   document.body.classList.remove("oquvchi-ochiq");
@@ -205,10 +254,23 @@ async function oquvchiniOch(m, k, opts = {}) {
   document.body.classList.add("oquvchi-ochiq");
   document.addEventListener("keydown", oquvchiTugmalari);
 
-  const [{ data: korish }, { data: yuklash }] = await Promise.all([
-    m.storage.from(opts.bucket || "kitoblar").createSignedUrl(k.fayl_yoli, himoya ? 300 : 3600),
-    himoya ? Promise.resolve({ data: null }) : m.storage.from(opts.bucket || "kitoblar").createSignedUrl(k.fayl_yoli, 3600, { download: k.fayl_nomi || true }),
-  ]);
+  let korish = null, yuklash = null;
+  // «kitoblar» ombori: qismlarni birlashtirib, qurilmada saqlab olamiz (audio bitta fayl bo'lsa — oqim bilan)
+  if (!opts.bucket && (tur !== "audio" || (k.fayl_qismlar || 1) > 1)) {
+    const holat = tana.querySelector(".bosh-holat");
+    try {
+      const blob = await kitobFayliniOl(m, k, "kitoblar", (x) => { if (holat) holat.textContent = t("Kitob yuklanmoqda… {f}%", { f: Math.round(x * 100) }); });
+      oquvchiBlobUrl = URL.createObjectURL(blob);
+      korish = { signedUrl: oquvchiBlobUrl };
+      if (!himoya) { yuklash = { signedUrl: oquvchiBlobUrl }; yuklab.download = k.fayl_nomi || "kitob"; }
+    } catch (e) { korish = null; }
+  } else {
+    const r = await Promise.all([
+      m.storage.from(opts.bucket || "kitoblar").createSignedUrl(k.fayl_yoli, himoya ? 300 : 3600),
+      himoya ? Promise.resolve({ data: null }) : m.storage.from(opts.bucket || "kitoblar").createSignedUrl(k.fayl_yoli, 3600, { download: k.fayl_nomi || true }),
+    ]);
+    korish = r[0].data; yuklash = r[1].data;
+  }
   if (!korish) { tana.innerHTML = ""; tana.appendChild(yarat("p", "bosh-holat", "Faylni ochib bo'lmadi.")); return; }
   yuklab.href = yuklash ? yuklash.signedUrl : korish.signedUrl;
   tana.innerHTML = "";

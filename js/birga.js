@@ -425,7 +425,7 @@ async function oqishChiz(id) {
   // Ulashilgan kitob fayli: egasi — odatdagidek; qabul qilgan kitobdosh — faqat o'qish rejimida
   let jamiSahifa = null;
   if (o.fayl_kitob_id) {
-    const { data: fk } = await m.from("kitob_javoni").select("id,kitob,muallif,fayl_yoli,fayl_nomi,profil_id,muqova,sahifalar,sahifa,foiz,holat").eq("id", o.fayl_kitob_id).maybeSingle();
+    const { data: fk } = await m.from("kitob_javoni").select("id,kitob,muallif,fayl_yoli,fayl_nomi,fayl_hajmi,fayl_turi,fayl_qismlar,profil_id,muqova,sahifalar,sahifa,foiz,holat").eq("id", o.fayl_kitob_id).maybeSingle();
     if (fk) jamiSahifa = fk.sahifalar || null;
     if (fk && fk.fayl_yoli) {
       const fq = yarat("div", "ulashilgan-fayl");

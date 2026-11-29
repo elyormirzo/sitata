@@ -60,7 +60,7 @@ function rejaMatni(soni, maqsad) {
 async function javonMalumoti(m, profilId) {
   const yil = joriyYil();
   const [{ data: kitoblar }, { data: maqsad }] = await Promise.all([
-    m.from("kitob_javoni").select("id,profil_id,kitob,muallif,holat,foiz,baho,sharh,boshlangan,tugatilgan,qoshilgan,fayl_yoli,fayl_nomi,fayl_hajmi,fayl_turi,muqova,sahifalar,sahifa").eq("profil_id", profilId).order("qoshilgan", { ascending: false }),
+    m.from("kitob_javoni").select("id,profil_id,kitob,muallif,holat,foiz,baho,sharh,boshlangan,tugatilgan,qoshilgan,fayl_yoli,fayl_nomi,fayl_hajmi,fayl_turi,fayl_qismlar,muqova,sahifalar,sahifa").eq("profil_id", profilId).order("qoshilgan", { ascending: false }),
     m.from("yillik_maqsad").select("maqsad").eq("profil_id", profilId).eq("yil", yil).maybeSingle(),
   ]);
   const royxat = kitoblar || [];
@@ -165,7 +165,7 @@ function kitobQoshishFormasi(m) {
   sahifaMaydon.inputMode = "numeric"; sahifaMaydon.placeholder = "Sahifalar soni (ixtiyoriy)";
   const faylQuti = yarat("label", "fayl-tanlash");
   const fayl = yarat("input"); fayl.type = "file"; fayl.multiple = true;
-  const faylMatn = yarat("span", "", "📎 Kitob fayli (ixtiyoriy) — PDF, EPUB, FB2, TXT, DOCX, audio yoki sahifalar surati (JPEG, PNG — bir nechtasini birdan tanlang), 50 MB gacha");
+  const faylMatn = yarat("span", "", "📎 Kitob fayli (ixtiyoriy) — PDF, EPUB, FB2, TXT, DOCX, audio yoki sahifalar surati (JPEG, PNG — bir nechtasini birdan tanlang), 300 MB gacha");
   faylQuti.append(fayl, faylMatn);
   // Kitob tili — skanerlangan sahifalar va suratlarni matnga aylantirish uchun
   const tilQuti = yarat("label", "kitob-tili yashirin");
@@ -228,7 +228,7 @@ function kitobQoshishFormasi(m) {
     if (!nom) { kitob.focus(); return; }
     const f = tayyorFayl;
     if (fayl.files.length && !f) { xabar.textContent = "Fayl hali tayyorlanmoqda — bir oz kuting."; return; }
-    if (f && f.size > FAYL_CHEGARA) { xabar.textContent = "Fayl 50 MB dan katta — kichikroq faylni tanlang."; return; }
+    if (f && f.size > FAYL_CHEGARA) { xabar.textContent = "Fayl 300 MB dan katta — kichikroq faylni tanlang."; return; }
     tugma.disabled = true;
     const bugun = toshkentSana(), h = holat.value;
     const jami = Math.round(Number(sahifaMaydon.value)) || null;
@@ -241,7 +241,7 @@ function kitobQoshishFormasi(m) {
     if (f) {
       xotiragaYoz("sitataOcrTil:" + yangi.id, tilTanla.value);
       xabar.textContent = "Fayl yuklanmoqda…";
-      try { await faylniBiriktir(m, { id: yangi.id, muqova: muqova || (muqManba === "olindi" ? "yoq" : null), sahifalar: jami }, f); }
+      try { await faylniBiriktir(m, { id: yangi.id, muqova: muqova || (muqManba === "olindi" ? "yoq" : null), sahifalar: jami }, f, (i, n) => { xabar.textContent = `Fayl yuklanmoqda: ${i} / ${n} qism…`; }); }
       catch (e) { tugma.disabled = false; xabar.textContent = "Kitob qo'shildi, lekin: " + faylXatosi(e); javonHolati.tab = h; setTimeout(javonChiz, 2500); return; }
     }
     tugma.disabled = false;

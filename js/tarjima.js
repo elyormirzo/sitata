@@ -1108,7 +1108,11 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Ko'rinish": "Вид",
   "↕ Aylantirish": "↕ Прокрутка",
   "📖 Varaqlash": "📖 Страницы",
-  "Bu kitobda mundarija topilmadi.": "В этой книге не найдено оглавление."
+  "Bu kitobda mundarija topilmadi.": "В этой книге не найдено оглавление.",
+  "Kitob yuklanmoqda… {f}%": "Книга загружается… {f}%",
+  "Yuklanmoqda: {i} / {n} qism": "Загрузка: часть {i} из {n}",
+  "Fayl 300 MB dan katta — kichikroq faylni tanlang.": "Файл больше 300 МБ — выберите файл поменьше.",
+  "📎 Kitob fayli (ixtiyoriy) — PDF, EPUB, FB2, TXT, DOCX, audio yoki sahifalar surati (JPEG, PNG — bir nechtasini birdan tanlang), 300 MB gacha": "📎 Файл книги (необязательно) — PDF, EPUB, FB2, TXT, DOCX, аудио или фото страниц (JPEG, PNG — можно выбрать несколько), до 300 МБ"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2210,5 +2214,9 @@ Object.assign(TARJIMA.en, Object.assign({
   "Ko'rinish": "View",
   "↕ Aylantirish": "↕ Scroll",
   "📖 Varaqlash": "📖 Pages",
-  "Bu kitobda mundarija topilmadi.": "No table of contents found in this book."
+  "Bu kitobda mundarija topilmadi.": "No table of contents found in this book.",
+  "Kitob yuklanmoqda… {f}%": "Loading the book… {f}%",
+  "Yuklanmoqda: {i} / {n} qism": "Uploading: part {i} of {n}",
+  "Fayl 300 MB dan katta — kichikroq faylni tanlang.": "The file is over 300 MB — choose a smaller one.",
+  "📎 Kitob fayli (ixtiyoriy) — PDF, EPUB, FB2, TXT, DOCX, audio yoki sahifalar surati (JPEG, PNG — bir nechtasini birdan tanlang), 300 MB gacha": "📎 Book file (optional) — PDF, EPUB, FB2, TXT, DOCX, audio or photos of pages (JPEG, PNG — select several at once), up to 300 MB"
 }, TARJIMA.en));

@@ -18,3 +18,10 @@
 -- alter table public.kitob_javoni add column if not exists muqova text
 --   check (muqova is null or (length(muqova) <= 80000 and muqova like 'data:image/jpeg;base64,%'));
 -- Muqovani foydalanuvchi o'zi ham yuklashi mumkin (rasm brauzerda ~240px JPEG'ga kichraytirilib, shu ustunga yoziladi).
+
+-- ===== Katta kitoblar («kitob_fayl_qismlari» migratsiyasi) =====
+-- Ombor bitta faylni 50 MB gacha qabul qiladi. Kattaroq kitob (300 MB gacha) brauzerda 45 MB lik qismlarga bo'linadi:
+-- <fayl_yoli>, <fayl_yoli>.q2, <fayl_yoli>.q3 … — kitob_javoni.fayl_qismlar = qismlar soni (bitta bo'lsa — null).
+-- O'qishda qismlar birlashtiriladi va qurilmada saqlanadi (Cache «sitata-kitob-fayllar»).
+-- alter table public.kitob_javoni add column if not exists fayl_qismlar smallint check (fayl_qismlar is null or fayl_qismlar between 1 and 10);
+-- kitob_fayliga_ruxsat(yol): birga o'qish a'zosiga asosiy fayl bilan birga «.qN» qismlari ham ochiq.

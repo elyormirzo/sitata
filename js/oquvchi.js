@@ -410,7 +410,7 @@ async function kitobniQaytaIshla(m, k, fayl) {
     ishlovXabari(k.id, { n: 0, N: k.sahifalar || 0 });
     let buf;
     if (fayl) buf = await fayl.arrayBuffer();
-    else { const { data: blob } = await m.storage.from("kitoblar").download(k.fayl_yoli); if (!blob) throw new Error("yuklab"); buf = await blob.arrayBuffer(); }
+    else buf = await (await kitobFayliniOl(m, k)).arrayBuffer();
     const pdfjs = await pdfjsTayyorla();
     const hujjat = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
     const N = hujjat.numPages;
