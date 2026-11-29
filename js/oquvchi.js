@@ -191,43 +191,78 @@ function pdfMatniniTartibla(tc) {
 }
 
 // ---------- OCR (Tesseract.js) ----------
+let OCR_KENGLIK = 1600;   // sahifa shu kenglikda (piksel) tanib olinadi — o'lchovda 2000 bilan aniqlik bir xil, tezroq
 const OCR_TILLAR = { uzb: "O'zbek (lotin)", "uzb_cyrl+rus": "Ўзбек (кирилл)", rus: "Русский", eng: "English" };
 const standartOcrTil = () => (TIL === "ru" ? "rus" : TIL === "en" ? "eng" : "uzb");
 const kitobOcrTili = (id) => xotiradanOl("sitataOcrTil:" + id, null) || standartOcrTil();
-let ocrIshchi = null, ocrIshchiTil = null, ocrJarayon = null, ocrBand = false, ocrBoshTaymer = null;
-const ocrNavbatlar = { tez: [], sekin: [] };   // tez — o'quvchi ochib turgan sahifa; sekin — orqa fondagi qayta ishlash
 
+// Bir vaqtda nechta sahifa tanilsin: protsessor yadrolari va xotiraga qarab (telefonda odatda 2–3, kompyuterda 3–4)
+const OCR_PARALLEL = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1, (navigator.deviceMemory || 4) >= 4 ? 4 : 2));
+const ocrIshchilar = [];   // { w, til, band, xabar }
+const ocrNavbatlar = { tez: [], sekin: [] };   // tez — o'quvchi ochib turgan sahifa; sekin — orqa fondagi qayta ishlash
+let ocrFaol = 0, ocrSekinFaol = 0, ocrBoshTaymer = null;
+
+// Bo'sh ishchini olish (kerak bo'lsa yangisini yaratish yoki boshqa tilga o'tkazish)
 async function ocrIshchiOl(til) {
-  if (ocrIshchi && ocrIshchiTil === til) return ocrIshchi;
-  if (ocrIshchi) { try { await ocrIshchi.terminate(); } catch (e) {} ocrIshchi = null; }
-  if (!window.Tesseract) await skriptYukla(TESSERACT_JS);
-  ocrIshchi = await window.Tesseract.createWorker(til.split("+"), 1, { logger: (m) => { if (ocrJarayon) ocrJarayon(m); } });
-  ocrIshchiTil = til;
-  return ocrIshchi;
+  let i = ocrIshchilar.find((x) => !x.band && x.til === til);
+  if (!i && ocrIshchilar.length < OCR_PARALLEL) {
+    i = { w: null, til, band: true, xabar: null };
+    ocrIshchilar.push(i);
+    try {
+      if (!window.Tesseract) await skriptYukla(TESSERACT_JS);
+      i.w = await window.Tesseract.createWorker(til.split("+"), 1, { logger: (m) => { if (i.xabar) i.xabar(m); } });
+    } catch (e) { ocrIshchilar.splice(ocrIshchilar.indexOf(i), 1); throw e; }
+    return i;
+  }
+  if (!i) {
+    i = ocrIshchilar.find((x) => !x.band);
+    if (!i) throw new Error("band");
+    i.band = true;
+    try { await i.w.reinitialize(til.split("+"), 1); i.til = til; }
+    catch (e) { try { await i.w.terminate(); } catch (x) {} i.w = await window.Tesseract.createWorker(til.split("+"), 1, { logger: (m) => { if (i.xabar) i.xabar(m); } }); i.til = til; }
+    return i;
+  }
+  i.band = true;
+  return i;
 }
 function ocrNavbat(f, tez = true) {
-  return new Promise((ok, xato) => { (tez ? ocrNavbatlar.tez : ocrNavbatlar.sekin).push({ f, ok, xato }); ocrYurit(); });
+  return new Promise((ok, xato) => { (tez ? ocrNavbatlar.tez : ocrNavbatlar.sekin).push({ f, ok, xato, tez }); ocrYurit(); });
 }
-async function ocrYurit() {
-  if (ocrBand) return;
-  ocrBand = true; clearTimeout(ocrBoshTaymer);
-  for (;;) {
-    const ish = ocrNavbatlar.tez.shift() || ocrNavbatlar.sekin.shift();
+function ocrYurit() {
+  clearTimeout(ocrBoshTaymer);
+  // Bitta ishchini o'quvchi uchun bo'sh qoldiramiz — ochiq sahifa orqa fondagi ish ortidan kutib qolmasin
+  const sekinChegara = OCR_PARALLEL >= 3 && typeof oqJoriy !== "undefined" && oqJoriy ? OCR_PARALLEL - 1 : OCR_PARALLEL;
+  while (ocrFaol < OCR_PARALLEL) {
+    let ish = ocrNavbatlar.tez.shift();
+    if (!ish && ocrSekinFaol < sekinChegara) ish = ocrNavbatlar.sekin.shift();
     if (!ish) break;
-    try { ish.ok(await ish.f()); } catch (e) { ish.xato(e); }
+    ocrFaol++; if (!ish.tez) ocrSekinFaol++;
+    Promise.resolve().then(ish.f).then(ish.ok, ish.xato).finally(() => {
+      ocrFaol--; if (!ish.tez) ocrSekinFaol--;
+      ocrYurit();
+    });
   }
-  ocrBand = false;
-  // Bir daqiqa ish bo'lmasa — xotirani bo'shatamiz
-  ocrBoshTaymer = setTimeout(() => { if (!ocrBand && ocrIshchi) { const w = ocrIshchi; ocrIshchi = null; ocrIshchiTil = null; w.terminate().catch(() => {}); } }, 60000);
+  if (!ocrFaol) {
+    // Bir daqiqa ish bo'lmasa — xotirani bo'shatamiz
+    ocrBoshTaymer = setTimeout(() => {
+      if (ocrFaol) return;
+      ocrIshchilar.splice(0).forEach((i) => { if (i.w) i.w.terminate().catch(() => {}); });
+    }, 60000);
+  }
 }
 
 // O'zbek lotin matnidagi o' / g' belgilarini bir xil ko'rinishga keltirish
 const ozbekBelgilari = (m) => m.replace(/([oOgG])[`´'’ʼ‛]/g, "$1ʻ");
 
 async function sahifaniTani(sahifa, til, xabar) {
-  const w = await ocrIshchiOl(til);
+  const ishchi = await ocrIshchiOl(til);
+  try { return await sahifaniTaniIshchida(sahifa, til, xabar, ishchi); }
+  finally { ishchi.band = false; ishchi.xabar = null; }
+}
+async function sahifaniTaniIshchida(sahifa, til, xabar, ishchi) {
+  const w = ishchi.w;
   const v = sahifa.getViewport({ scale: 1 });
-  const vp = sahifa.getViewport({ scale: Math.min(3.2, 2000 / v.width) });
+  const vp = sahifa.getViewport({ scale: Math.min(3.2, OCR_KENGLIK / v.width) });
   const c = document.createElement("canvas"); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
   const ctx = c.getContext("2d", { willReadFrequently: true });
   ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
@@ -247,8 +282,8 @@ async function sahifaniTani(sahifa, til, xabar) {
     d[i] = d[i + 1] = d[i + 2] = g;
   }
   ctx.putImageData(img, 0, 0);
-  ocrJarayon = xabar;
-  try {
+  ishchi.xabar = xabar;
+  {
     const { data } = await w.recognize(c, {}, { text: true, blocks: true });
     const natija = [];
     const toza = til === "uzb" ? ozbekBelgilari : (x) => x;
@@ -257,7 +292,7 @@ async function sahifaniTani(sahifa, til, xabar) {
       paragraflar.forEach((p) => qatorlardanBlok((p.lines || []).filter((l) => l.confidence >= 55 || (l.confidence >= 35 && matnSifati(l.text) >= 0.7)).map((l) => toza(l.text || "")), natija));
     } else String(data.text || "").split(/\n\s*\n/).forEach((x) => qatorlardanBlok(x.split("\n").map(toza), natija));
     return natija.filter((b) => matnSifati(b.m) >= 0.55);
-  } finally { ocrJarayon = null; }
+  }
 }
 
 // ---------- Matn sifati ----------
@@ -360,11 +395,23 @@ async function kitobniQaytaIshla(m, k, fayl) {
     const hujjat = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
     const N = hujjat.numPages;
     const ctx = { k, hujjat, m, egasi: true, db: tayyor, til: () => kitobOcrTili(k.id) };
-    for (let n = 1; n <= N; n++) {
-      if (!ctx.db.has(n)) await sahifaBloklari(ctx, n, null, false);
-      ishlovXabari(k.id, { n, N });
-      await new Promise((ok) => setTimeout(ok, 30));
-    }
+    // O'qilayotgan joydan boshlaymiz (keyin boshiga qaytamiz) — kerakli sahifalar birinchi tayyor bo'ladi
+    const boshi = Math.min(N, Math.max(1, xotiradanOl("sitataPdfSahifa:" + k.id, 0) || k.sahifa || 1));
+    const tartib = [];
+    for (let n = boshi; n <= N; n++) tartib.push(n);
+    for (let n = 1; n < boshi; n++) tartib.push(n);
+    let keyingi = 0, tayyorSoni = tartib.filter((n) => ctx.db.has(n)).length;
+    ishlovXabari(k.id, { n: tayyorSoni, N });
+    // Bir nechta sahifa bir vaqtda (OCR_PARALLEL); matnli sahifalar bir zumda o'tadi
+    await Promise.all(Array.from({ length: OCR_PARALLEL }, async () => {
+      while (keyingi < tartib.length) {
+        const n = tartib[keyingi++];
+        if (ctx.db.has(n)) continue;
+        await sahifaBloklari(ctx, n, null, false);
+        ishlovXabari(k.id, { n: ++tayyorSoni, N });
+        await new Promise((ok) => setTimeout(ok, 20));
+      }
+    }));
     xotiragaYoz(ishlovBayrogi(k), true);
     ishlovXabari(k.id, { tugadi: true, N });
     try { hujjat.destroy(); } catch (e) {}
