@@ -226,13 +226,13 @@ async function oquvchiniOch(m, k, opts = {}) {
       const buf = await (await fetch(korish.signedUrl)).arrayBuffer();
       const matn = matnniOch(buf);
       tana.appendChild(tur === "fb2" ? fb2niChiz(matn) : txtniChiz(matn));
-      if (typeof oqBelgilarniQoll === "function") oqBelgilarniQoll(tana);
-      oqishJoyiniTikla(tana, k.id, () => joyYoz(tana.scrollTop / Math.max(1, tana.scrollHeight - tana.clientHeight)));
+      if (typeof oqMatnTayyor === "function") oqMatnTayyor(tana);
+      oqishJoyiniTikla(tana, k.id, () => joyYoz(typeof oqUlush === "function" ? oqUlush(tana) : tana.scrollTop / Math.max(1, tana.scrollHeight - tana.clientHeight)));
     } else if (tur === "docx") {
       const buf = await (await fetch(korish.signedUrl)).arrayBuffer();
       tana.appendChild(txtniChiz((await docxMatni(buf)).replace(/\n/g, "\n\n")));
-      if (typeof oqBelgilarniQoll === "function") oqBelgilarniQoll(tana);
-      oqishJoyiniTikla(tana, k.id, () => joyYoz(tana.scrollTop / Math.max(1, tana.scrollHeight - tana.clientHeight)));
+      if (typeof oqMatnTayyor === "function") oqMatnTayyor(tana);
+      oqishJoyiniTikla(tana, k.id, () => joyYoz(typeof oqUlush === "function" ? oqUlush(tana) : tana.scrollTop / Math.max(1, tana.scrollHeight - tana.clientHeight)));
     } else if (tur === "epub") {
       await epubniChiz(tana, korish.signedUrl, k.id, himoya, joyYoz);
     } else {
@@ -260,9 +260,15 @@ function matnniOch(buf) {
   return utf;
 }
 
+const BOB_NAQSHI = /^((\d+|[IVXLCM]+)[\s.)\-–—]|(\d+-)?(bob|qism|fasl|kitob|bo'lim|глава|часть|chapter|part|book)\b)/i;
+function sarlavhami(x) {
+  if (x.length > 70 || x.includes("\n") || /[.,;:!?…»"”]$/.test(x)) return false;
+  const harflar = x.replace(/[^\p{L}]/gu, "");
+  return harflar.length >= 2 && ((x === x.toUpperCase() && /\p{Lu}/u.test(x)) || BOB_NAQSHI.test(x));
+}
 function txtniChiz(matn) {
   const q = yarat("div", "oquvchi-matn");
-  matn.split(/\n\s*\n/).forEach((x) => { if (x.trim()) q.appendChild(yarat("p", "", x.trim())); });
+  matn.split(/\n\s*\n/).forEach((x) => { x = x.trim(); if (x) q.appendChild(sarlavhami(x) ? yarat("h3", "oq-sarlavha", x) : yarat("p", "", x)); });
   return q;
 }
 
@@ -297,9 +303,22 @@ function fb2niChiz(matn) {
 // Matnli kitoblarda qayergacha o'qilganini eslab qolish
 function oqishJoyiniTikla(tana, id, xabarchi) {
   const kalit = "sitataOqish:" + id;
-  requestAnimationFrame(() => { tana.scrollTop = xotiradanOl(kalit, 0); if (xabarchi) xabarchi(); });
+  const xb = () => (typeof oqXatboshilar === "function" ? oqXatboshilar(tana) : []);
+  requestAnimationFrame(() => {
+    const v = xotiradanOl(kalit, 0);
+    if (v && typeof v === "object" && v.p != null) { const el = xb()[v.p]; if (el && typeof oqKorsat === "function") oqKorsat(el, true); }
+    else if (typeof v === "number") tana.scrollTop = v;   // eski yozuv (piksel)
+    if (xabarchi) xabarchi();
+  });
   let kech = null;
-  tana.addEventListener("scroll", () => { clearTimeout(kech); kech = setTimeout(() => { xotiragaYoz(kalit, tana.scrollTop); if (xabarchi) xabarchi(); }, 300); });
+  tana.addEventListener("scroll", () => {
+    clearTimeout(kech);
+    kech = setTimeout(() => {
+      const r = xb(), el = typeof birinchiKoringan === "function" ? birinchiKoringan(r, tana) : null;
+      xotiragaYoz(kalit, el ? { p: r.indexOf(el) } : tana.scrollTop);
+      if (xabarchi) xabarchi();
+    }, 300);
+  });
 }
 
 async function epubniChiz(tana, url, id, himoya, joyYoz) {
@@ -326,6 +345,7 @@ async function epubniChiz(tana, url, id, himoya, joyYoz) {
   }
   const kalit = "sitataEpub:" + id;
   await r.display(xotiradanOl(kalit, undefined) || undefined);
+  if (typeof oqEpubUlash === "function") oqEpubUlash(r, epubKitob);
   // Butun kitob bo'yicha foiz: joylashuvlar (~1600 belgi = 1 sahifa) orqada hisoblanadi
   const kitobi = epubKitob;
   let joylarTayyor = false, oxirgiCfi = null;

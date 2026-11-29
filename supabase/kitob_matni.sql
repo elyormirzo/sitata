@@ -29,3 +29,22 @@ create policy "kitob matni: egasi o'chiradi" on public.kitob_matni for delete to
   using (exists (select 1 from public.kitob_javoni j where j.id = kitob_matni.kitob_id and j.profil_id = (select auth.uid())));
 
 grant select, insert, update, delete on public.kitob_matni to authenticated;
+
+-- ===== O'quvchi belgilari («oqish_belgilari» migratsiyasi) =====
+-- Kitobda belgilangan joylar — telefon va kompyuterda bir xil. Faqat egasi ko'radi va o'zgartiradi.
+-- kitob_kalit: "sitataBelgilar:<kitob id>:<fayl yo'li>"; malumot: { s: [xatbosh bo'laklari] | cfi: EPUB joyi, m: matn, n: bet, v: vaqt }.
+create table if not exists public.oqish_belgilari (
+  profil_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  kitob_kalit text not null check (length(kitob_kalit) between 1 and 300),
+  belgi_id text not null check (length(belgi_id) between 1 and 40),
+  malumot jsonb not null check (jsonb_typeof(malumot) = 'object' and pg_column_size(malumot) < 20000),
+  vaqt timestamptz not null default now(),
+  primary key (profil_id, kitob_kalit, belgi_id)
+);
+alter table public.oqish_belgilari enable row level security;
+create policy "belgilar: o'zi ko'radi" on public.oqish_belgilari for select to authenticated using (profil_id = (select auth.uid()));
+create policy "belgilar: o'zi qo'shadi" on public.oqish_belgilari for insert to authenticated
+  with check (profil_id = (select auth.uid()) and (select count(*) from public.oqish_belgilari b where b.profil_id = (select auth.uid())) < 5000);
+create policy "belgilar: o'zi yangilaydi" on public.oqish_belgilari for update to authenticated using (profil_id = (select auth.uid())) with check (profil_id = (select auth.uid()));
+create policy "belgilar: o'zi o'chiradi" on public.oqish_belgilari for delete to authenticated using (profil_id = (select auth.uid()));
+grant select, insert, update, delete on public.oqish_belgilari to authenticated;

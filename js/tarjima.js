@@ -1103,7 +1103,12 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Tezlik": "Скорость",
   "Uyqu taymeri": "Таймер сна",
   "{n} daqiqadan keyin to'xtaydi": "Остановится через {n} мин",
-  "Uyqu taymeri o'chirildi": "Таймер сна выключен"
+  "Uyqu taymeri o'chirildi": "Таймер сна выключен",
+  "Mundarija": "Оглавление",
+  "Ko'rinish": "Вид",
+  "↕ Aylantirish": "↕ Прокрутка",
+  "📖 Varaqlash": "📖 Страницы",
+  "Bu kitobda mundarija topilmadi.": "В этой книге не найдено оглавление."
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2200,5 +2205,10 @@ Object.assign(TARJIMA.en, Object.assign({
   "Tezlik": "Speed",
   "Uyqu taymeri": "Sleep timer",
   "{n} daqiqadan keyin to'xtaydi": "Stops in {n} min",
-  "Uyqu taymeri o'chirildi": "Sleep timer off"
+  "Uyqu taymeri o'chirildi": "Sleep timer off",
+  "Mundarija": "Contents",
+  "Ko'rinish": "View",
+  "↕ Aylantirish": "↕ Scroll",
+  "📖 Varaqlash": "📖 Pages",
+  "Bu kitobda mundarija topilmadi.": "No table of contents found in this book."
 }, TARJIMA.en));

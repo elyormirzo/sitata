@@ -1752,6 +1752,26 @@ body.panel-mobil.panel-ochiq .yon-panel-och { height: 32px; transform: rotate(18
 .oq-belgi-ol { flex: none; width: 32px; height: 32px; border: 0; background: none; color: var(--oq-rang); opacity: .5; cursor: pointer; }
 .oq-soz { max-height: calc(100% - 70px); overflow-y: auto; }
 
+
+/* ===== O'quvchi: varaqlash rejimi va mundarija ===== */
+.oquvchi.varaq .oquvchi-tana { overflow: hidden; display: block; }
+@media (min-width: 640px) { .oquvchi.varaq .oquvchi-matn { text-align: justify; } }
+.oquvchi:has(.oquvchi-boshqaruv) .oq-tts, .oquvchi:has(.oquvchi-boshqaruv) .oq-tanlov { bottom: 62px; }
+.oquvchi.varaq .oquvchi-matn p { orphans: 2; widows: 2; }
+.oquvchi.varaq .oquvchi-matn h3, .oquvchi.varaq .oquvchi-matn .oq-sarlavha { break-after: avoid; }
+.oquvchi.varaq .oq-pdf-matn .oq-sahifa { min-height: 0; }
+.oquvchi.varaq .oq-pdf-matn .oq-sahifa:not(.tayyor) { break-before: column; }
+.oq-varaq-son { position: absolute; z-index: 4; left: 50%; bottom: max(8px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  font: 12px Inter, system-ui, sans-serif; color: var(--oq-rang); opacity: .55; pointer-events: none; font-variant-numeric: tabular-nums; }
+.oquvchi.varaq .oq-tts, .oquvchi.varaq .oq-tanlov { bottom: max(28px, env(safe-area-inset-bottom)); }
+.oq-mund-royxat { list-style: none; margin: 0; padding: 0; max-height: min(60vh, 520px); overflow-y: auto; }
+.oq-mund-royxat li { border-top: 1px solid var(--oq-chegara); }
+.oq-mund-band { display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 9px 6px; border: 0; background: none; color: var(--oq-rang);
+  font: 14.5px/1.35 Lora, Georgia, serif; text-align: left; cursor: pointer; }
+.oq-mund-band:hover { background: rgba(127,110,80,.12); }
+.oq-mund-band small { flex: none; opacity: .55; font: 12px Inter, system-ui, sans-serif; }
+@media (max-width: 420px) { .oq-aa { padding: 0 7px; min-width: 34px; } .oquvchi .oquvchi-bosh { gap: 5px; } }
+
 /* ===== TUN REJIMI (avto: asboblar/tun-rejimi.py) ===== */
 html[data-mavzu="tun"] {
   color-scheme: dark;
