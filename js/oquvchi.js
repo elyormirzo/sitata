@@ -265,7 +265,11 @@ async function sahifaniTani(sahifa, til, xabar) {
 // Bunday matn va OCR ning ma'nosiz qatorlari aniqlanadi: so'zlarning qanchasi «haqiqiy so'z»ga o'xshaydi.
 const UNLI_HARF = /[aeiouyаеёиоуыэюяўөүæøåäöü]/i;
 function matnSifati(matn) {
-  const s = String(matn || "").replace(/\s+/g, " ").trim();
+  const asl = String(matn || "");
+  // Ko'rinmas boshqaruv belgilari (\u0001…) — buzuq shrift kodlashining aniq belgisi
+  const boshqaruv = (asl.match(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFD]/g) || []).length;
+  if (boshqaruv > 2 && boshqaruv / Math.max(1, asl.length) > 0.005) return 0;
+  const s = asl.replace(/\s+/g, " ").trim();
   if (s.length < 24) return 1;
   const belgilar = (s.match(/[?\[\]{}#$%^*<>\\|~=+@_]/g) || []).length / s.length;
   // Betaraf bo'laklar hisobga olinmaydi: raqamlar («2024-yil», «9:30»), tire, haqiqiy bir harfli so'zlar (va, и, в, a, I…)

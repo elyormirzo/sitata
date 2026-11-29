@@ -7,7 +7,24 @@ const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform
 let ornatishSorovi = null;   // brauzerning «o'rnatish» oynasi (Android/Chrome)
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").then((reg) => {
+    // Uzoq ochiq turgan sahifa ham yangi versiyani olsin: har 20 daqiqada va sahifaga qaytilganda tekshiramiz
+    const tekshir = () => reg.update().catch(() => {});
+    setInterval(tekshir, 20 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") tekshir(); });
+  }).catch(() => {}));
+  // Yangi versiya ishga tushdi — sahifani yangilaymiz (kitob o'qilayotgan yoki matn yozilayotgan bo'lsa — keyinroq)
+  const boshidanBor = !!navigator.serviceWorker.controller;
+  let yangilanadi = false;
+  const yangila = () => {
+    const band = document.body.classList.contains("oquvchi-ochiq") || /^(TEXTAREA|INPUT)$/.test((document.activeElement || {}).tagName || "");
+    if (band) { setTimeout(yangila, 30000); return; }
+    location.reload();
+  };
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!boshidanBor || yangilanadi) return;
+    yangilanadi = true; yangila();
+  });
 }
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
