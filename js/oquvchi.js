@@ -251,6 +251,12 @@ function ocrYurit() {
   }
 }
 
+// OCR da yopishib qolgan so'zlarni ajratish: «qiling40Yashirin» → «qiling 40 Yashirin», «yuvishOdamlar» → «yuvish Odamlar»
+const ocrTozala = (m) => String(m || "")
+  .replace(/(\p{Ll})(\d)/gu, "$1 $2")
+  .replace(/(\d)(\p{Lu})/gu, "$1 $2")
+  .replace(/(\p{Ll}{2})(\p{Lu}\p{Ll}{2})/gu, "$1 $2");
+
 // O'zbek lotin matnidagi o' / g' belgilarini bir xil ko'rinishga keltirish
 const ozbekBelgilari = (m) => m.replace(/([oOgG])[`´'’ʼ‛]/g, "$1ʻ");
 
@@ -289,9 +295,23 @@ async function sahifaniTaniIshchida(sahifa, til, xabar, ishchi) {
     const toza = til === "uzb" ? ozbekBelgilari : (x) => x;
     const paragraflar = (data.blocks || []).flatMap((b) => b.paragraphs || []);
     if (paragraflar.length) {
-      paragraflar.forEach((p) => qatorlardanBlok((p.lines || []).filter((l) => l.confidence >= 55 || (l.confidence >= 35 && matnSifati(l.text) >= 0.7)).map((l) => toza(l.text || "")), natija));
+      paragraflar.forEach((p) => {
+        const qatorlar = (p.lines || []).filter((l) => l.confidence >= 55 || (l.confidence >= 35 && matnSifati(l.text) >= 0.7));
+        const kenglik = (l) => (l.bbox ? l.bbox.x1 - l.bbox.x0 : 0);
+        const eng = Math.max(1, ...qatorlar.map(kenglik));
+        // Qisqa qator (sarlavha, muallif, xatbosh oxiri) — guruh shu yerda tugaydi
+        let guruh = [];
+        qatorlar.forEach((l) => {
+          guruh.push(toza(l.text || ""));
+          if (kenglik(l) < eng * 0.72) { qatorlardanBlok(guruh, natija); guruh = []; }
+        });
+        if (guruh.length) qatorlardanBlok(guruh, natija);
+      });
     } else String(data.text || "").split(/\n\s*\n/).forEach((x) => qatorlardanBlok(x.split("\n").map(toza), natija));
-    return natija.filter((b) => matnSifati(b.m) >= 0.55);
+    const toza2 = natija.filter((b) => matnSifati(b.m) >= 0.55).map((b) => ({ ...b, m: ocrTozala(b.m) }));
+    // Tanish ishonchi past (bezakli shrift, rasm, jadval) — sahifa asl rasmi bilan ko'rsatiladi
+    if (typeof data.confidence === "number" && data.confidence < 62 && toza2.length) toza2.unshift({ t: "rasm", m: "" });
+    return toza2;
   }
 }
 
@@ -582,8 +602,25 @@ async function pdfOquvchi(tana, url, k, joyYoz, jaminiBelgila, o, bosh, m, egasi
       const yakor = varaqda ? oqYakor(tana) : null;
       const eskiH = s.offsetHeight, tepada = !varaqda && s.offsetTop + eskiH <= tana.scrollTop + 2;
       s.innerHTML = "";
-      bloklar.forEach((b) => s.appendChild(yarat(b.t === "h" ? "h3" : "p", b.t === "h" ? "oq-sarlavha" : "", b.m)));
-      if (!bloklar.length) {
+      const sahifaRasmi = async (joy) => {
+        const sahifa = await hujjat.getPage(n);
+        const v0 = sahifa.getViewport({ scale: 1 });
+        const vp = sahifa.getViewport({ scale: (Math.min(quti.clientWidth || 600, 700) / v0.width) * Math.min(window.devicePixelRatio || 1, 2) });
+        const c = yarat("canvas", "oq-rasm"); c.width = vp.width; c.height = vp.height;
+        await sahifa.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+        joy.replaceWith(c);
+      };
+      const matnlar = bloklar.filter((b) => b.t !== "rasm" && b.m).map((b) => (skaner ? { ...b, m: ocrTozala(b.m) } : b));
+      // Skanerlangan kitob muqovasi va ishonchi past sahifalar — asl ko'rinishda (kitobdek), matni ostida yig'ilgan
+      const rasmli = matnlar.length && (bloklar.some((b) => b.t === "rasm") || (skaner && n === 1));
+      if (rasmli) {
+        const joy = yarat("div", "oq-rasm-joy"); s.appendChild(joy); sahifaRasmi(joy).catch(() => joy.remove());
+        const d = yarat("details", "oq-rasm-matni");
+        d.appendChild(yarat("summary", "", t("Matnini ko'rsatish")));
+        matnlar.forEach((b) => d.appendChild(yarat(b.t === "h" ? "h3" : "p", b.t === "h" ? "oq-sarlavha" : "", b.m)));
+        s.appendChild(d);
+      } else matnlar.forEach((b) => s.appendChild(yarat(b.t === "h" ? "h3" : "p", b.t === "h" ? "oq-sarlavha" : "", b.m)));
+      if (!matnlar.length) {
         const bo = yarat("div", "oq-bosh-sahifa");
         const kor = yarat("button", "matn-tugma", t("Sahifa rasmini ko'rish")); kor.type = "button";
         kor.addEventListener("click", async () => {
@@ -724,7 +761,7 @@ let oqJoriy = null;   // { o, tana, k, himoya, kalit, pdf?, epub? }
 const belgilarKaliti = (k) => "sitataBelgilar:" + matnId(k) + ":" + (k.fayl_yoli || "");
 const belgilarOl = () => (oqJoriy ? xotiradanOl(oqJoriy.kalit, []) || [] : []);
 const belgilarYoz = (r) => { if (oqJoriy) xotiragaYoz(oqJoriy.kalit, r.slice(-500)); };
-const oqXatboshilar = (el) => [...el.querySelectorAll("p, h3, h4")].filter((p) => !p.closest(".oq-eslatma, .oq-bosh-sahifa") && !p.matches(".oq-kutish, .oq-raqam, .bosh-holat") && !p.querySelector("p") && p.textContent.trim());
+const oqXatboshilar = (el) => [...el.querySelectorAll("p, h3, h4")].filter((p) => !p.closest(".oq-eslatma, .oq-bosh-sahifa, details:not([open])") && !p.matches(".oq-kutish, .oq-raqam, .bosh-holat") && !p.querySelector("p") && p.textContent.trim());
 const varaqmi = () => !!(oqJoriy && oqJoriy.o.classList.contains("varaq"));
 const epubmi = () => !!(oqJoriy && oqJoriy.epub);
 

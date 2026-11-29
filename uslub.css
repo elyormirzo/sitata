@@ -1773,6 +1773,17 @@ body.panel-mobil.panel-ochiq .yon-panel-och { height: 32px; transform: rotate(18
 .oq-mund-band small { flex: none; opacity: .55; font: 12px Inter, system-ui, sans-serif; }
 @media (max-width: 420px) { .oq-aa { padding: 0 7px; min-width: 34px; } .oquvchi .oquvchi-bosh { gap: 5px; } }
 
+
+/* O'quvchi: muqova va ishonchi past sahifalar — asl rasm, matni yig'ilgan */
+.oq-rasm-joy { min-height: 40vh; }
+.oq-rasm-matni { margin: 10px 0 0; font-size: .92em; }
+.oq-rasm-matni summary { cursor: pointer; text-align: center; font: italic 14px Lora, Georgia, serif; opacity: .7; padding: 6px; list-style: none; }
+.oq-rasm-matni summary::-webkit-details-marker { display: none; }
+.oq-rasm-matni summary::before { content: "▸ "; }
+.oq-rasm-matni[open] summary::before { content: "▾ "; }
+.oquvchi .oq-rasm { box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.oquvchi[data-fon="tun"] .oq-rasm { filter: invert(.88) hue-rotate(180deg); }
+
 /* ===== TUN REJIMI (avto: asboblar/tun-rejimi.py) ===== */
 html[data-mavzu="tun"] {
   color-scheme: dark;
