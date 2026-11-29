@@ -254,11 +254,35 @@ async function sahifaniTani(sahifa, til, xabar) {
     const toza = til === "uzb" ? ozbekBelgilari : (x) => x;
     const paragraflar = (data.blocks || []).flatMap((b) => b.paragraphs || []);
     if (paragraflar.length) {
-      paragraflar.forEach((p) => qatorlardanBlok((p.lines || []).filter((l) => l.confidence > 30 || (l.text || "").trim().length > 4).map((l) => toza(l.text || "")), natija));
+      paragraflar.forEach((p) => qatorlardanBlok((p.lines || []).filter((l) => l.confidence >= 55 || (l.confidence >= 35 && matnSifati(l.text) >= 0.7)).map((l) => toza(l.text || "")), natija));
     } else String(data.text || "").split(/\n\s*\n/).forEach((x) => qatorlardanBlok(x.split("\n").map(toza), natija));
-    return natija;
+    return natija.filter((b) => matnSifati(b.m) >= 0.55);
   } finally { ocrJarayon = null; }
 }
+
+// ---------- Matn sifati ----------
+// Ba'zi PDF larda matn buzuq shrift kodlashi bilan saqlangan: ekranda to'g'ri, ichida esa «HKnOGDG?AP9iT».
+// Bunday matn va OCR ning ma'nosiz qatorlari aniqlanadi: so'zlarning qanchasi «haqiqiy so'z»ga o'xshaydi.
+const UNLI_HARF = /[aeiouyаеёиоуыэюяўөүæøåäöü]/i;
+function matnSifati(matn) {
+  const s = String(matn || "").replace(/\s+/g, " ").trim();
+  if (s.length < 24) return 1;
+  const belgilar = (s.match(/[?\[\]{}#$%^*<>\\|~=+@_]/g) || []).length / s.length;
+  // Betaraf bo'laklar hisobga olinmaydi: raqamlar («2024-yil», «9:30»), tire, haqiqiy bir harfli so'zlar (va, и, в, a, I…)
+  const betaraf = (w) => /^[—–-]+$/.test(w) || /^[(«"“]?\d[\d.,:\/–-]*(-?\p{L}{1,6})?[).,;:»"”]?$/u.test(w) || /^[«"“(]?[aiuoeyаиявсукоюжбAIUOEYАИЯВСУКОЮЖБ][,.;:)»"”]?$/u.test(w);
+  const hammasi = s.split(" ").filter((w) => !betaraf(w));
+  if (!hammasi.length) return 1;
+  const sozlar = hammasi.filter((w) => w.replace(/[^\p{L}]/gu, "").length >= 2);
+  if (!sozlar.length) return 0;
+  let yaxshi = 0;
+  for (const w of sozlar) {
+    const x = w.replace(/^[«"“„(\[‘'—–-]+|[»"”).,;:!?…'’—–-]+$/gu, "");
+    if (/^[\p{L}ʻʼ'’‘\-]+$/u.test(x) && UNLI_HARF.test(x) && !/\p{Ll}\p{Lu}/u.test(x)) yaxshi++;
+  }
+  // Haqiqiy so'zlar barcha bo'laklarga nisbatan (OCR chiqindisi — asosan bitta harf va tinish belgilari)
+  return (yaxshi / hammasi.length) * (belgilar > 0.02 ? 0.5 : 1);
+}
+const bloklarYaroqli = (b) => matnSifati((b || []).map((x) => x.m).join(" ")) >= 0.6;
 
 // ---------- Sahifa matni: baza → qurilma keshi → PDF matni yoki OCR ----------
 // ctx: { k, hujjat, m, egasi, db: Map(sahifa → bloklar), til: () => "uzb" }
@@ -269,9 +293,9 @@ async function bazadanMatn(m, k) {
   if (!m || !k.fayl_yoli || !/^\d+$/.test(String(matnId(k)))) return r;
   try {
     for (let dan = 0; dan < 20000; dan += 500) {
-      const { data, error } = await m.from("kitob_matni").select("sahifa,bloklar").eq("kitob_id", matnId(k)).eq("fayl_yoli", k.fayl_yoli).order("sahifa").range(dan, dan + 499);
+      const { data, error } = await m.from("kitob_matni").select("sahifa,bloklar,usul").eq("kitob_id", matnId(k)).eq("fayl_yoli", k.fayl_yoli).order("sahifa").range(dan, dan + 499);
       if (error || !Array.isArray(data)) break;
-      data.forEach((x) => r.set(x.sahifa, x.bloklar));
+      data.forEach((x) => { if (x.usul !== "pdf" || bloklarYaroqli(x.bloklar)) r.set(x.sahifa, x.bloklar); });
       if (data.length < 500) break;
     }
   } catch (e) {}
@@ -281,14 +305,16 @@ async function sahifaBloklari(ctx, n, xabar, tez = true) {
   if (ctx.db && ctx.db.has(n)) return ctx.db.get(n);
   const sahifa = await ctx.hujjat.getPage(n);
   const tc = await sahifa.getTextContent();
-  const matnli = tc.items.reduce((x, i) => x + (i.str ? i.str.trim().length : 0), 0) >= 25;
+  let matnli = tc.items.reduce((x, i) => x + (i.str ? i.str.trim().length : 0), 0) >= 25;
+  const pdfBloklar = matnli ? pdfMatniniTartibla(tc) : null;
+  if (matnli && !bloklarYaroqli(pdfBloklar)) matnli = false;   // buzuq kodlangan matn — sahifani rasm sifatida o'qiymiz
   const til = matnli ? "pdf" : ctx.til();
-  const kalit = `v1:${ctx.k.id}:${ctx.k.fayl_yoli || ""}:${n}:${til}`;
+  const kalit = `v2:${ctx.k.id}:${ctx.k.fayl_yoli || ""}:${n}:${til}`;
   if (sahifaVadalari.has(kalit)) return sahifaVadalari.get(kalit);
   const vada = (async () => {
     let b = await keshOl(kalit);
     if (!b) {
-      b = matnli ? pdfMatniniTartibla(tc) : await ocrNavbat(() => sahifaniTani(sahifa, til, xabar || (() => {})), tez);
+      b = matnli ? pdfBloklar : await ocrNavbat(() => sahifaniTani(sahifa, til, xabar || (() => {})), tez);
       keshYoz(kalit, b);
     }
     if (ctx.egasi && ctx.m && ctx.k.fayl_yoli) {
@@ -306,7 +332,7 @@ async function sahifaBloklari(ctx, n, xabar, tez = true) {
 const ishlovHolati = new Map();      // kitob_id → { n, N, tugadi, xato }
 const navbatdagiKitoblar = new Set();
 let ishlovZanjiri = Promise.resolve();
-const ishlovBayrogi = (k) => "sitataIshlov:" + k.fayl_yoli;
+const ishlovBayrogi = (k) => "sitataIshlov2:" + k.fayl_yoli;
 function ishlovXabari(id, h) { ishlovHolati.set(id, h); window.dispatchEvent(new CustomEvent("kitob-ishlov", { detail: id })); }
 
 function kitobniNavbatga(m, k, fayl) {
@@ -319,11 +345,9 @@ function kitobniNavbatga(m, k, fayl) {
 
 async function kitobniQaytaIshla(m, k, fayl) {
   try {
-    // Avval bazada qancha sahifa tayyorligini tekshiramiz (faylni keraksiz yuklamaslik uchun)
-    if (k.sahifalar) {
-      const { count } = await m.from("kitob_matni").select("sahifa", { count: "exact", head: true }).eq("kitob_id", k.id).eq("fayl_yoli", k.fayl_yoli);
-      if (count != null && count >= k.sahifalar) { xotiragaYoz(ishlovBayrogi(k), true); ishlovXabari(k.id, { tugadi: true }); return; }
-    }
+    // Avval bazada qancha yaroqli sahifa borligini tekshiramiz (faylni keraksiz yuklamaslik uchun)
+    const tayyor = await bazadanMatn(m, k);
+    if (k.sahifalar && tayyor.size >= k.sahifalar) { xotiragaYoz(ishlovBayrogi(k), true); ishlovXabari(k.id, { tugadi: true }); return; }
     ishlovXabari(k.id, { n: 0, N: k.sahifalar || 0 });
     let buf;
     if (fayl) buf = await fayl.arrayBuffer();
@@ -331,7 +355,7 @@ async function kitobniQaytaIshla(m, k, fayl) {
     const pdfjs = await pdfjsTayyorla();
     const hujjat = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
     const N = hujjat.numPages;
-    const ctx = { k, hujjat, m, egasi: true, db: await bazadanMatn(m, k), til: () => kitobOcrTili(k.id) };
+    const ctx = { k, hujjat, m, egasi: true, db: tayyor, til: () => kitobOcrTili(k.id) };
     for (let n = 1; n <= N; n++) {
       if (!ctx.db.has(n)) await sahifaBloklari(ctx, n, null, false);
       ishlovXabari(k.id, { n, N });
@@ -391,13 +415,14 @@ async function pdfOquvchi(tana, url, k, joyYoz, jaminiBelgila, o, bosh, m, egasi
   const tayyorBazada = db.size >= N;
 
   // Skanerlanganmi? — birinchi sahifalardagi matn miqdoriga qarab
-  let belgi = 0;
-  const tekshir = Math.min(N, 4);
+  let belgi = 0, namuna = "";
+  const tekshir = Math.min(N, 6);
   for (let n = 1; n <= tekshir; n++) {
     const tc = await (await hujjat.getPage(n)).getTextContent();
     belgi += tc.items.reduce((s, i) => s + (i.str ? i.str.trim().length : 0), 0);
+    namuna += " " + tc.items.map((i) => i.str || "").join(" ");
   }
-  const skaner = belgi < 40 * tekshir;
+  const skaner = belgi < 40 * tekshir || matnSifati(namuna) < 0.6;
   let rejim = xotiradanOl(REJIM_KALIT, null) || "matn";
   let ocrTil = kitobOcrTili(k.id);
   let joriy = Math.min(N, Math.max(1, xotiradanOl(SAH_KALIT, 1) || 1));

@@ -1669,7 +1669,8 @@ body.panel-mobil.panel-ochiq .yon-panel-och { height: 32px; transform: rotate(18
 .oquvchi .oquvchi-yop { color: var(--oq-rang); }
 .oquvchi .oquvchi-holat { color: var(--oq-rang); opacity: .65; }
 .oquvchi .oquvchi-tana { background: var(--oq-fon); overflow-anchor: none; }
-.oquvchi .oquvchi-matn { max-width: 720px; font-family: var(--oq-shrift); font-size: var(--oq-olcham); line-height: var(--oq-oraliq); color: var(--oq-rang);
+.oquvchi .oquvchi-tana { overflow-x: hidden; }
+.oquvchi .oquvchi-matn { width: 100%; min-width: 0; box-sizing: border-box; overflow-wrap: anywhere; max-width: 720px; font-family: var(--oq-shrift); font-size: var(--oq-olcham); line-height: var(--oq-oraliq); color: var(--oq-rang);
   padding: 22px 20px 80px; text-align: left; overflow-wrap: break-word; }
 @media (min-width: 640px) { .oquvchi .oquvchi-matn { text-align: justify; } }
 .oquvchi .oquvchi-matn .fb2-sarlavha, .oquvchi .oquvchi-matn .oq-sarlavha { font-family: var(--oq-shrift); font-size: 1.2em; text-align: center; margin: 1.4em 0 .8em; line-height: 1.35; }
