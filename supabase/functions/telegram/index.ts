@@ -277,9 +277,12 @@ async function kirishYakun(kod: string, req: Request) {
 // Jadvallar: tg_guruhlar, tg_guruh_savollari, tg_guruh_javoblari — supabase/telegram.sql
 
 // Iqtiboslar saytdagi malumot/iqtiboslar.json dan olinadi (js/malumotlar.js dan hosil qilinadi) — 1 soat keshlanadi
-// MUALLIFLAR: kalit → [uz, ru, en, davr (asr), kasb]; IQTIBOSLAR: [uz, ru, en, muallif kaliti]
-let MUALLIFLAR: Record<string, [string, string, string, number, string]> = {};
-let IQTIBOSLAR: [string, string, string, string][] = [];
+// MUALLIFLAR: kalit → [uz, ru, en, davr (asr), kasb, yurt]; IQTIBOSLAR: [uz, ru, en, muallif kaliti, asar]
+// JUFTLI: kim (asar→muallif), joy (shaxs→tug'ilgan joy), qahramon (qahramon→asar); ASARLAR: [mavzu, savol, to'g'ri, xato×3]
+let MUALLIFLAR: Record<string, [string, string, string, number, string, string]> = {};
+let IQTIBOSLAR: [string, string, string, string, string][] = [];
+let JUFTLI: Record<string, { nom: string; belgi: string; juftlar: [string, string][] }> = {};
+let ASARLAR: string[][] = [];
 let SAVOL_TARTIBI: number[] = [];
 let malumotVaqti = 0;
 async function malumotYukla() {
@@ -287,7 +290,7 @@ async function malumotYukla() {
   const r = await fetch(SAYT + "malumot/iqtiboslar.json", { headers: { "Cache-Control": "no-cache" } });
   if (!r.ok) { if (IQTIBOSLAR.length) return; throw new Error("iqtiboslar yuklanmadi"); }
   const d = await r.json();
-  MUALLIFLAR = d.mualliflar; IQTIBOSLAR = d.iqtiboslar; malumotVaqti = Date.now();
+  MUALLIFLAR = d.mualliflar; IQTIBOSLAR = d.iqtiboslar; JUFTLI = d.juftli || {}; ASARLAR = d.asarlar || []; malumotVaqti = Date.now();
   SAVOL_TARTIBI = aralash([...IQTIBOSLAR.keys()], urug(20260));   // 105 kun davomida takrorlanmaydi; saytdagi o'yindan boshqa tartib
 }
 
@@ -307,7 +310,70 @@ function aralash<T>(r: T[], t: () => number): T[] {
   for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(t() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
   return r;
 }
-function kunSavoli(kun: number) {
+// ---------- Hafta kunlariga qarab savol turi (o'zbekcha guruhlar) ----------
+// Du — Kim yozgan? · Se — Kim aytgan? · Chor — Qayerda tug'ilgan? · Pay — asr / yurt · Ju — qahramon · Sha — iqtibos manbasi / kasb · Ya — asarlar
+const YAQIN = [["O'rta Osiyo", "O'zbekiston"], ["Qadimgi Rim", "Italiya"], ["Gonkong", "Xitoy"], ["Faylasuf", "Olim"], ["Shoir", "Yozuvchi"], ["Davlat arbobi", "Jamoat arbobi"]];
+const yaqinmi = (a: string, b: string) => a === b || YAQIN.some((g) => g.includes(a) && g.includes(b));
+const RIM = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"];
+const asrMatni = (a: number) => (a < 0 ? "Mil. av. " + RIM[-a] + " asr" : RIM[a] + " asr");
+const ASRLAR = [-6, -5, -4, -3, 1, 2, 11, 14, 15, 16, 17, 18, 19, 20, 21];
+const ASAR_NOMI = /«[^»]+»/;
+
+function kunTuri(kun: number, til: Til): string {
+  if (til !== "uz") return "iqtibos";   // boshqa turlar hozircha faqat o'zbekcha
+  const juft = haftasi(kun) % 2 === 0;
+  return ["kim", "iqtibos", "joy", juft ? "asr" : "yurt", "qahramon", juft ? "manba" : "kasb", "asar"][(kun + 3) % 7];
+}
+
+type Savol = { iqtibos: number; variantlar: string[]; togri: number; savol: null | { tur: string; sarlavha: string; matn: string; sorov: string } };
+function boshqaSavol(tur: string, kun: number): Savol | null {
+  const t = urug(kun * 53 + 11);
+  const tanla = <T,>(r: T[]) => r[Math.floor(t() * r.length)];
+  const variantli = (togri: string, xatolar: string[], sarlavha: string, matn: string, sorov: string): Savol | null => {
+    const xato = aralash([...new Set(xatolar)].filter((x) => x !== togri), t).slice(0, 3);
+    if (xato.length < 3) return null;
+    const variantlar = aralash([togri, ...xato], t);
+    return { iqtibos: -1, variantlar, togri: variantlar.indexOf(togri), savol: { tur, sarlavha, matn, sorov } };
+  };
+  if (tur === "kim" || tur === "joy" || tur === "qahramon") {
+    const mv = JUFTLI[tur];
+    if (!mv?.juftlar?.length) return null;
+    const [a, b] = tanla(mv.juftlar);
+    const sorov = tur === "kim" ? "Kimning asari?" : tur === "joy" ? "Qayerda tug'ilgan?" : "Qaysi asar qahramoni?";
+    return variantli(b, mv.juftlar.map((j) => j[1]), `${mv.belgi} ${mv.nom}`, a, sorov);
+  }
+  const kalitlar = Object.keys(MUALLIFLAR);
+  if (tur === "asr") {
+    const k = tanla(kalitlar.filter((x) => MUALLIFLAR[x][3])), d = MUALLIFLAR[k][3];
+    const xato = ASRLAR.filter((x) => Math.abs(x - d) >= 2).map((x) => ({ x, b: Math.abs(x - d) + t() * 4 })).sort((p, q) => p.b - q.b).slice(0, 3).map((o) => asrMatni(o.x));
+    return variantli(asrMatni(d), xato, "⏳ Qaysi asrda yashagan?", MUALLIFLAR[k][0], "Qaysi asrda yashagan?");
+  }
+  if (tur === "yurt" || tur === "kasb") {
+    const i = tur === "yurt" ? 5 : 4;
+    const k = tanla(kalitlar.filter((x) => MUALLIFLAR[x][i])), togri = MUALLIFLAR[k][i];
+    const qiymatlar = [...new Set(kalitlar.map((x) => MUALLIFLAR[x][i]).filter(Boolean))].filter((x) => !yaqinmi(x, togri));
+    return variantli(togri, qiymatlar, tur === "yurt" ? "🌍 Qaysi yurtdan?" : "🧑‍🎓 Kim bo'lgan?", MUALLIFLAR[k][0], tur === "yurt" ? "Qaysi yurtdan?" : "Kim bo'lgan?");
+  }
+  if (tur === "manba") {
+    const r = IQTIBOSLAR.filter((q) => ASAR_NOMI.test(q[4] || ""));
+    if (!r.length) return null;
+    const q = tanla(r), nom = (x: string) => (x.match(ASAR_NOMI) as RegExpMatchArray)[0];
+    return variantli(nom(q[4]), r.map((x) => nom(x[4])), "📜 Iqtibos qaysi asardan?", "«" + q[0] + "»", "Bu iqtibos qaysi asardan?");
+  }
+  if (tur === "asar" && ASARLAR.length) {
+    const [mavzu, savol, togri, ...xato] = tanla(ASARLAR);
+    return variantli(togri, xato, mavzu, savol, "");
+  }
+  return null;
+}
+
+function kunSavoli(kun: number, til: Til = "uz"): Savol {
+  const tur = kunTuri(kun, til);
+  if (tur !== "iqtibos") { const s = boshqaSavol(tur, kun); if (s) return s; }
+  return iqtibosSavoli(kun);
+}
+
+function iqtibosSavoli(kun: number): Savol {
   const iqtibos = SAVOL_TARTIBI[((kun % SAVOL_TARTIBI.length) + SAVOL_TARTIBI.length) % SAVOL_TARTIBI.length];
   const togriK = IQTIBOSLAR[iqtibos][3];
   const [, , , davr, kasb] = MUALLIFLAR[togriK];
@@ -317,15 +383,18 @@ function kunSavoli(kun: number) {
     .map((k) => ({ k, b: (MUALLIFLAR[k][4] === kasb ? 0 : 1.5) + Math.abs(MUALLIFLAR[k][3] - davr) / 8 + t() * 1.2 }))
     .sort((a, b) => a.b - b.b).slice(0, 3).map((x) => x.k);
   const variantlar = aralash([togriK, ...boshqalar], t);
-  return { iqtibos, variantlar, togri: variantlar.indexOf(togriK) };
+  return { iqtibos, variantlar, togri: variantlar.indexOf(togriK), savol: null };
 }
 
 const tgIsm = (f: any) => [f?.first_name, f?.last_name ? f.last_name.slice(0, 1) + "." : ""].filter(Boolean).join(" ").slice(0, 60) || "Kitobxon";
 const medal = (i: number) => ["🥇", "🥈", "🥉"][i] || `${i + 1}.`;
 
-function savolKlaviaturasi(id: number, variantlar: string[], til: Til) {
-  const t = variantlar.map((k, i) => ({ text: `${HARF[i]}. ${muallifIsmi(k, til)}`, callback_data: `gq:${id}:${i}` }));
-  return { inline_keyboard: [[t[0], t[1]], [t[2], t[3]], [{ text: m(til, "📚 sitata.uz — ko'proq o'yinlar"), url: sayt(til) }]] };
+const variantMatni = (q: any, i: number, til: Til) => (q.savol ? String((q.variantlar as string[])[i]) : muallifIsmi((q.variantlar as string[])[i], til));
+function savolKlaviaturasi(q: any, til: Til) {
+  const t = (q.variantlar as string[]).map((_, i) => ({ text: `${HARF[i]}. ${variantMatni(q, i, til)}`, callback_data: `gq:${q.id}:${i}` }));
+  // Uzun javoblar (asar nomlari) — har biri alohida qatorda
+  const qatorlar = t.some((x) => x.text.length > 24) ? t.map((x) => [x]) : [[t[0], t[1]], [t[2], t[3]]];
+  return { inline_keyboard: [...qatorlar, [{ text: m(til, "📚 sitata.uz — ko'proq o'yinlar"), url: sayt(til) }]] };
 }
 
 async function javobStatistikasi(savolId: number) {
@@ -336,8 +405,9 @@ async function javobStatistikasi(savolId: number) {
 }
 
 function savolMatni(q: any, til: Til, st?: { jami: number; togri: number; eng: any[] }, sarlavha = "") {
-  const iq = IQTIBOSLAR[q.iqtibos][ISM_I[til]];
-  let s = sarlavha + "📖 " + m(til, "Kunning savoli №{0}", oyinRaqami(q.kun)) + "\n\n«" + iq + "»\n\n❓ " + m(til, "Kim aytgan?");
+  let s = sarlavha + "📖 " + m(til, "Kunning savoli №{0}", oyinRaqami(q.kun));
+  if (q.savol) s += " · " + q.savol.sarlavha + "\n\n" + q.savol.matn + (q.savol.sorov ? "\n\n❓ " + q.savol.sorov : "");
+  else s += "\n\n«" + IQTIBOSLAR[q.iqtibos][ISM_I[til]] + "»\n\n❓ " + m(til, "Kim aytgan?");
   if (st && st.jami) {
     s += "\n\n✅ " + st.togri + "  ·  ❌ " + (st.jami - st.togri);
     if (st.eng.length) s += "\n" + st.eng.map((x, i) => `${medal(i)} ${x.ism} — ${x.sekund} ${m(til, "s")}`).join("\n");
@@ -354,14 +424,14 @@ async function guruhTili(chatId: number): Promise<Til> {
 async function guruhgaSavol(chatId: number, til: Til, kun: number, sarlavha = ""): Promise<boolean> {
   const { data: bor } = await db.from("tg_guruh_savollari").select("id,message_id").eq("chat_id", chatId).eq("kun", kun).maybeSingle();
   if (bor && bor.message_id) return true;
-  const q = kunSavoli(kun);
+  const q = kunSavoli(kun, til);
   let id = bor?.id;
   if (!id) {
-    const { data: yangi, error } = await db.from("tg_guruh_savollari").insert({ chat_id: chatId, kun, iqtibos: q.iqtibos, variantlar: q.variantlar, togri: q.togri }).select("id").single();
+    const { data: yangi, error } = await db.from("tg_guruh_savollari").insert({ chat_id: chatId, kun, iqtibos: q.iqtibos, variantlar: q.variantlar, togri: q.togri, savol: q.savol }).select("id").single();
     if (error || !yangi) return false;
     id = yangi.id;
   }
-  const r = await tg("sendMessage", { chat_id: chatId, text: savolMatni({ ...q, kun }, til, undefined, sarlavha), disable_web_page_preview: true, reply_markup: savolKlaviaturasi(id, q.variantlar, til) });
+  const r = await tg("sendMessage", { chat_id: chatId, text: savolMatni({ ...q, kun }, til, undefined, sarlavha), disable_web_page_preview: true, reply_markup: savolKlaviaturasi({ ...q, id }, til) });
   if (r.ok) { await db.from("tg_guruh_savollari").update({ message_id: r.result.message_id, yuborildi: new Date().toISOString() }).eq("id", id); return true; }
   // Guruh supergruppaga aylangan — yangi raqam bilan qayta urinamiz
   const yangiId = r.parameters?.migrate_to_chat_id;
@@ -380,11 +450,11 @@ async function guruhgaSavol(chatId: number, til: Til, kun: number, sarlavha = ""
 
 // Kechagi savol natijasi: «☀️ Kecha: Suqrot — 12 kishidan 9 tasi topdi. 🥇 …»
 async function kechagiNatija(chatId: number, kun: number, til: Til) {
-  const { data: q } = await db.from("tg_guruh_savollari").select("id,iqtibos,togri,variantlar").eq("chat_id", chatId).eq("kun", kun).maybeSingle();
+  const { data: q } = await db.from("tg_guruh_savollari").select("id,iqtibos,togri,variantlar,savol").eq("chat_id", chatId).eq("kun", kun).maybeSingle();
   if (!q) return "";
   const st = await javobStatistikasi(q.id);
   if (!st.jami) return "";
-  const muallif = muallifIsmi((q.variantlar as string[])[q.togri], til);
+  const muallif = variantMatni(q, q.togri, til);
   let s = "☀️ " + m(til, "Kechagi javob: {0}. {1} kishidan {2} tasi topdi.", muallif, st.jami, st.togri);
   if (st.eng.length) s += "\n" + st.eng.map((x, i) => `${medal(i)} ${x.ism} (${x.sekund} ${m(til, "s")})`).join("  ");
   return s + "\n\n";
@@ -436,12 +506,11 @@ async function guruhlargaKunlik() {
 async function guruhJavobi(cq: any) {
   const [, sid, ki] = String(cq.data || "").split(":");
   const javobBer = (text: string, alert = false) => tg("answerCallbackQuery", { callback_query_id: cq.id, text, show_alert: alert });
-  const { data: q } = await db.from("tg_guruh_savollari").select("id,chat_id,kun,iqtibos,variantlar,togri,yuborildi,tahrir,message_id").eq("id", Number(sid)).maybeSingle();
+  const { data: q } = await db.from("tg_guruh_savollari").select("id,chat_id,kun,iqtibos,variantlar,togri,yuborildi,tahrir,message_id,savol").eq("id", Number(sid)).maybeSingle();
   const til = q ? await guruhTili(q.chat_id) : "uz";
   if (!q) { await javobBer(m(til, "Savol topilmadi.")); return; }
   if (q.kun !== bugunKun()) { await javobBer(m(til, "Bu savolning vaqti tugadi — yangi savol har kuni soat 10:00 da!"), true); return; }
-  const variantlar = q.variantlar as string[];
-  const togriIsm = muallifIsmi(variantlar[q.togri], til);
+  const togriIsm = variantMatni(q, q.togri, til);
   const sekund = Math.max(1, Math.round((Date.now() - Date.parse(q.yuborildi)) / 1000));
   const togri = Number(ki) === q.togri;
   const { error } = await db.from("tg_guruh_javoblari").insert({ savol_id: q.id, tg_id: cq.from.id, ism: tgIsm(cq.from), togri, sekund });
@@ -460,7 +529,7 @@ async function guruhJavobi(cq: any) {
   if (q.message_id && (!q.tahrir || Date.now() - Date.parse(q.tahrir) > 3000)) {
     await db.from("tg_guruh_savollari").update({ tahrir: new Date().toISOString() }).eq("id", q.id);
     const st = await javobStatistikasi(q.id);
-    await tg("editMessageText", { chat_id: q.chat_id, message_id: q.message_id, text: savolMatni(q, til, st), disable_web_page_preview: true, reply_markup: savolKlaviaturasi(q.id, variantlar, til) });
+    await tg("editMessageText", { chat_id: q.chat_id, message_id: q.message_id, text: savolMatni(q, til, st), disable_web_page_preview: true, reply_markup: savolKlaviaturasi(q, til) });
   }
 }
 

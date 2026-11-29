@@ -1188,7 +1188,19 @@ Object.assign(TARJIMA.ru, Object.assign({
   "✂️ gapni davom ettirish": "✂️ продолжить фразу",
   "Qayerda tug'ilgan?": "Где родился?",
   "Adib va olimlarning tug'ilgan joyi": "Где родились писатели и учёные",
-  "{0} qayerda tug'ilgan?": "Где родился {0}?"
+  "{0} qayerda tug'ilgan?": "Где родился {0}?",
+  "{n} qaysi asrda yashagan?": "В каком веке жил(а) {n}?",
+  "{n} qaysi yurtdan?": "Откуда {n}?",
+  "{n} kim bo'lgan?": "Кем был(а) {n}?",
+  "«{q}» — bu iqtibos qaysi asardan?": "«{q}» — из какого произведения эта цитата?",
+  "Qaysi asrda yashagan?": "В каком веке жил?",
+  "Mashhur shaxslar davri": "Эпоха известных людей",
+  "Qaysi yurtdan?": "Откуда родом?",
+  "Mashhur shaxslarning vatani": "Родина известных людей",
+  "Iqtibos qaysi asardan?": "Из какого произведения цитата?",
+  "Iqtibosni asari bilan moslang": "Сопоставьте цитату с произведением",
+  "Kim bo'lgan?": "Кем был?",
+  "Shoir, olim, faylasuf yoki sportchi?": "Поэт, учёный, философ или спортсмен?"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2369,5 +2381,17 @@ Object.assign(TARJIMA.en, Object.assign({
   "✂️ gapni davom ettirish": "✂️ finish the sentence",
   "Qayerda tug'ilgan?": "Where were they born?",
   "Adib va olimlarning tug'ilgan joyi": "Birthplaces of writers and scholars",
-  "{0} qayerda tug'ilgan?": "Where was {0} born?"
+  "{0} qayerda tug'ilgan?": "Where was {0} born?",
+  "{n} qaysi asrda yashagan?": "In which century did {n} live?",
+  "{n} qaysi yurtdan?": "Where is {n} from?",
+  "{n} kim bo'lgan?": "Who was {n}?",
+  "«{q}» — bu iqtibos qaysi asardan?": "“{q}” — which work is this quote from?",
+  "Qaysi asrda yashagan?": "Which century?",
+  "Mashhur shaxslar davri": "When famous people lived",
+  "Qaysi yurtdan?": "Where are they from?",
+  "Mashhur shaxslarning vatani": "Homelands of famous people",
+  "Iqtibos qaysi asardan?": "Which work is the quote from?",
+  "Iqtibosni asari bilan moslang": "Match the quote to its work",
+  "Kim bo'lgan?": "Who were they?",
+  "Shoir, olim, faylasuf yoki sportchi?": "Poet, scientist, philosopher or athlete?"
 }, TARJIMA.en));

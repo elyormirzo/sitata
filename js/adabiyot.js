@@ -213,6 +213,49 @@ const ADABIYOT_MAVZULARI = {
     ],
   },
 };
+// ---------- Sayt ma'lumotlaridan hosil qilinadigan mavzular (MUALLIFLAR, IQTIBOSLAR) ----------
+// Bir-biriga yaqin javoblar bir savolda variant bo'lmaydi (ikkalasi ham to'g'ri bo'lib qolmasin)
+const YAQIN_JAVOBLAR = [["O'rta Osiyo", "O'zbekiston"], ["Qadimgi Rim", "Italiya"], ["Gonkong", "Xitoy"], ["Faylasuf", "Olim"], ["Shoir", "Yozuvchi"], ["Davlat arbobi", "Jamoat arbobi"]];
+const yaqinmi = (a, b) => a === b || YAQIN_JAVOBLAR.some((g) => g.includes(a) && g.includes(b));
+function maydonSavollari(maydon, shablon, matn = (x) => t(x)) {
+  const qiymatlar = [...new Set(Object.values(MUALLIFLAR).map((a) => a[maydon]).filter(Boolean))];
+  return Object.keys(MUALLIFLAR).filter((k) => MUALLIFLAR[k][maydon]).map((k) => {
+    const togri = MUALLIFLAR[k][maydon];
+    const xato = aralashtir(qiymatlar.filter((x) => !yaqinmi(x, togri)), Math.random).slice(0, 3);
+    return [t(shablon, { n: muallifNomi(k) }), matn(togri), ...xato.map(matn)];
+  }).filter((q) => q.length === 5);
+}
+const ASRLAR = [-6, -5, -4, -3, 1, 2, 11, 14, 15, 16, 17, 18, 19, 20, 21];
+function asrSavollari() {
+  return Object.keys(MUALLIFLAR).filter((k) => MUALLIFLAR[k].davr).map((k) => {
+    const d = MUALLIFLAR[k].davr;
+    // Yaqin asrlar — topish oson bo'lmasin
+    // Qo'shni asr ham to'g'ri bo'lib qolishi mumkin (masalan, 1749–1832) — kamida 2 asr uzoqdagilar
+    const xato = ASRLAR.filter((x) => Math.abs(x - d) >= 2 && !(d === 1 && x === -1) && !(d === -1 && x === 1)).map((x) => ({ x, b: Math.abs(x - d) + Math.random() * 4 })).sort((a, b) => a.b - b.b).slice(0, 3).map((o) => o.x);
+    return [t("{n} qaysi asrda yashagan?", { n: muallifNomi(k) }), davrMatni(d), ...xato.map(davrMatni)];
+  });
+}
+const ASAR_NOMI = /«[^»]+»|“[^”]+”|"[^"]+"/;
+const asarMaydoni = (q) => (TIL !== "uz" && q["asar_" + TIL]) || q.asar || "";
+function manbaSavollari() {
+  // Faqat asar nomi qo'shtirnoq ichida bo'lgan iqtiboslar (nutq, maktub kabilar emas); nom tanlangan tilda
+  const asarlar = IQTIBOSLAR.filter((q) => /«[^»]+»/.test(q.asar || "") && ASAR_NOMI.test(asarMaydoni(q)) && MUALLIFLAR[q.muallif]);
+  const nom = (q) => asarMaydoni(q).match(ASAR_NOMI)[0];
+  const hammasi = [...new Set(asarlar.map(nom))];
+  return asarlar.map((q) => {
+    const togri = nom(q);
+    const matn = iqtibosMatni(q);
+    return [t("«{q}» — bu iqtibos qaysi asardan?", { q: matn.length > 160 ? matn.slice(0, 157) + "…" : matn }), togri,
+      ...aralashtir(hammasi.filter((x) => x !== togri), Math.random).slice(0, 3)];
+  });
+}
+Object.assign(ADABIYOT_MAVZULARI, {
+  asr: { nom: "Qaysi asrda yashagan?", belgi: "⏳", izoh: "Mashhur shaxslar davri", yarat: asrSavollari },
+  yurt: { nom: "Qaysi yurtdan?", belgi: "🌍", izoh: "Mashhur shaxslarning vatani", yarat: () => maydonSavollari("yurt", "{n} qaysi yurtdan?") },
+  manba: { nom: "Iqtibos qaysi asardan?", belgi: "📜", izoh: "Iqtibosni asari bilan moslang", yarat: manbaSavollari },
+  kasb: { nom: "Kim bo'lgan?", belgi: "🧑‍🎓", izoh: "Shoir, olim, faylasuf yoki sportchi?", yarat: () => maydonSavollari("kasb", "{n} kim bo'lgan?") },
+});
+
 const ADABIYOT_SONIYA = 20, ADABIYOT_SAVOLLARI = 10;
 let adab = null;
 
@@ -220,7 +263,8 @@ let adab = null;
 function adabiyotSavollari(k) {
   const mv = ADABIYOT_MAVZULARI[k];
   let savollar;
-  if (mv.aralash) {
+  if (mv.yarat) savollar = mv.yarat();
+  else if (mv.aralash) {
     const mualliflar = [...new Set(mv.juftlar.map((j) => j[1]))];
     savollar = mv.juftlar.map(([asar, muallif]) => [mv.shablon ? mv.shablon.replace("{0}", asar) : `${asar} — kimning asari?`, muallif,
       ...aralashtir(mualliflar.filter((x) => x !== muallif), Math.random).slice(0, 3)]);
@@ -238,7 +282,7 @@ function adabiyotBolimi() {
   Object.entries(ADABIYOT_MAVZULARI).forEach(([k, mv]) => {
     const b = yarat("button", "adabiyot-karta"); b.type = "button";
     const rekord = xotiradanOl("sitataAdabiyot_" + k, null);
-    const son = mv.aralash ? mv.juftlar.length : mv.savollar.length;
+    const son = mv.yarat ? mv.yarat().length : mv.aralash ? mv.juftlar.length : mv.savollar.length;
     b.append(yarat("span", "adabiyot-belgi", mv.belgi), yarat("b", "", mv.nom), yarat("small", "", mv.izoh),
       yarat("span", "adabiyot-son", rekord !== null ? `Eng yaxshi: ${rekord} / ${Math.min(son, ADABIYOT_SAVOLLARI)}` : `${Math.min(son, ADABIYOT_SAVOLLARI)} ta savol`));
     b.addEventListener("click", () => adabiyotniBoshla(k));
