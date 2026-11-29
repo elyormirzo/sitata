@@ -128,6 +128,7 @@ function faylQatori(m, k, yangila) {
       await faylniOlibTashla(m, k); yangila();
     });
     q.append(och, ol);
+    if (["pdf", "epub", "fb2", "txt", "docx"].includes(tur) && mening && k.profil_id === mening.id) q.appendChild(havola("#jang/kitob/" + k.id, "amal kitob-duel", t("⚔ Duel")));
     if (tur === "pdf" && mening && k.profil_id === mening.id && typeof ishlovBelgisi === "function") q.appendChild(ishlovBelgisi(m, k));
     if (!k.muqova && /^(epub|fb2|pdf|mobi|azw3?|prc|docx|mp3)$/.test(kengaytma(k.fayl_nomi || k.fayl_yoli))) {
       const mt = yarat("button", "matn-tugma", "🖼 muqovani fayldan olish"); mt.type = "button";

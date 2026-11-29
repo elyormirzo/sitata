@@ -273,3 +273,10 @@ language sql stable security definer set search_path = '' as $$
   select count(*)::int from public.faollik where vaqt > now() - interval '3 minutes';
 $$;
 grant execute on function public.onlayn_soni() to anon, authenticated;
+
+-- ===== Mavzu bo'yicha duel («jang_mavzu» migratsiyasi) =====
+-- janglar.mavzu: 'iqtibos' (Kim aytgan?), adabiyot mavzusi kaliti (otkan, mehrob, bobur, …) yoki 'kitob:<nom>' (javondagi kitob).
+-- jang_qidir2(p_savollar, p_mavzu) — faqat shu mavzuni tanlaganlar juftlashadi; eski jang_qidir(p_savollar) = 'iqtibos'.
+-- jang_taklif2(p_raqib, p_savollar, p_oldingi, p_mavzu) — chaqiruv va qasos mavzu bilan.
+-- jang_qidiruvlar() — har mavzu bo'yicha hozir raqib qidirayotganlar soni.
+-- Savol formati: iqtibos — { i, togri, v }; boshqalar — { s: savol, togri, v, k?: 1 (kitobdan jumla, bo'sh joy) }.

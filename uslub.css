@@ -1784,6 +1784,24 @@ body.panel-mobil.panel-ochiq .yon-panel-och { height: 32px; transform: rotate(18
 .oquvchi .oq-rasm { box-shadow: 0 2px 10px rgba(0,0,0,.18); }
 .oquvchi[data-fon="tun"] .oq-rasm { filter: invert(.88) hue-rotate(180deg); }
 
+
+/* ===== Duel mavzulari va kitob bo'yicha duel (js/jang.js, js/kitobduel.js) ===== */
+.jang-mavzular { margin: 4px 0 14px; }
+.jang-mavzu-sarlavha { margin: 0 0 6px; font: 700 11px Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--kulrang); }
+.jang-mavzu-chiplar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.jang-mavzu { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 99px; border: 1px solid var(--chegara);
+  background: var(--qogoz); color: var(--qora); font: 500 14px Lora, Georgia, serif; cursor: pointer; white-space: nowrap; }
+.jang-mavzu.faol { background: var(--teri); border-color: var(--teri); color: #fff; }
+.jang-mavzu-son { font: 600 11px Inter, system-ui, sans-serif; color: var(--tm-2e7d32, #2E7D32); }
+.jang-mavzu.faol .jang-mavzu-son { color: #C8F2C8; }
+.jang-mavzu-izoh { margin: 6px 2px 0; font: italic 12.5px Lora, Georgia, serif; color: var(--kulrang); }
+.jang-mavzu-yozuv { margin: 2px 0 8px; font: 600 15px Lora, Georgia, serif; color: var(--teri); text-align: center; }
+.jang-savol-katta { font: 600 20px/1.4 Lora, Georgia, serif !important; margin: 18px 0 !important; }
+.jang-kitob-gap { font-style: normal; }
+.jang-namuna { margin: 10px 0 12px; padding: 14px; border-radius: 14px; border: 1px dashed var(--chegara); background: var(--tb-fffaf0-6, rgba(255,250,240,.6)); }
+.jang-royxat-sarlavha { margin: 18px 0 8px; font: 600 16px Lora, Georgia, serif; }
+.amal.kitob-duel { text-decoration: none; }
+
 /* ===== TUN REJIMI (avto: asboblar/tun-rejimi.py) ===== */
 html[data-mavzu="tun"] {
   color-scheme: dark;
@@ -1880,6 +1898,7 @@ html[data-mavzu="tun"] {
   --tc-ffffff: #555555;
   --tm-222222: #dbdbdb;
   --tm-2b2119: #e0dbd6;
+  --tm-2e7d32: #b5d3b7;
   --tm-2f4a1e: #d1ddc9;
   --tm-2f5a1e: #caddc3;
   --tm-2f7a12: #c3ddb9;
