@@ -279,9 +279,11 @@ async function kirishYakun(kod: string, req: Request) {
 // Iqtiboslar saytdagi malumot/iqtiboslar.json dan olinadi (js/malumotlar.js dan hosil qilinadi) — 1 soat keshlanadi
 // MUALLIFLAR: kalit → [uz, ru, en, davr (asr), kasb, yurt]; IQTIBOSLAR: [uz, ru, en, muallif kaliti, asar]
 // JUFTLI: kim (asar→muallif), joy (shaxs→tug'ilgan joy), qahramon (qahramon→asar); ASARLAR: [mavzu, savol, to'g'ri, xato×3]
-let MUALLIFLAR: Record<string, [string, string, string, number, string, string]> = {};
+// MUALLIFLAR[k][6] — tug'ilgan yil (mil. av. — manfiy), [7] — «Kim ortiqcha?» sohasi (bir necha sohada tanilganlarda bo'sh)
+let MUALLIFLAR: Record<string, [string, string, string, number, string, string, number | null, string]> = {};
+let SOHALAR: Record<string, string> = {};
 let IQTIBOSLAR: [string, string, string, string, string][] = [];
-let JUFTLI: Record<string, { nom: string; belgi: string; juftlar: [string, string][] }> = {};
+let JUFTLI: Record<string, { nom: string; belgi: string; shablon?: string; juftlar: [string, string][] }> = {};
 let ASARLAR: string[][] = [];
 let SAVOL_TARTIBI: number[] = [];
 let malumotVaqti = 0;
@@ -290,7 +292,7 @@ async function malumotYukla() {
   const r = await fetch(SAYT + "malumot/iqtiboslar.json", { headers: { "Cache-Control": "no-cache" } });
   if (!r.ok) { if (IQTIBOSLAR.length) return; throw new Error("iqtiboslar yuklanmadi"); }
   const d = await r.json();
-  MUALLIFLAR = d.mualliflar; IQTIBOSLAR = d.iqtiboslar; JUFTLI = d.juftli || {}; ASARLAR = d.asarlar || []; malumotVaqti = Date.now();
+  MUALLIFLAR = d.mualliflar; IQTIBOSLAR = d.iqtiboslar; JUFTLI = d.juftli || {}; ASARLAR = d.asarlar || []; SOHALAR = d.sohalar || {}; malumotVaqti = Date.now();
   SAVOL_TARTIBI = aralash([...IQTIBOSLAR.keys()], urug(20260));   // 105 kun davomida takrorlanmaydi; saytdagi o'yindan boshqa tartib
 }
 
@@ -311,7 +313,9 @@ function aralash<T>(r: T[], t: () => number): T[] {
   return r;
 }
 // ---------- Hafta kunlariga qarab savol turi (o'zbekcha guruhlar) ----------
-// Du — Kim yozgan? · Se — Kim aytgan? · Chor — Qayerda tug'ilgan? · Pay — asr / yurt · Ju — qahramon · Sha — iqtibos manbasi / kasb · Ya — asarlar
+// Har kunning o'z yo'nalishlari bor, haftama-hafta navbat bilan almashadi:
+// Du — Kim yozgan? / Taxallus · Se — Kim aytgan? · Chor — Qayerda tug'ilgan? / Tug'ilgan yil · Pay — asr / yurt / Kim avvalroq?
+// Ju — qahramon / Asar boshlanishi · Sha — iqtibos manbasi / kasb / Kim ortiqcha? · Ya — asarlar / maqollar
 const YAQIN = [["O'rta Osiyo", "O'zbekiston"], ["Qadimgi Rim", "Italiya"], ["Gonkong", "Xitoy"], ["Faylasuf", "Olim"], ["Shoir", "Yozuvchi"], ["Davlat arbobi", "Jamoat arbobi"]];
 const yaqinmi = (a: string, b: string) => a === b || YAQIN.some((g) => g.includes(a) && g.includes(b));
 const RIM = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"];
@@ -321,8 +325,9 @@ const ASAR_NOMI = /«[^»]+»/;
 
 function kunTuri(kun: number, til: Til): string {
   if (til !== "uz") return "iqtibos";   // boshqa turlar hozircha faqat o'zbekcha
-  const juft = haftasi(kun) % 2 === 0;
-  return ["kim", "iqtibos", "joy", juft ? "asr" : "yurt", "qahramon", juft ? "manba" : "kasb", "asar"][(kun + 3) % 7];
+  const kunlar = [["kim", "taxallus"], ["iqtibos"], ["joy", "yil"], ["asr", "yurt", "xronologiya"], ["qahramon", "boshlanish"], ["manba", "kasb", "ortiqcha"], ["asar", "maqol"]];
+  const r = kunlar[(kun + 3) % 7];
+  return r[haftasi(kun) % r.length];
 }
 
 type Savol = { iqtibos: number; variantlar: string[]; togri: number; savol: null | { tur: string; sarlavha: string; matn: string; sorov: string } };
@@ -342,7 +347,36 @@ function boshqaSavol(tur: string, kun: number): Savol | null {
     const sorov = tur === "kim" ? "Kimning asari?" : tur === "joy" ? "Qayerda tug'ilgan?" : "Qaysi asar qahramoni?";
     return variantli(b, mv.juftlar.map((j) => j[1]), `${mv.belgi} ${mv.nom}`, a, sorov);
   }
+  if (tur === "taxallus" || tur === "boshlanish" || tur === "maqol") {
+    const mv = JUFTLI[tur];
+    if (!mv?.juftlar?.length) return null;
+    const [a, b] = tanla(mv.juftlar);
+    return variantli(b, mv.juftlar.map((j) => j[1]), `${mv.belgi} ${mv.nom}`, (mv.shablon || "{0}").replace("{0}", a), "");
+  }
   const kalitlar = Object.keys(MUALLIFLAR);
+  if (tur === "yil") {
+    const k = tanla(kalitlar.filter((x) => (MUALLIFLAR[x][6] || 0) > 900)), y = MUALLIFLAR[k][6] as number;
+    const xato = aralash([-40, -27, -18, -11, -6, -3, 4, 7, 12, 19, 25, 33, 45], t).map((d) => y + d).filter((x) => x <= 2010).map(String);
+    return variantli(String(y), xato, "🎂 Qaysi yili tug'ilgan?", MUALLIFLAR[k][0], "Qaysi yili tug'ilgan?");
+  }
+  if (tur === "xronologiya") {
+    const tanlangan: string[] = [];
+    for (const k of aralash(kalitlar.filter((x) => MUALLIFLAR[x][6] != null), t)) {
+      if (tanlangan.every((y) => Math.abs((MUALLIFLAR[y][6] as number) - (MUALLIFLAR[k][6] as number)) >= 25)) tanlangan.push(k);
+      if (tanlangan.length === 4) break;
+    }
+    if (tanlangan.length < 4) return null;
+    const eng = tanlangan.reduce((a, b) => ((MUALLIFLAR[b][6] as number) < (MUALLIFLAR[a][6] as number) ? b : a));
+    return variantli(MUALLIFLAR[eng][0], tanlangan.map((k) => MUALLIFLAR[k][0]), "🕰 Kim avvalroq?", "Ulardan qaysi biri eng avval tug'ilgan?", "");
+  }
+  if (tur === "ortiqcha") {
+    const soha = tanla(["adib", "olim", "sportchi", "arbob"].filter((x) => SOHALAR[x]));
+    if (!soha) return null;
+    const uch = aralash(kalitlar.filter((k) => MUALLIFLAR[k][7] === soha), t).slice(0, 3);
+    const tashqi = tanla(kalitlar.filter((k) => MUALLIFLAR[k][7] && MUALLIFLAR[k][7] !== soha));
+    if (uch.length < 3 || !tashqi) return null;
+    return variantli(MUALLIFLAR[tashqi][0], uch.map((k) => MUALLIFLAR[k][0]), "🧩 Kim ortiqcha?", `Uchtasi — ${SOHALAR[soha]}.`, "Qaysi biri ortiqcha?");
+  }
   if (tur === "asr") {
     const k = tanla(kalitlar.filter((x) => MUALLIFLAR[x][3])), d = MUALLIFLAR[k][3];
     const xato = ASRLAR.filter((x) => Math.abs(x - d) >= 2).map((x) => ({ x, b: Math.abs(x - d) + t() * 4 })).sort((p, q) => p.b - q.b).slice(0, 3).map((o) => asrMatni(o.x));
@@ -480,12 +514,27 @@ function reytingMatni(r: any[], til: Til, sarlavha: string) {
   return sarlavha + "\n" + r.slice(0, 10).map((x, i) => `${medal(i)} ${x.ism} — ${m(til, "{0} ta to'g'ri", x.togri)}`).join("\n");
 }
 
+// Guruhlar turniri: hafta davomida to'g'ri javoblar soni bo'yicha barcha guruhlar orasida o'rin
+async function guruhlarTurniri(hafta: number) {
+  const { data } = await db.rpc("tg_guruh_turniri", { p_hafta: hafta });
+  return (data || []) as { chat_id: number; nom: string | null; username: string | null; togri: number; ishtirokchi: number }[];
+}
+function turnirMatni(r: Awaited<ReturnType<typeof guruhlarTurniri>>, chatId: number, til: Til, sarlavha: string) {
+  if (!r.length) return sarlavha + "\n" + m(til, "Hali hech kim javob bermadi.");
+  const nom = (g: any) => (g.chat_id === chatId ? m(til, "Sizning guruhingiz") : g.username ? "@" + g.username : m(til, "Yopiq guruh"));
+  let s = sarlavha + "\n" + r.slice(0, 5).map((g, i) => `${medal(i)} ${nom(g)} — ${m(til, "{0} ta to'g'ri", g.togri)}`).join("\n");
+  const o = r.findIndex((g) => g.chat_id === chatId);
+  if (o >= 5) s += "\n…\n" + `${o + 1}. ${m(til, "Sizning guruhingiz")} — ${m(til, "{0} ta to'g'ri", r[o].togri)}`;
+  return s + "\n" + m(til, "Jami {0} ta guruh qatnashdi.", r.length);
+}
+
 // Har kuni 10:00 — barcha faol guruhlarga
 async function guruhlargaKunlik() {
   await malumotYukla();
   const kun = bugunKun();
   const dushanba = (kun + 3) % 7 === 0;
   const { data: guruhlar } = await db.from("tg_guruhlar").select("chat_id,til").eq("faol", true).limit(5000);
+  const turnir = dushanba ? await guruhlarTurniri(haftasi(kun) - 1) : [];
   let yuborildi = 0;
   for (const g of guruhlar || []) {
     try {
@@ -494,6 +543,7 @@ async function guruhlargaKunlik() {
       if (dushanba) {
         const r = await haftaReytingi(g.chat_id, haftasi(kun) - 1);
         if (r.length) sarlavha += reytingMatni(r.slice(0, 3), til, "🏆 " + m(til, "O'tgan hafta chempionlari:")) + "\n\n";
+        if (turnir.length > 1 && turnir.some((x) => x.chat_id === g.chat_id)) sarlavha += turnirMatni(turnir, g.chat_id, til, "🏟 " + m(til, "Guruhlar turniri — o'tgan hafta:")) + "\n\n";
       }
       if (await guruhgaSavol(g.chat_id, til, kun, sarlavha)) yuborildi++;
     } catch (_) { /* bitta guruh xatosi boshqalarga ta'sir qilmasin */ }
@@ -548,7 +598,7 @@ async function salomlash(chatId: number, til: Til) {
     m(til, "Assalomu alaykum! 📚 Men sitata.uz botiman.") + "\n\n" +
     m(til, "Har kuni soat 10:00 da shu guruhga «Kunning savoli»ni tashlayman: mashhur iqtibos va 4 ta muallif. Kim birinchi bo'lib to'g'ri topadi?") + "\n\n" +
     m(til, "Har kuni kechagi g'oliblarni, har dushanba — haftaning chempionlarini e'lon qilaman 🏆") + "\n\n" +
-    m(til, "/reyting — haftalik reyting\n/til uz | ru | en — savollar tili\n/stop — to'xtatish (guruh adminlari)") });
+    m(til, "/reyting — haftalik reyting\n/til uz | ru | en — savollar tili\n/stop — to'xtatish (guruh adminlari)") + "\n" + m(til, "/turnir — guruhlar turniri: qaysi guruh eng bilimdon?") });
 }
 
 // Guruhdan kelgan yangilanish. true — qayta ishlandi (shaxsiy chat kodiga o'tmaydi)
@@ -598,6 +648,11 @@ async function guruhYangilanishi(u: any): Promise<boolean> {
     return true;
   }
   const til = await guruhTili(chatId);
+  if (buyruq === "/turnir") {
+    const r = await guruhlarTurniri(haftasi(bugunKun()));
+    await tg("sendMessage", { chat_id: chatId, text: turnirMatni(r, chatId, til, "🏟 " + m(til, "Guruhlar turniri — shu hafta:")), reply_markup: tugma(m(til, "📚 sitata.uz"), sayt(til, "#guruhlar")) });
+    return true;
+  }
   if (buyruq === "/reyting") {
     const r = await haftaReytingi(chatId, haftasi(bugunKun()));
     await tg("sendMessage", { chat_id: chatId, text: reytingMatni(r, til, "🏆 " + m(til, "Shu haftaning reytingi:")), reply_markup: tugma(m(til, "📚 sitata.uz"), sayt(til)) });
@@ -637,6 +692,7 @@ async function sozla() {
     await tg("setMyCommands", { ...lc, scope: { type: "all_group_chats" }, commands: [
       { command: "sitata", description: m(til, "Kunning savoli — bugungi savol") },
       { command: "reyting", description: m(til, "Haftalik reyting") },
+      { command: "turnir", description: m(til, "Guruhlar turniri") },
       { command: "til", description: m(til, "Savollar tili: uz, ru, en") },
       { command: "stop", description: m(til, "To'xtatish (guruh adminlari)") },
     ] });

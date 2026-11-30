@@ -75,6 +75,13 @@ const MATN: Record<string, [string, string]> = {
   "📚 sitata.uz": ["📚 sitata.uz","📚 sitata.uz"],
   "📚 sitata.uz — ko'proq o'yinlar": ["📚 sitata.uz — больше игр","📚 sitata.uz — more games"],
   "🔕 Kunlik savollar to'xtatildi. Qayta yoqish: /sitata": ["🔕 Ежедневные вопросы остановлены. Включить снова: /sitata","🔕 Daily questions stopped. Turn back on: /sitata"],
+  "Sizning guruhingiz": ["Ваша группа","Your group"],
+  "Yopiq guruh": ["Закрытая группа","Private group"],
+  "Jami {0} ta guruh qatnashdi.": ["Всего участвовало групп: {0}.","{0} groups took part in total."],
+  "Guruhlar turniri — o'tgan hafta:": ["Турнир групп — прошлая неделя:","Group tournament — last week:"],
+  "Guruhlar turniri — shu hafta:": ["Турнир групп — эта неделя:","Group tournament — this week:"],
+  "Guruhlar turniri": ["Турнир групп","Group tournament"],
+  "/turnir — guruhlar turniri: qaysi guruh eng bilimdon?": ["/turnir — турнир групп: какая группа самая знающая?","/turnir — group tournament: which group knows the most?"],
 };
 
 // Bazadagi bildirishnoma matnlari (SQL triggerlar o'zbekcha yozadi)

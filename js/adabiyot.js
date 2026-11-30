@@ -256,6 +256,117 @@ Object.assign(ADABIYOT_MAVZULARI, {
   kasb: { nom: "Kim bo'lgan?", belgi: "🧑‍🎓", izoh: "Shoir, olim, faylasuf yoki sportchi?", yarat: () => maydonSavollari("kasb", "{n} kim bo'lgan?") },
 });
 
+// ---------- Qo'shimcha yo'nalishlar: tug'ilgan yil, xronologiya, ortiqcha, taxallus, asar boshlanishi, maqollar ----------
+// Tug'ilgan yil MUALLIFLAR[].yillar dan: «1441–1501», «1947-yilda tug'ilgan», «mil. av. 384–322»
+function tugilganYil(a) {
+  const r = /^(mil\. av\. )?(\d{1,4})(?=[–\- ])/.exec((a && a.yillar) || "");
+  return r ? (r[1] ? -Number(r[2]) : Number(r[2])) : null;
+}
+const yilMatni = (y) => (y < 0 ? t("mil. av. {y}-yil", { y: -y }) : String(y));
+function yilSavollari() {
+  return Object.keys(MUALLIFLAR).map((k) => [k, tugilganYil(MUALLIFLAR[k])]).filter(([, y]) => y && y > 900).map(([k, y]) => {
+    const xato = aralashtir([-40, -27, -18, -11, -6, -3, 4, 7, 12, 19, 25, 33, 45], Math.random)
+      .map((d) => y + d).filter((x) => x <= 2010).slice(0, 3);
+    return [t("{n} qaysi yili tug'ilgan?", { n: muallifNomi(k) }), String(y), ...xato.map(String)];
+  }).filter((q) => q.length === 5);
+}
+function xronologiyaSavollari() {
+  const r = Object.keys(MUALLIFLAR).map((k) => ({ k, y: tugilganYil(MUALLIFLAR[k]) })).filter((x) => x.y !== null);
+  const savollar = [];
+  for (let n = 0; n < 40 && savollar.length < 15; n++) {
+    const tanlangan = [];
+    for (const x of aralashtir(r, Math.random)) {
+      // Har ikki shaxs orasida kamida 25 yil — bahsli savol bo'lmasin
+      if (tanlangan.every((y) => Math.abs(y.y - x.y) >= 25)) tanlangan.push(x);
+      if (tanlangan.length === 4) break;
+    }
+    if (tanlangan.length < 4) continue;
+    const eng = tanlangan.reduce((a, b) => (b.y < a.y ? b : a));
+    savollar.push([t("Ulardan qaysi biri eng avval tug'ilgan?"), muallifNomi(eng.k),
+      ...tanlangan.filter((x) => x !== eng).map((x) => muallifNomi(x.k))]);
+  }
+  return savollar;
+}
+// «Kim ortiqcha?» — uchtasi bir sohadan, bittasi boshqa. Bir necha sohada tanilganlar (Navoiy — shoir ham, davlat arbobi ham) qatnashmaydi.
+const ORTIQCHA_SOHALAR = { adib: ["Shoir", "Yozuvchi"], olim: ["Olim", "Faylasuf"], sportchi: ["Sportchi"], arbob: ["Davlat arbobi", "Jamoat arbobi"], sanat: ["Rassom", "Musiqachi", "Aktyor", "Raqqosa"] };
+const ORTIQCHA_NOMI = { adib: "shoir yoki yozuvchi", olim: "olim yoki faylasuf", sportchi: "sportchi", arbob: "davlat yoki jamoat arbobi", sanat: "san'at ahli" };
+const KOP_SOHALI = ["Alisher Navoiy", "Zahiriddin Bobur", "Mirzo Ulug'bek", "Mark Avreliy", "Leonardo da Vinchi", "Iogann Gyote", "Abdulla Avloniy", "Uinston Cherchill", "Seneka", "Ibn Sino", "Blez Paskal"];
+function ortiqchaSavollari() {
+  const soha = (k) => Object.keys(ORTIQCHA_SOHALAR).find((s) => ORTIQCHA_SOHALAR[s].includes(MUALLIFLAR[k].kasb));
+  const r = Object.keys(MUALLIFLAR).filter((k) => !KOP_SOHALI.includes(k) && soha(k));
+  const savollar = [];
+  for (let n = 0; n < 15; n++) {
+    const s = aralashtir(["adib", "olim", "sportchi", "arbob", "adib", "olim"], Math.random)[0];
+    const uch = aralashtir(r.filter((k) => soha(k) === s), Math.random).slice(0, 3);
+    const tashqi = aralashtir(r.filter((k) => soha(k) !== s), Math.random)[0];
+    if (uch.length < 3 || !tashqi) continue;
+    savollar.push([t("Uchtasi — {s}. Kim ortiqcha?", { s: t(ORTIQCHA_NOMI[s]) }), muallifNomi(tashqi), ...uch.map(muallifNomi)]);
+  }
+  return savollar;
+}
+Object.assign(ADABIYOT_MAVZULARI, {
+  yil: { nom: "Qaysi yili tug'ilgan?", belgi: "🎂", izoh: "Mashhur shaxslarning tug'ilgan yili", yarat: yilSavollari },
+  xronologiya: { nom: "Kim avvalroq?", belgi: "🕰", izoh: "To'rt shaxsdan eng avval tug'ilganini toping", yarat: xronologiyaSavollari },
+  ortiqcha: { nom: "Kim ortiqcha?", belgi: "🧩", izoh: "Uchtasi bir sohadan — bittasi begona", yarat: ortiqchaSavollari },
+  taxallus: {
+    nom: "Taxallus ortida kim?", belgi: "🖋", izoh: "Adiblarning asl ismini toping", aralash: true,
+    shablon: "«{0}» taxallusi ortidagi asl ism?",
+    // [taxallus, asl ism]
+    juftlar: [
+      ["Cho'lpon", "Abdulhamid Sulaymon o'g'li Yunusov"], ["Oybek", "Muso Toshmuhammad o'g'li"], ["Fitrat", "Abdurauf Abdurahim o'g'li"],
+      ["Julqunboy", "Abdulla Qodiriy"], ["Uyg'un", "Rahmatulla Otaqo'ziyev"], ["Muqimiy", "Muhammad Aminxo'ja"],
+      ["Furqat", "Zokirjon Xolmuhammad o'g'li"], ["Ogahiy", "Muhammadrizo Erniyozbek o'g'li"], ["Nodira", "Mohlaroyim"],
+      ["Uvaysiy", "Jahonotin"], ["Mashrab", "Boborahim"], ["Zavqiy", "Ubaydulla Solih o'g'li"],
+      ["Mark Tven", "Samuel Klemens"], ["Jorj Oruell", "Erik Bleyr"], ["Maksim Gorkiy", "Aleksey Peshkov"],
+      ["Lyuis Kerroll", "Charlz Dodjson"], ["Volter", "Fransua-Mari Arue"], ["Molyer", "Jan-Batist Poklen"],
+      ["Stendal", "Mari-Anri Beyl"], ["Jorj Sand", "Avrora Dyupen"], ["O. Genri", "Uilyam Sidni Porter"],
+      ["Anna Axmatova", "Anna Gorenko"], ["Pablo Neruda", "Rikardo Neftali Reyes"], ["Andrey Beliy", "Boris Bugayev"],
+    ],
+  },
+  boshlanish: {
+    nom: "Asar qanday boshlanadi?", belgi: "📖", izoh: "Birinchi jumladan asarni toping", aralash: true,
+    shablon: "«{0}» — bu qaysi asarning birinchi jumlasi?",
+    // [birinchi jumla (o'zbekcha tarjima), asar]
+    juftlar: [
+      ["Barcha baxtli oilalar bir-biriga o'xshaydi, har bir baxtsiz oila esa o'zicha baxtsiz.", "«Anna Karenina»"],
+      ["Meni Ismoil deb atang.", "«Mobi Dik»"],
+      ["Aprelning sovuq, charaqlagan kuni edi, soatlar o'n uchni urardi.", "«1984»"],
+      ["Bu zamonlarning eng yaxshisi edi, bu zamonlarning eng yomoni edi…", "«Ikki shahar qissasi»"],
+      ["Bir kuni ertalab Gregor Zamza notinch tushlardan uyg'onib, to'shagida dahshatli hasharotga aylanib qolganini ko'rdi.", "«Evrilish»"],
+      ["Bugun onam o'ldi. Balki kechadir, bilmayman.", "«Begona»"],
+      ["Ko'p yillar o'tib, otib tashlanish oldidan polkovnik Aureliano Buendia otasi uni muzni ko'rgani olib borgan o'sha olis kunni eslaydi.", "«Yuz yillik tanholik»"],
+      ["Yer ostidagi bir inda bir hobbit yashardi.", "«Hobbit»"],
+      ["La Manchaning nomini eslashni istamaganim bir qishlog'ida yaqindagina bir idalgo yashardi…", "«Don Kixot»"],
+      ["Olti yoshligimda bir kitobda ajoyib rasmni ko'rgan edim.", "«Kichkina shahzoda»"],
+      ["Privet Drayv ko'chasidagi to'rtinchi uyda yashovchi janob va xonim Dursllar o'zlarining mutlaqo oddiy odamlar ekanidan faxrlanishardi.", "«Garri Potter va falsafa toshi»"],
+      ["U Golfstrimda qayiqda yolg'iz baliq ovlaydigan chol edi; mana sakson to'rt kundirki, u birorta ham baliq tutolmagan edi.", "«Chol va dengiz»"],
+      ["Men 1632-yilda York shahrida tug'ildim.", "«Robinzon Kruzo»"],
+      ["Iyul oyining boshida, nihoyatda issiq kunlarning birida, kechqurun bir yigit ijaraga olgan xonachasidan ko'chaga chiqdi.", "«Jinoyat va jazo»"],
+      ["Bahorning g'oyat issiq kunlaridan birida, kun botar paytida, Moskvadagi Patriarx hovuzlari bo'yida ikki fuqaro paydo bo'ldi.", "«Usta va Margarita»"],
+      ["Amakim eng halol qoidalarga amal qilardi…", "«Yevgeniy Onegin»"],
+      ["Ey ma'buda, Pelid Axillesning g'azabini kuylagin…", "«Iliada»"],
+      ["Umr yo'limning yarmiga yetganda, o'zimni qorong'i o'rmonda ko'rdim…", "«Ilohiy komediya»"],
+      ["Yigitning ismi Santyago edi.", "«Alkimyogar»"],
+    ],
+  },
+  maqol: {
+    nom: "Maqolni davom ettiring", belgi: "🗣", izoh: "Xalq maqollari va hikmatlari", aralash: true,
+    shablon: "«{0} …» — maqolni davom ettiring",
+    // [boshi, davomi]
+    juftlar: [
+      ["Yetti o'lchab,", "bir kes"], ["Tomchi-tomchi", "ko'l bo'lur"], ["Ko'z qo'rqoq,", "qo'l botir"],
+      ["Yaxshidan bog' qoladi,", "yomondan — dog'"], ["Bilmaganni so'rab o'rgangan — olim,", "orlanib so'ramagan — o'ziga zolim"],
+      ["Birlashgan o'zar,", "birlashmagan to'zar"], ["Bir yigitga", "yetmish hunar oz"], ["Ko'rpangga qarab", "oyoq uzat"],
+      ["Avval o'yla,", "keyin so'yla"], ["Bugungi ishni", "ertaga qo'yma"], ["Suv keltirgan bir xor,", "ko'za sindirgan aziz"],
+      ["Do'st achitib gapirar,", "dushman — kuldirib"], ["Ilm olish —", "igna bilan quduq qazish"], ["Mehnatning tagi —", "rohat"],
+      ["Sabrning tagi —", "sariq oltin"], ["Oz-oz o'rganib dono bo'lur,", "qatra-qatra yig'ilib daryo bo'lur"], ["Qo'shning tinch —", "sen tinch"],
+      ["Hunarli kishi", "xor bo'lmas"], ["Yaxshi gap bilan", "ilon inidan chiqar"], ["Ota rozi —", "Xudo rozi"],
+      ["Shoshgan qiz", "erga yolchimas"], ["O'zingga ravo ko'rmaganni", "o'zgaga ravo ko'rma"], ["Kattaga hurmatda,", "kichikka izzatda bo'l"],
+      ["Ilmsiz bir yashar,", "ilmli ming yashar"], ["Mehmon", "otangdan ulug'"], ["Odobni", "odobsizdan o'rgan"],
+    ],
+  },
+});
+
 const ADABIYOT_SONIYA = 20, ADABIYOT_SAVOLLARI = 10;
 let adab = null;
 
