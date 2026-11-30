@@ -282,7 +282,9 @@ async function kirishYakun(kod: string, req: Request) {
 // MUALLIFLAR[k][6] — tug'ilgan yil (mil. av. — manfiy), [7] — «Kim ortiqcha?» sohasi (bir necha sohada tanilganlarda bo'sh)
 let MUALLIFLAR: Record<string, [string, string, string, number, string, string, number | null, string]> = {};
 let SOHALAR: Record<string, string> = {};
-let IQTIBOSLAR: [string, string, string, string, string][] = [];
+// IQTIBOSLAR: [uz, ru, en, muallif, asar, asar_ru, asar_en]; LUGAT: o'zbekcha matn → [ruscha, inglizcha] (mamlakat, kasb, juftli mavzular)
+let IQTIBOSLAR: [string, string, string, string, string, string, string][] = [];
+let LUGAT: Record<string, [string, string]> = {};
 let JUFTLI: Record<string, { nom: string; belgi: string; shablon?: string; juftlar: [string, string][] }> = {};
 let ASARLAR: string[][] = [];
 let SAVOL_TARTIBI: number[] = [];
@@ -292,7 +294,7 @@ async function malumotYukla() {
   const r = await fetch(SAYT + "malumot/iqtiboslar.json", { headers: { "Cache-Control": "no-cache" } });
   if (!r.ok) { if (IQTIBOSLAR.length) return; throw new Error("iqtiboslar yuklanmadi"); }
   const d = await r.json();
-  MUALLIFLAR = d.mualliflar; IQTIBOSLAR = d.iqtiboslar; JUFTLI = d.juftli || {}; ASARLAR = d.asarlar || []; SOHALAR = d.sohalar || {}; malumotVaqti = Date.now();
+  MUALLIFLAR = d.mualliflar; IQTIBOSLAR = d.iqtiboslar; JUFTLI = d.juftli || {}; ASARLAR = d.asarlar || []; SOHALAR = d.sohalar || {}; LUGAT = d.lugat || {}; malumotVaqti = Date.now();
   SAVOL_TARTIBI = aralash([...IQTIBOSLAR.keys()], urug(20260));   // 105 kun davomida takrorlanmaydi; saytdagi o'yindan boshqa tartib
 }
 
@@ -319,19 +321,26 @@ function aralash<T>(r: T[], t: () => number): T[] {
 const YAQIN = [["O'rta Osiyo", "O'zbekiston"], ["Qadimgi Rim", "Italiya"], ["Gonkong", "Xitoy"], ["Faylasuf", "Olim"], ["Shoir", "Yozuvchi"], ["Davlat arbobi", "Jamoat arbobi"]];
 const yaqinmi = (a: string, b: string) => a === b || YAQIN.some((g) => g.includes(a) && g.includes(b));
 const RIM = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"];
-const asrMatni = (a: number) => (a < 0 ? "Mil. av. " + RIM[-a] + " asr" : RIM[a] + " asr");
+function asrMatni(a: number, til: Til = "uz") {
+  if (til === "ru") return a < 0 ? RIM[-a] + " в. до н. э." : RIM[a] + " век";
+  if (til === "en") { const n = Math.abs(a), q = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] || "th"; return `${n}${q} century${a < 0 ? " BC" : ""}`; }
+  return a < 0 ? "Mil. av. " + RIM[-a] + " asr" : RIM[a] + " asr";
+}
+// O'zbekcha matnning tarjimasi (lug'atda bo'lmasa — undefined: bunday savol shu tilda berilmaydi)
+const L = (x: string, til: Til): string | undefined => (til === "uz" ? x : LUGAT[x]?.[til === "ru" ? 0 : 1]);
 const ASRLAR = [-6, -5, -4, -3, 1, 2, 11, 14, 15, 16, 17, 18, 19, 20, 21];
-const ASAR_NOMI = /«[^»]+»/;
+const ASAR_NOMI = /«[^»]+»|"[^"]+"|“[^”]+”/;
 
 function kunTuri(kun: number, til: Til): string {
-  if (til !== "uz") return "iqtibos";   // boshqa turlar hozircha faqat o'zbekcha
-  const kunlar = [["kim", "taxallus"], ["iqtibos"], ["joy", "yil"], ["asr", "yurt", "xronologiya"], ["qahramon", "boshlanish"], ["manba", "kasb", "ortiqcha"], ["asar", "maqol"]];
+  // Yakshanba: o'zbekcha guruhlarda maktab dasturidagi asarlar; ruscha/inglizchada (asarlar savoli faqat o'zbekcha) — asar boshlanishi
+  // (o'sha hafta jumada qahramon savoli bo'ladi — bir haftada bir tur ikki marta chiqmaydi)
+  const kunlar = [["kim", "taxallus"], ["iqtibos"], ["joy", "yil"], ["asr", "yurt", "xronologiya"], ["qahramon", "boshlanish"], ["manba", "kasb", "ortiqcha"], [til === "uz" ? "asar" : "boshlanish", "maqol"]];
   const r = kunlar[(kun + 3) % 7];
   return r[haftasi(kun) % r.length];
 }
 
 type Savol = { iqtibos: number; variantlar: string[]; togri: number; savol: null | { tur: string; sarlavha: string; matn: string; sorov: string } };
-function boshqaSavol(tur: string, kun: number): Savol | null {
+function boshqaSavol(tur: string, kun: number, til: Til = "uz"): Savol | null {
   const t = urug(kun * 53 + 11);
   const tanla = <T,>(r: T[]) => r[Math.floor(t() * r.length)];
   const variantli = (togri: string, xatolar: string[], sarlavha: string, matn: string, sorov: string): Savol | null => {
@@ -340,24 +349,22 @@ function boshqaSavol(tur: string, kun: number): Savol | null {
     const variantlar = aralash([togri, ...xato], t);
     return { iqtibos: -1, variantlar, togri: variantlar.indexOf(togri), savol: { tur, sarlavha, matn, sorov } };
   };
-  if (tur === "kim" || tur === "joy" || tur === "qahramon") {
+  const ism = (k: string) => muallifIsmi(k, til);
+  if (["kim", "joy", "qahramon", "taxallus", "boshlanish", "maqol"].includes(tur)) {
     const mv = JUFTLI[tur];
-    if (!mv?.juftlar?.length) return null;
-    const [a, b] = tanla(mv.juftlar);
+    // Ikkala tomoni ham shu tilga tarjima qilingan juftlar
+    const juftlar = (mv?.juftlar || []).map(([a, b]) => [L(a, til), L(b, til)]).filter(([a, b]) => a && b) as [string, string][];
+    if (juftlar.length < 4) return null;
+    const [a, b] = tanla(juftlar), sarlavha = `${mv.belgi} ${m(til, mv.nom)}`;
+    if (tur === "taxallus" || tur === "boshlanish" || tur === "maqol") return variantli(b, juftlar.map((j) => j[1]), sarlavha, m(til, mv.shablon || "{0}", a), "");
     const sorov = tur === "kim" ? "Kimning asari?" : tur === "joy" ? "Qayerda tug'ilgan?" : "Qaysi asar qahramoni?";
-    return variantli(b, mv.juftlar.map((j) => j[1]), `${mv.belgi} ${mv.nom}`, a, sorov);
-  }
-  if (tur === "taxallus" || tur === "boshlanish" || tur === "maqol") {
-    const mv = JUFTLI[tur];
-    if (!mv?.juftlar?.length) return null;
-    const [a, b] = tanla(mv.juftlar);
-    return variantli(b, mv.juftlar.map((j) => j[1]), `${mv.belgi} ${mv.nom}`, (mv.shablon || "{0}").replace("{0}", a), "");
+    return variantli(b, juftlar.map((j) => j[1]), sarlavha, a, m(til, sorov));
   }
   const kalitlar = Object.keys(MUALLIFLAR);
   if (tur === "yil") {
     const k = tanla(kalitlar.filter((x) => (MUALLIFLAR[x][6] || 0) > 900)), y = MUALLIFLAR[k][6] as number;
     const xato = aralash([-40, -27, -18, -11, -6, -3, 4, 7, 12, 19, 25, 33, 45], t).map((d) => y + d).filter((x) => x <= 2010).map(String);
-    return variantli(String(y), xato, "🎂 Qaysi yili tug'ilgan?", MUALLIFLAR[k][0], "Qaysi yili tug'ilgan?");
+    return variantli(String(y), xato, m(til, "🎂 Qaysi yili tug'ilgan?"), ism(k), m(til, "Qaysi yili tug'ilgan?"));
   }
   if (tur === "xronologiya") {
     const tanlangan: string[] = [];
@@ -367,7 +374,7 @@ function boshqaSavol(tur: string, kun: number): Savol | null {
     }
     if (tanlangan.length < 4) return null;
     const eng = tanlangan.reduce((a, b) => ((MUALLIFLAR[b][6] as number) < (MUALLIFLAR[a][6] as number) ? b : a));
-    return variantli(MUALLIFLAR[eng][0], tanlangan.map((k) => MUALLIFLAR[k][0]), "🕰 Kim avvalroq?", "Ulardan qaysi biri eng avval tug'ilgan?", "");
+    return variantli(ism(eng), tanlangan.map(ism), m(til, "🕰 Kim avvalroq?"), m(til, "Ulardan qaysi biri eng avval tug'ilgan?"), "");
   }
   if (tur === "ortiqcha") {
     const soha = tanla(["adib", "olim", "sportchi", "arbob"].filter((x) => SOHALAR[x]));
@@ -375,26 +382,28 @@ function boshqaSavol(tur: string, kun: number): Savol | null {
     const uch = aralash(kalitlar.filter((k) => MUALLIFLAR[k][7] === soha), t).slice(0, 3);
     const tashqi = tanla(kalitlar.filter((k) => MUALLIFLAR[k][7] && MUALLIFLAR[k][7] !== soha));
     if (uch.length < 3 || !tashqi) return null;
-    return variantli(MUALLIFLAR[tashqi][0], uch.map((k) => MUALLIFLAR[k][0]), "🧩 Kim ortiqcha?", `Uchtasi — ${SOHALAR[soha]}.`, "Qaysi biri ortiqcha?");
+    return variantli(ism(tashqi), uch.map(ism), m(til, "🧩 Kim ortiqcha?"), m(til, "Uchtasi — {0}.", L(SOHALAR[soha], til) || SOHALAR[soha]), m(til, "Qaysi biri ortiqcha?"));
   }
   if (tur === "asr") {
     const k = tanla(kalitlar.filter((x) => MUALLIFLAR[x][3])), d = MUALLIFLAR[k][3];
-    const xato = ASRLAR.filter((x) => Math.abs(x - d) >= 2).map((x) => ({ x, b: Math.abs(x - d) + t() * 4 })).sort((p, q) => p.b - q.b).slice(0, 3).map((o) => asrMatni(o.x));
-    return variantli(asrMatni(d), xato, "⏳ Qaysi asrda yashagan?", MUALLIFLAR[k][0], "Qaysi asrda yashagan?");
+    const xato = ASRLAR.filter((x) => Math.abs(x - d) >= 2).map((x) => ({ x, b: Math.abs(x - d) + t() * 4 })).sort((p, q) => p.b - q.b).slice(0, 3).map((o) => asrMatni(o.x, til));
+    return variantli(asrMatni(d, til), xato, m(til, "⏳ Qaysi asrda yashagan?"), ism(k), m(til, "Qaysi asrda yashagan?"));
   }
   if (tur === "yurt" || tur === "kasb") {
     const i = tur === "yurt" ? 5 : 4;
-    const k = tanla(kalitlar.filter((x) => MUALLIFLAR[x][i])), togri = MUALLIFLAR[k][i];
-    const qiymatlar = [...new Set(kalitlar.map((x) => MUALLIFLAR[x][i]).filter(Boolean))].filter((x) => !yaqinmi(x, togri));
-    return variantli(togri, qiymatlar, tur === "yurt" ? "🌍 Qaysi yurtdan?" : "🧑‍🎓 Kim bo'lgan?", MUALLIFLAR[k][0], tur === "yurt" ? "Qaysi yurtdan?" : "Kim bo'lgan?");
+    const k = tanla(kalitlar.filter((x) => MUALLIFLAR[x][i] && L(MUALLIFLAR[x][i] as string, til))), togri = MUALLIFLAR[k][i] as string;
+    const qiymatlar = [...new Set(kalitlar.map((x) => MUALLIFLAR[x][i] as string).filter((x) => x && L(x, til)))].filter((x) => !yaqinmi(x, togri));
+    return variantli(L(togri, til) as string, qiymatlar.map((x) => L(x, til) as string), m(til, tur === "yurt" ? "🌍 Qaysi yurtdan?" : "🧑‍🎓 Kim bo'lgan?"), ism(k), m(til, tur === "yurt" ? "Qaysi yurtdan?" : "Kim bo'lgan?"));
   }
   if (tur === "manba") {
-    const r = IQTIBOSLAR.filter((q) => ASAR_NOMI.test(q[4] || ""));
+    // Faqat asar nomi qo'shtirnoq ichida bo'lgan iqtiboslar (nutq, maktub emas); nom — guruh tilida
+    const ai = til === "uz" ? 4 : til === "ru" ? 5 : 6;
+    const r = IQTIBOSLAR.filter((q) => /«[^»]+»/.test(q[4] || "") && ASAR_NOMI.test(q[ai] || ""));
     if (!r.length) return null;
-    const q = tanla(r), nom = (x: string) => (x.match(ASAR_NOMI) as RegExpMatchArray)[0];
-    return variantli(nom(q[4]), r.map((x) => nom(x[4])), "📜 Iqtibos qaysi asardan?", "«" + q[0] + "»", "Bu iqtibos qaysi asardan?");
+    const q = tanla(r), nom = (x: string) => (x.match(ASAR_NOMI) as RegExpMatchArray)[0].replace(/^"(.*)"$/, "“$1”");
+    return variantli(nom(q[ai]), r.map((x) => nom(x[ai])), m(til, "📜 Iqtibos qaysi asardan?"), (til === "en" ? "“" : "«") + q[ISM_I[til]] + (til === "en" ? "”" : "»"), m(til, "Bu iqtibos qaysi asardan?"));
   }
-  if (tur === "asar" && ASARLAR.length) {
+  if (tur === "asar" && til === "uz" && ASARLAR.length) {
     const [mavzu, savol, togri, ...xato] = tanla(ASARLAR);
     return variantli(togri, xato, mavzu, savol, "");
   }
@@ -403,7 +412,7 @@ function boshqaSavol(tur: string, kun: number): Savol | null {
 
 function kunSavoli(kun: number, til: Til = "uz"): Savol {
   const tur = kunTuri(kun, til);
-  if (tur !== "iqtibos") { const s = boshqaSavol(tur, kun); if (s) return s; }
+  if (tur !== "iqtibos") { const s = boshqaSavol(tur, kun, til); if (s) return s; }
   return iqtibosSavoli(kun);
 }
 
