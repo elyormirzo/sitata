@@ -37,3 +37,21 @@ grant select, insert, update, delete on public.telegram_ulanishlar to service_ro
 -- tg_guruh_javoblari(savol_id, tg_id, ism, togri, sekund) — har kim bir marta. Faqat service_role yozadi/o'qiydi.
 -- tg_guruhlar_reytingi() — saytdagi haftalik reyting (yopiq guruh nomi ko'rsatilmaydi).
 -- Iqtiboslar: sayt fayli malumot/iqtiboslar.json (js/malumotlar.js dan hosil qilinadi: scratchpad jsp/iqtibos-ts.js).
+
+-- tg_guruh_turniri(hafta) — guruhlar turniri (bot: /turnir va dushanba kungi xabar). Faqat service_role.
+create or replace function public.tg_guruh_turniri(p_hafta int)
+returns table(chat_id bigint, nom text, username text, togri bigint, ishtirokchi bigint)
+language sql stable security definer set search_path to ''
+as $$
+  select g.chat_id, g.nom, g.username,
+         count(*) filter (where j.togri) as togri, count(distinct j.tg_id) as ishtirokchi
+  from public.tg_guruhlar g
+  join public.tg_guruh_savollari q on q.chat_id = g.chat_id
+  join public.tg_guruh_javoblari j on j.savol_id = q.id
+  where g.faol and (q.kun + 3) / 7 = p_hafta
+  group by g.chat_id, g.nom, g.username
+  order by togri desc, ishtirokchi desc
+  limit 500;
+$$;
+revoke all on function public.tg_guruh_turniri(int) from public, anon, authenticated;
+grant execute on function public.tg_guruh_turniri(int) to service_role;
