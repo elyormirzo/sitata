@@ -3,7 +3,7 @@
 -- Hamma yozish faqat quyidagi funksiyalar orqali (security definer, auth.uid() tekshiriladi).
 -- Bellashuv: 10 ta savol, har biriga 15 soniya; ikkala o'yinchi bir vaqtda, har kim o'z tezligida.
 -- G'olib — ko'p to'g'ri javob; teng bo'lsa — to'g'ri javoblarga kam vaqt sarflagan. Reyting: g'alaba +3, mag'lubiyat −1, durang +1;
--- Faqat saytda onlayn turgan haqiqiy o'yinchilar bilan (bot yo'q).
+-- Raqib qidirish mavzusiz (aralash savollar); 25 soniyada raqib topilmasa — Kitobcha bot (jang_bot).
 
 -- 1. Reyting
 create table if not exists public.jang_reyting (
@@ -291,3 +291,9 @@ grant execute on function public.onlayn_soni() to anon, authenticated;
 -- savol_shikoyatlari(savol_id, profil_id, sabab: xato|manosiz|haqorat|boshqa, izoh) — bir kishi bir savolga bir marta, kuniga 30 tagacha.
 -- Trigger savol_shikoyati_sana: sanoqni oshiradi; 3 ta shikoyatda savol admin ko'rib chiqquncha yashiriladi.
 -- Yashirilgan savolni faqat muallifi va admin (public.adminmi()) ko'radi. Admin: qoldirish (holat='faol', sanoq 0), yashirish, o'chirish.
+
+-- ===== Aralash navbat va Kitobcha bot («jang_aralash_bot» migratsiyasi) =====
+-- jang_qidir2 endi mavzuga qaramaydi: kutayotgan har qanday o'yinchi bilan juftlashadi (kitob duellari bundan mustasno),
+-- savollar — kutayotganniki. Sayt doim 'aralash' yuboradi: yarmi «Kim aytgan?», yarmi turli adabiyot yo'nalishlaridan.
+-- jang_bot(p_savollar, p_mavzu) — raqib topilmasa: bot javoblari oldindan yoziladi (aniqlik 50–80%, o'yinchi reytingiga qarab,
+-- har javob 2,5–9,5 soniya); kuniga ko'pi bilan 60 ta. Botni yutish +1, boshqa natija 0. To'liq matn — Supabase migratsiyasida.

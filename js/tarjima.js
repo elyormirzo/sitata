@@ -1221,7 +1221,11 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Asar qanday boshlanadi?": "С чего начинается книга?",
   "Birinchi jumladan asarni toping": "Узнайте книгу по первой фразе",
   "Maqolni davom ettiring": "Продолжите пословицу",
-  "Xalq maqollari va hikmatlari": "Узбекские пословицы и мудрости"
+  "Xalq maqollari va hikmatlari": "Узбекские пословицы и мудрости",
+  "Aralash savollar": "Смешанные вопросы",
+  "Savollar aralash: iqtiboslar va adabiyot. Raqib topilmasa — Kitobcha bot bilan o'ynaysiz. Javondagi kitob bo'yicha duel — Kitob javonim → kitob → «⚔ Duel».": "Вопросы смешанные: цитаты и литература. Если соперник не найдётся — сыграете с ботом Kitobcha. Дуэль по книге с полки — Моя книжная полка → книга → «⚔ Дуэль».",
+  "Hozir bot bilan o'ynash": "Играть с ботом сейчас",
+  "{n} soniyada raqib topilmasa — Kitobcha bot bilan o'ynaysiz.": "Если за {n} с соперник не найдётся — сыграете с ботом Kitobcha."
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2435,5 +2439,9 @@ Object.assign(TARJIMA.en, Object.assign({
   "Asar qanday boshlanadi?": "How does the book begin?",
   "Birinchi jumladan asarni toping": "Guess the book from its first line",
   "Maqolni davom ettiring": "Finish the proverb",
-  "Xalq maqollari va hikmatlari": "Uzbek proverbs and sayings"
+  "Xalq maqollari va hikmatlari": "Uzbek proverbs and sayings",
+  "Aralash savollar": "Mixed questions",
+  "Savollar aralash: iqtiboslar va adabiyot. Raqib topilmasa — Kitobcha bot bilan o'ynaysiz. Javondagi kitob bo'yicha duel — Kitob javonim → kitob → «⚔ Duel».": "Mixed questions: quotes and literature. If no opponent is found, you play against Kitobcha bot. Duel on a book from your shelf — My bookshelf → book → “⚔ Duel”.",
+  "Hozir bot bilan o'ynash": "Play the bot now",
+  "{n} soniyada raqib topilmasa — Kitobcha bot bilan o'ynaysiz.": "If no opponent is found in {n} s, you'll play Kitobcha bot."
 }, TARJIMA.en));

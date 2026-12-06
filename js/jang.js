@@ -21,10 +21,11 @@ function jangniTozala() {
 window.addEventListener("hashchange", () => { if (!/^#jang\/\d+/.test(location.hash) && location.hash !== "#jang/qidir") jangniTozala(); });
 
 // Mavzu: «iqtibos» (Kim aytgan?), adabiyot mavzusi (ADABIYOT_MAVZULARI kaliti) yoki «kitob:<nom>» (javondagi kitob)
-let jangMavzu = xotiradanOl("sitataJangMavzu", "iqtibos");
+// Raqib qidirish va chaqiruv — doim «aralash» (mavzu tanlanmaydi: o'yinchilar kam paytida hamma bir navbatda turadi)
+let jangMavzu = "aralash";
 let jangKitob = null;   // { mavzu, savollar } — javondagi kitob matnidan tuzilgan savollar (js/kitobduel.js)
-const jangMavzulari = () => ["iqtibos", ...Object.keys(typeof ADABIYOT_MAVZULARI === "object" ? ADABIYOT_MAVZULARI : {})];
 function jangMavzuNomi(mv) {
+  if (mv === "aralash") return "🎲 " + t("Aralash savollar");
   if (!mv || mv === "iqtibos") return "❝ " + t("«Kim aytgan?»");
   if (mv.startsWith("kitob:")) return "📖 «" + mv.slice(6) + "»";
   const a = typeof ADABIYOT_MAVZULARI === "object" && ADABIYOT_MAVZULARI[mv];
@@ -38,7 +39,16 @@ function jangSavollari(mv = jangMavzu) {
   if (mv && mv !== "iqtibos" && typeof ADABIYOT_MAVZULARI === "object" && ADABIYOT_MAVZULARI[mv]) {
     return adabiyotSavollari(mv).slice(0, JANG_SAVOL_SONI).map((q) => ({ s: q.savol, togri: q.togri, v: q.variantlar }));
   }
-  const r = aralashtir(ochiqIqtiboslar().filter((iq) => MUALLIFLAR[iq.muallif]), Math.random).slice(0, JANG_SAVOL_SONI);
+  // Aralash: o'zbekcha saytda yarmi «Kim aytgan?», yarmi turli adabiyot yo'nalishlaridan (har biridan bittadan)
+  let adab = [];
+  if (mv === "aralash" && TIL === "uz" && typeof ADABIYOT_MAVZULARI === "object") {
+    for (const k of aralashtir(Object.keys(ADABIYOT_MAVZULARI), Math.random)) {
+      if (adab.length >= JANG_SAVOL_SONI / 2) break;
+      try { const q = adabiyotSavollari(k)[0]; if (q && q.variantlar && q.variantlar.length >= 2) adab.push({ s: q.savol, togri: q.togri, v: q.variantlar }); } catch (e) {}
+    }
+  }
+  const r = aralashtir(ochiqIqtiboslar().filter((iq) => MUALLIFLAR[iq.muallif]), Math.random).slice(0, JANG_SAVOL_SONI - adab.length);
+  if (adab.length) return aralashtir([...adab, ...r.map((iq) => ({ i: IQTIBOSLAR.indexOf(iq), togri: iq.muallif, v: aralashtir([iq.muallif, ...oxshashMualliflar(iq.muallif, 3)], Math.random) }))], Math.random);
   return r.map((iq) => ({ i: IQTIBOSLAR.indexOf(iq), togri: iq.muallif, v: aralashtir([iq.muallif, ...oxshashMualliflar(iq.muallif, 3)], Math.random) }));
 }
 const jangVariantMatni = (sv, x) => (sv.s ? x : muallifNomi(x));
@@ -53,6 +63,7 @@ setTimeout(faollikniYoz, 4000); setInterval(faollikniYoz, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) faollikniYoz(); });
 
 function jangAvatar(p, olcham, sinf) { return avatarEl(p || { ism: "?" }, olcham, sinf); }
+const JANG_BOT_SONIYA = 25;
 const BOT_PROFIL = { ism: "Kitobcha bot", rasm: "q:robot" };
 
 // ---------- Lobbi ----------
@@ -83,37 +94,19 @@ async function jangLobbi() {
   panjara.append(onlayn, tile("#jang/reyting", "Eng zo'rlari", "Reytingni ko'ring", "oltin", "🏆"),
     tile("#jang/chaqir", "Do'stni duelga chaqirish", "", "", "👥"), tile("#jang/mening", "Mening duellarim", "", "", "📋"));
   const qidiruvchi = havola("#jang/qidir", "jang-qidiruvchi yashirin", "");
-  // Mavzu tanlash: shu mavzuni tanlaganlar bilan juftlashasiz
-  if (jangMavzu.startsWith("kitob:") || !jangMavzulari().includes(jangMavzu)) jangMavzu = "iqtibos";
-  const mavzuQuti = yarat("div", "jang-mavzular");
-  mavzuQuti.appendChild(yarat("p", "jang-mavzu-sarlavha", t("Mavzu")));
-  const chiplar = yarat("div", "jang-mavzu-chiplar");
-  const chipXarita = {};
-  jangMavzulari().forEach((mv) => {
-    const b = yarat("button", "jang-mavzu" + (mv === jangMavzu ? " faol" : ""), jangMavzuNomi(mv)); b.type = "button";
-    b.addEventListener("click", () => {
-      jangMavzu = mv; xotiragaYoz("sitataJangMavzu", mv);
-      chiplar.querySelectorAll(".jang-mavzu").forEach((x) => x.classList.toggle("faol", x === b));
-      boshlaYozuv.textContent = t("Raqib qidirish") + " · " + jangMavzuNomi(mv);
-    });
-    chipXarita[mv] = b; chiplar.appendChild(b);
-  });
-  mavzuQuti.append(chiplar, yarat("p", "jang-mavzu-izoh", t("Javoningizdagi kitob bo'yicha duel — Kitob javonim → kitob → «⚔ Duel».")));
-  q.append(qidiruvchi, mavzuQuti, panjara);
+  q.append(qidiruvchi, panjara);
+  q.appendChild(yarat("p", "jang-mavzu-izoh", t("Savollar aralash: iqtiboslar va adabiyot. Raqib topilmasa — Kitobcha bot bilan o'ynaysiz. Javondagi kitob bo'yicha duel — Kitob javonim → kitob → «⚔ Duel».")));
   q.appendChild(havola("#duellar/eski", "jang-eski", "Kitobdosh bilan navbatma-navbat duel (eski) →"));
   const boshla = havola("#jang/qidir", "jang-katta-tugma", "");
   boshla.innerHTML = QILICH;
-  const boshlaYozuv = yarat("span", "", t("Raqib qidirish") + (jangMavzu !== "iqtibos" ? " · " + jangMavzuNomi(jangMavzu) : ""));
+  const boshlaYozuv = yarat("span", "", t("Raqib qidirish"));
   boshla.appendChild(boshlaYozuv);
   q.appendChild(yarat("div", "jang-pastki")).appendChild(boshla);
 
-  const [{ data: r }, { data: on }, { data: qidiruvlar }] = await Promise.all([
+  const [{ data: r }, { data: on }] = await Promise.all([
     m.from("jang_reyting").select("ball,janglar,yutuq").eq("profil_id", mening.id).maybeSingle(),
     m.rpc("onlayn_oyinchilar"),
-    m.rpc("jang_qidiruvlar"),
   ]);
-  // Qaysi mavzuda kim raqib qidiryapti — chip yonida «● 2»
-  Object.entries(qidiruvlar || {}).forEach(([mv, n]) => { if (chipXarita[mv] && n > 0) chipXarita[mv].appendChild(yarat("span", "jang-mavzu-son", "● " + n)); });
   const ball = r ? r.ball : 0, d = jangDarajasi(ball);
   stat.append(ustun(d.belgi, d.nom, "daraja"), ustun(String(ball), "ball", "ball"), ustun(String(r ? r.janglar : 0), "duellar"));
   nishon.textContent = "● " + ((on && on.soni) || 1);
@@ -139,10 +132,21 @@ async function jangQidir() {
   const onlayn = yarat("div", "jang-qidiruv-onlayn yashirin");
   const bekor = yarat("button", "jang-katta-tugma", "✕ Bekor qilish"); bekor.type = "button";
   const xabar = yarat("p", "kichik-matn");
-  q.append(radar, vaqt, xabar, onlayn, yarat("div", "jang-pastki")); q.lastChild.appendChild(bekor);
+  // Raqib topilmasa — Kitobcha bot bilan (o'yinchilar kam paytida ham kutib qolmaslik uchun)
+  const botIzoh = yarat("p", "kichik-matn jang-bot-izoh");
+  const botTugma = yarat("button", "jang-ikkinchi", "🤖 " + t("Hozir bot bilan o'ynash")); botTugma.type = "button";
+  let botBoshlandi = false;
+  const botBilan = async () => {
+    if (botBoshlandi) return; botBoshlandi = true; botTugma.disabled = true;
+    if (jangQidiruv) { clearInterval(jangQidiruv); jangQidiruv = null; }
+    const { data, error } = await m.rpc("jang_bot", { p_savollar: savollar, p_mavzu: mavzu });
+    if (error || !data) { botBoshlandi = false; botTugma.disabled = false; xabar.textContent = t("Aloqa uzildi — qayta urinilmoqda…"); jangQidiruv = setInterval(sora, 1500); return; }
+    location.hash = "#jang/" + data;
+  };
+  botTugma.addEventListener("click", botBilan);
+  q.append(radar, vaqt, xabar, botIzoh, botTugma, onlayn, yarat("div", "jang-pastki")); q.lastChild.appendChild(bekor);
   s.appendChild(q);
-  if (jangMavzu.startsWith("kitob:")) jangMavzu = "iqtibos";
-  const mavzu = jangMavzu;
+  const mavzu = "aralash";
   const savollar = jangSavollari(mavzu);
   q.insertBefore(yarat("p", "jang-mavzu-yozuv", jangMavzuNomi(mavzu)), q.children[1]);
   const t0 = Date.now();
@@ -171,6 +175,8 @@ async function jangQidir() {
     const sek = Math.floor((Date.now() - t0) / 1000);
     vaqt.textContent = Math.floor(sek / 60) + ":" + String(sek % 60).padStart(2, "0");
     if (sek >= 8 && Date.now() - oxirgiRoyxat > 6000) onlaynniChiz();
+    if (!botBoshlandi) botIzoh.textContent = t("{n} soniyada raqib topilmasa — Kitobcha bot bilan o'ynaysiz.", { n: Math.max(0, JANG_BOT_SONIYA - sek) });
+    if (sek >= JANG_BOT_SONIYA && !band) { botBilan(); return; }
     if (band) return; band = true;
     try {
       const { data, error } = await m.rpc("jang_qidir2", { p_savollar: savollar, p_mavzu: mavzu });
@@ -179,7 +185,7 @@ async function jangQidir() {
       if (data && jangQidiruv) { clearInterval(jangQidiruv); jangQidiruv = null; location.hash = "#jang/" + data; }
     } finally { band = false; }
   };
-  jangQidiruv = setInterval(sora, 1500);
+  jangQidiruv = setInterval(sora, 1000);
   sora();
 }
 
