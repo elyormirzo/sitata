@@ -788,3 +788,23 @@ html[data-mavzu="tun"] .guruh-pastki .matn-tugma.xavfli { color: #FF453A !import
 .muallif-qator-son { flex: none; display: flex; align-items: center; gap: 10px; font: 400 15px var(--sans); color: var(--kulrang); font-variant-numeric: tabular-nums; }
 .muallif-qator-son::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--chegara); border-top: 2px solid var(--chegara); transform: rotate(45deg); margin-right: 2px; }
 html[data-mavzu="tun"] .muallif-qator-son::after { border-color: #5A5A5E; }
+
+/* ===================================================================
+   Yuqori panel — bir xil o'lchamli, bir rangli boshqaruvlar (v145)
+   Tartib: ob-havo · onlayn | mavzu · qo'ng'iroq · kirish · til
+   =================================================================== */
+.yuqori-ong { gap: 4px !important; align-items: center; }
+.yuqori-belgi, .qongiroq { width: 40px !important; height: 40px !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important;
+  background: transparent !important; color: var(--qora) !important; box-shadow: none !important; display: inline-flex !important; align-items: center; justify-content: center; position: relative; }
+.yuqori-belgi:hover, .qongiroq:hover { background: var(--to-ldir) !important; }
+.qongiroq.yashirin { display: none !important; }
+.qongiroq > span:first-child { display: flex; font-size: 0; line-height: 0; }
+.qongiroq .nishon { position: absolute; top: 4px; right: 4px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; font: 600 11px/17px var(--sans); color: #fff; box-shadow: 0 0 0 2px var(--fon); }
+.ob-havo-belgi, .oh-quyosh, .oh-oy, .oh-bulut, .oh-yomgir, .oh-qor, .oh-chaqmoq { color: var(--kulrang) !important; }
+.ob-havo { height: 40px !important; color: var(--qora); font: 500 15px var(--sans) !important; }
+.onlayn-son { height: 32px !important; padding: 0 10px !important; background: var(--to-ldir) !important; color: var(--qora) !important; font: 600 14px var(--sans) !important; }
+.onlayn-son:hover { background: var(--to-ldir-2) !important; }
+.onlayn-nuqta { background: #34C759 !important; box-shadow: none !important; }
+html[data-mavzu="tun"] .onlayn-son { color: var(--qora) !important; }
+.til-tugma { background: transparent !important; height: 40px !important; }
+.til-tugma:hover { background: var(--to-ldir) !important; }

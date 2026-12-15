@@ -121,7 +121,7 @@ function mavzuTugmasi() {
   const b = yarat("button", "yuqori-belgi mavzu-tugma"); b.type = "button";
   const chiz = () => {
     const tun = document.documentElement.getAttribute("data-mavzu") === "tun";
-    b.innerHTML = tun ? QUYOSH : OY;
+    b.innerHTML = ikonka("oyyarim", 20);   // yorug'/tun — yarim doira (ob-havodagi oy bilan adashmasin)
     const nom = tun ? "Kunduzgi rejim" : "Tungi rejim";
     b.setAttribute("aria-label", t(nom)); b.title = t(nom);
     b.setAttribute("aria-pressed", String(tun));
@@ -202,9 +202,11 @@ function yuqoriniBoshla() {
   if (qidiruv) { yuqori.insertBefore(qator, qidiruv); qator.appendChild(qidiruv); } else yuqori.insertBefore(qator, ong);
   qator.append(obHavoTugmasi(), onlaynSoni());
   const qongiroq = ong.querySelector("#qongiroq");
-  ong.insertBefore(tilTugmasi(), qongiroq);
+  // Tartib: mavzu · qo'ng'iroq · kirish · til (til tanlash — eng oxirida)
   ong.insertBefore(mavzuTugmasi(), qongiroq);
+  if (qongiroq && qongiroq.firstElementChild) qongiroq.firstElementChild.innerHTML = ikonka("qongiroq", 20);
   ong.appendChild(kirishTugmasi());
+  ong.appendChild(tilTugmasi());
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", yuqoriniBoshla);
 else yuqoriniBoshla();
