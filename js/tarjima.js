@@ -1265,7 +1265,16 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Qadimgi dunyo": "Древний мир",
   "O'rta asrlar": "Средние века",
   "Yangi davr": "Новое время",
-  "XX–XXI asrlar": "XX–XXI века"
+  "XX–XXI asrlar": "XX–XXI века",
+  "Tavsiya etiladigan kitobdoshlar": "Рекомендуемые книголюбы",
+  "Barchasini ko'rish": "Показать все",
+  "Qo'shish": "Добавить",
+  "Yuborildi": "Отправлено",
+  "Umumiy kitobdoshlar": "Общие друзья",
+  "Umumiy kitoblar": "Общие книги",
+  "O'qigan kitoblari": "Прочитано книг",
+  "sitata.uz kitobxoni": "Читатель sitata.uz",
+  "Shartlar": "Условия"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2523,5 +2532,14 @@ Object.assign(TARJIMA.en, Object.assign({
   "Qadimgi dunyo": "Ancient world",
   "O'rta asrlar": "Middle Ages",
   "Yangi davr": "Modern era",
-  "XX–XXI asrlar": "20th–21st centuries"
+  "XX–XXI asrlar": "20th–21st centuries",
+  "Tavsiya etiladigan kitobdoshlar": "Suggested reading friends",
+  "Barchasini ko'rish": "See all",
+  "Qo'shish": "Add",
+  "Yuborildi": "Requested",
+  "Umumiy kitobdoshlar": "Mutual friends",
+  "Umumiy kitoblar": "Books in common",
+  "O'qigan kitoblari": "Books read",
+  "sitata.uz kitobxoni": "sitata.uz reader",
+  "Shartlar": "Terms"
 }, TARJIMA.en));
