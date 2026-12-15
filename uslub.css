@@ -1965,3 +1965,12 @@ html[data-mavzu="tun"] {
 }
 html[data-mavzu="tun"] img:not([src$=".svg"]) { filter: brightness(.92); }
 /* ===== /TUN REJIMI ===== */
+
+/* Kitobdosh qo'shish: ism/taxallus bo'yicha takliflar ro'yxati */
+.kitobxon-takliflar { display: flex; flex-direction: column; margin-top: 6px; border: 1px solid var(--chegara); border-radius: 10px; overflow: hidden; background: var(--qogoz); }
+.kitobxon-takliflar > p { margin: 0; padding: 10px 12px; }
+.kitobxon-taklif { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--chegara); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.kitobxon-taklif:last-child { border-bottom: 0; }
+.kitobxon-taklif:hover, .kitobxon-taklif.faol { background: rgba(140,74,47,.08); }
+.kitobxon-taklif span { display: flex; flex-direction: column; line-height: 1.25; }
+.kitobxon-taklif small { color: var(--kulrang); font-size: 12px; }

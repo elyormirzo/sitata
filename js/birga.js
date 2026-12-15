@@ -46,6 +46,51 @@ function profilHavola(p) {
 function kichikTugma(matn, sinf) { const b = yarat("button", "amal " + (sinf || ""), matn); b.type = "button"; return b; }
 function bolim(s, sarlavha) { s.appendChild(yarat("h3", "bolim-sarlavha", sarlavha)); const q = yarat("div", "royxat"); s.appendChild(q); return q; }
 
+// Ism yoki taxallusning 2–3 harfi yozilganda mos kitobxonlar ro'yxati chiqadi; bittasini tanlasa — tanla(profil)
+function kitobxonTanlagich(kirit, tanla) {
+  const royxat = yarat("div", "kitobxon-takliflar yashirin"); royxat.setAttribute("role", "listbox");
+  kirit.setAttribute("autocomplete", "off"); kirit.setAttribute("aria-autocomplete", "list");
+  let taymer = null, oxirgi = "", tanlangan = -1;
+  const yop = () => { royxat.classList.add("yashirin"); royxat.innerHTML = ""; tanlangan = -1; };
+  const belgila = (i) => { const b = [...royxat.children]; tanlangan = i; b.forEach((x, k) => x.classList.toggle("faol", k === i)); };
+  const izla = async () => {
+    const soz = kirit.value.trim().replace(/^@/, "").replace(/[^\p{L}\p{N}_ ']/gu, "").slice(0, 30);
+    // Havola yoki 6 belgili kod yozilgan bo'lsa — ro'yxat kerak emas
+    if (soz.length < 2 || /[\/.]/.test(kirit.value)) { oxirgi = ""; yop(); return; }
+    if (soz === oxirgi) return;
+    oxirgi = soz;
+    const q = soz.replace(/'/g, "_");   // tutuq belgisi (o', g') — ilike'da istalgan bitta belgi
+    let data = [];
+    try {
+      const m = await mijozOl();
+      ({ data } = await m.from("profillar").select("id,kod,ism,taxallus,rasm").neq("id", mening.id)
+        .or(`taxallus.ilike."${q}%",ism.ilike."${q}%",ism.ilike."% ${q}%"`).limit(6));
+    } catch (e) {}
+    if (soz !== oxirgi) return;   // kutish paytida yana yozildi
+    royxat.innerHTML = ""; tanlangan = -1;
+    if (!data || !data.length) { royxat.appendChild(yarat("p", "kichik-matn", t("Bunday kitobxon topilmadi."))); royxat.classList.remove("yashirin"); return; }
+    data.forEach((p) => {
+      const b = yarat("button", "kitobxon-taklif"); b.type = "button"; b.setAttribute("role", "option");
+      const matn = yarat("span", ""); matn.append(yarat("b", "", p.ism || "@" + p.taxallus), yarat("small", "", p.taxallus ? "@" + p.taxallus : p.kod));
+      b.append(avatarEl(p, 34, "kichik"), matn);
+      b.addEventListener("mousedown", (e) => e.preventDefault());   // kirit fokusni yo'qotmasin
+      b.addEventListener("click", () => { yop(); oxirgi = soz; tanla(p); });
+      royxat.appendChild(b);
+    });
+    royxat.classList.remove("yashirin");
+  };
+  kirit.addEventListener("input", () => { clearTimeout(taymer); taymer = setTimeout(izla, 250); });
+  kirit.addEventListener("keydown", (e) => {
+    const b = [...royxat.querySelectorAll(".kitobxon-taklif")];
+    if (!b.length || royxat.classList.contains("yashirin")) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); belgila((tanlangan + (e.key === "ArrowDown" ? 1 : b.length - 1)) % b.length); }
+    else if (e.key === "Enter" && tanlangan >= 0) { e.preventDefault(); b[tanlangan].click(); }
+    else if (e.key === "Escape") yop();
+  });
+  kirit.addEventListener("blur", () => setTimeout(yop, 150));
+  return royxat;
+}
+
 // ---------- Kitobdoshlar ----------
 async function kitobdoshlarniChiz() {
   const s = $("kitobdoshlarSahifa");
@@ -61,13 +106,14 @@ async function kitobdoshlarniChiz() {
   const kirit = yarat("input"); kirit.placeholder = "masalan: @mirzo"; kirit.autocapitalize = "off";
   const yubor = yarat("button", "kichik", "Taklif yuborish"); yubor.type = "button";
   qator.append(kirit, yubor);
+  const takliflar = kitobxonTanlagich(kirit, (p) => { kirit.value = p.taxallus ? "@" + p.taxallus : p.kod; yubor.focus(); });
   const xabar = yarat("p", "kichik-matn");
   const meniki = yarat("p", "kichik-matn");
   meniki.append(document.createTextNode(mening.taxallus ? "Siz: " : "Sizning kodingiz: "), yarat("b", "", mening.taxallus ? "@" + mening.taxallus : mening.kod), document.createTextNode(" — "));
   const nusxa = yarat("button", "matn-tugma", "havolani nusxalash"); nusxa.type = "button";
   nusxa.addEventListener("click", async () => { nusxa.textContent = (await nusxaOl(profilManzili(mening))) ? "nusxalandi ✓" : "nusxa olinmadi"; });
   meniki.appendChild(nusxa);
-  qosh.append(qator, xabar, meniki);
+  qosh.append(qator, takliflar, xabar, meniki);
   s.appendChild(qosh);
 
   yubor.addEventListener("click", async () => {

@@ -1247,7 +1247,8 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Iqtibos chiqadi — muallifini toping. Har savolga {s} soniya.": "Появляется цитата — угадайте автора. На каждый вопрос {s} секунд.",
   "{n} ta savol": "Вопросов: {n}",
   "Duel": "Дуэль",
-  "Do'stlar": "Друзья"
+  "Do'stlar": "Друзья",
+  "Bunday kitobxon topilmadi.": "Такой читатель не найден."
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2485,5 +2486,6 @@ Object.assign(TARJIMA.en, Object.assign({
   "Yo'nalishni tanlang: 10 ta savol, har biriga 4 ta variant.": "Pick a topic: 10 questions, 4 options each.",
   "Iqtibos chiqadi — muallifini toping. Har savolga {s} soniya.": "A quote appears — guess the author. {s} seconds per question.",
   "{n} ta savol": "{n} questions",
-  "Do'stlar": "Friends"
+  "Do'stlar": "Friends",
+  "Bunday kitobxon topilmadi.": "No such reader found."
 }, TARJIMA.en));
