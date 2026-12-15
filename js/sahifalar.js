@@ -628,8 +628,9 @@ function viktorinaBoshi() {
   const s = $("viktorinaSahifa");
   s.innerHTML = "";
   s.appendChild(yarat("h2", "sahifa-sarlavha", t("Viktorina")));
-  s.appendChild(yarat("p", "kichik-matn markaz", t("Yo'nalishni tanlang: 10 ta savol, har biriga 4 ta variant.")));
-  const panjara = yarat("div", "adabiyot-panjara");
+  s.appendChild(yarat("p", "sahifa-izoh", t("Yo'nalishni tanlang: 10 ta savol, har biriga 4 ta variant.")));
+  // Guruhlangan ro'yxat: Iqtiboslar · Asarlar («…») · Mavzular — har qatorda nom, izoh, natija va strelka
+  const guruh = (sarlavha) => { s.appendChild(yarat("h3", "bolim-sarlavha", t(sarlavha))); const g = yarat("div", "vik-guruh"); s.appendChild(g); return g; };
   const savollar = Math.min(VIKTORINA_SAVOLLARI, ochiqIqtiboslar().length);
   const enYaxshi = xotiradanOl("sitataViktorina", 0);
   const iq = yarat("button", "adabiyot-karta vik-asosiy"); iq.type = "button";
@@ -637,9 +638,16 @@ function viktorinaBoshi() {
     yarat("small", "", t("Iqtibos chiqadi — muallifini toping. Har savolga {s} soniya.", { s: VIKTORINA_SONIYA })),
     yarat("span", "adabiyot-son", enYaxshi ? t("Eng yaxshi natijangiz: {n} ball", { n: enYaxshi }) : t("{n} ta savol", { n: savollar })));
   iq.addEventListener("click", viktorinaniBoshla);
-  panjara.appendChild(iq);
-  if (typeof adabiyotKataklari === "function" && TIL === "uz") adabiyotKataklari(panjara);   // maktab dasturi — o'zbek adabiyoti
-  s.appendChild(panjara);
+  guruh("Iqtiboslar").appendChild(iq);
+  if (typeof adabiyotKataklari === "function" && TIL === "uz") {   // maktab dasturi — o'zbek adabiyoti
+    const vaqtincha = yarat("div");
+    adabiyotKataklari(vaqtincha);
+    const hammasi = [...vaqtincha.children];
+    const asarlar = hammasi.filter((b) => /^«/.test(b.querySelector("b").textContent));
+    const mavzular = hammasi.filter((b) => !asarlar.includes(b));
+    if (asarlar.length) guruh("Asarlar").append(...asarlar);
+    if (mavzular.length) guruh("Mavzular").append(...mavzular);
+  }
   if (BAZA_YOQIQ) s.appendChild(havola("#duellar", "duel-havola", t("Do'stingiz bilan duel — kim ko'p topadi?")));
 }
 
