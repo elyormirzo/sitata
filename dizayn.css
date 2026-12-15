@@ -808,3 +808,44 @@ html[data-mavzu="tun"] .muallif-qator-son::after { border-color: #5A5A5E; }
 html[data-mavzu="tun"] .onlayn-son { color: var(--qora) !important; }
 .til-tugma { background: transparent !important; height: 40px !important; }
 .til-tugma:hover { background: var(--to-ldir) !important; }
+
+/* ---------- Yon menyu — macOS yon paneli uslubida: neytral tanlov, kulrang belgilar ---------- */
+@media (min-width: 1100px) {
+  .yon-menyu { padding: 22px 10px 16px !important; gap: 0 !important; }
+  .yon-logo { margin: 0 12px 20px !important; }
+  .yon-sarlavha { margin: 0 12px 4px !important; font: 600 12px var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--kulrang) !important; }
+  .yon-guruh { gap: 1px !important; }
+  .yon-guruh + .yon-guruh { margin-top: 18px !important; }
+  .yon-menyu .yon-band { font: 500 15px var(--sans) !important; letter-spacing: -.01em; padding: 7px 12px !important; gap: 12px !important;
+    border-radius: 8px !important; color: var(--qora) !important; }
+  .yon-menyu .yon-band svg { width: 20px !important; height: 20px !important; color: var(--kulrang); stroke-width: 1.65 !important; transition: color .15s; }
+  .yon-menyu .yon-band:hover { background: var(--to-ldir) !important; }
+  .yon-menyu .yon-band.faol { background: var(--to-ldir-2) !important; color: var(--qora) !important; font-weight: 600 !important; }
+  .yon-menyu .yon-band.faol svg { color: var(--qora); }
+  .yon-guruh.yon-guruh-yakka { margin-top: auto !important; padding-top: 10px !important; border-top: .5px solid var(--chegara) !important; }
+  .yon-pastki { margin-top: 10px !important; padding: 10px 12px 0 !important; flex-direction: row !important; flex-wrap: wrap; gap: 4px 12px !important; border-top: 0 !important; }
+  .yon-pastki a { font: 12px var(--sans) !important; color: var(--kulrang) !important; }
+  .yon-pastki a:hover { color: var(--qora) !important; }
+}
+
+/* ---------- «Yana» varag'i — iOS Sozlamalar kabi guruhlangan ro'yxat ---------- */
+@media (max-width: 1099px) {
+  .menyu { background: var(--fon) !important; padding: 8px 0 14px !important; }
+  .menyu::before { content: ""; display: block; width: 36px; height: 5px; margin: 0 auto 6px; border-radius: 3px; background: var(--chegara); }
+  .menyu .menyu-sarlavha { margin: 14px 30px 6px !important; font: 400 13px var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--kulrang) !important; }
+  .menyu .menyu-tor { display: flex !important; flex-direction: column; gap: 0 !important; margin: 0 14px !important; padding: 0 !important;
+    background: var(--qogoz); border-radius: 12px; overflow: hidden; }
+  .menyu .menyu-tor-bir { margin-top: 22px !important; }
+  .menyu .menyu-tor a.menyu-band { position: relative; display: flex !important; align-items: center; gap: 14px !important; min-height: 46px;
+    padding: 0 34px 0 16px !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+    font: 400 16px var(--sans) !important; letter-spacing: -.01em; color: var(--qora) !important; }
+  .menyu .menyu-tor a.menyu-band svg { flex: none; width: 21px; height: 21px; color: var(--kulrang); }
+  .menyu .menyu-tor a.menyu-band + a.menyu-band::before { content: ""; position: absolute; top: 0; left: 51px; right: 0; border-top: .5px solid var(--chegara); }
+  .menyu .menyu-tor a.menyu-band::after { content: ""; position: absolute; right: 18px; top: 50%; width: 7px; height: 7px; margin-top: -4px;
+    border-right: 1.8px solid var(--chegara); border-top: 1.8px solid var(--chegara); transform: rotate(45deg); }
+  .menyu .menyu-tor a.menyu-band:active { background: var(--to-ldir) !important; }
+  .menyu .menyu-tor a.menyu-band.faol { font-weight: 600 !important; }
+  .menyu .menyu-tor a.menyu-band.faol svg { color: var(--qora); }
+  .menyu .menyu-pastki { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin: 18px 18px 0 !important; border: 0 !important; padding: 0 !important; }
+  .menyu .menyu-pastki a { font: 13px var(--sans) !important; color: var(--kulrang) !important; background: none !important; }
+}
