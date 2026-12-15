@@ -1092,3 +1092,34 @@ html .guruh-belgi.plyus, html[data-mavzu="tun"] .guruh-belgi.plyus { background:
 .guruh-yangi .kichik-matn:empty { display: none; }
 .guruh-yangi .kichik-matn { margin: 0 !important; font: 13px/1.45 var(--sans) !important; color: var(--kulrang) !important; text-align: left !important; }
 .guruh-yangi .asosiy { height: 40px !important; min-height: 0 !important; border-radius: 10px !important; background: var(--qora) !important; color: var(--qogoz) !important; font: 600 15px var(--sans) !important; box-shadow: none !important; }
+
+/* ---------- Kitob javoni — Kitobdoshlar/Guruhlar bilan bir xil: tekis kartalar, guruhlangan ro'yxat, betaraf ranglar ---------- */
+#javonSahifa .xulosa-tugma, #javonSahifa .challenge-quti, #javonSahifa .kitob-qoshish, #javonSahifa .seriya {
+  box-shadow: none !important; border: .5px solid var(--chegara) !important; }
+#javonSahifa .challenge-matn .matn-tugma { color: var(--kulrang) !important; font: 14px var(--sans) !important; }
+/* «Kitob qo'shish» — ro'yxat qatori ko'rinishida (+ belgisi bilan) */
+#javonSahifa .kitob-qoshish { padding: 0 !important; overflow: hidden; border-radius: 16px !important; }
+#javonSahifa .kitob-qoshish > summary.javon-qoshish-sar { justify-content: flex-start; padding: 10px 16px !important; font: 500 16px var(--sans) !important; color: var(--qora) !important; }
+#javonSahifa .kitob-qoshish > summary.javon-qoshish-sar::after { content: none !important; }
+#javonSahifa .kitob-qoshish > summary b { font: 500 16px var(--sans); color: var(--qora); }
+#javonSahifa .kitob-qoshish > .karta-sozlama { padding: 4px 16px 16px !important; }
+#javonSahifa .kitob-qoshish .asosiy { height: 42px !important; min-height: 0 !important; border-radius: 10px !important; background: var(--qora) !important; color: var(--qogoz) !important;
+  font: 600 15px var(--sans) !important; box-shadow: none !important; }
+/* Kitoblar — bitta oq kartada, ingichka chiziqlar bilan */
+#javonSahifa .javon-royxat { display: flex; flex-direction: column; gap: 0 !important; background: var(--qogoz); border: .5px solid var(--chegara); border-radius: 16px; overflow: hidden; }
+#javonSahifa .javon-royxat > .bosh-holat { margin: 0 !important; padding: 18px 16px; font: 15px/1.45 var(--sans) !important; color: var(--kulrang) !important; text-align: left; }
+#javonSahifa .javon-royxat > .kitob-karta { position: relative; margin: 0 !important; padding: 16px 44px 14px 16px !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; background: none !important; }
+#javonSahifa .javon-royxat > .kitob-karta + .kitob-karta::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; border-top: .5px solid var(--chegara); }
+#javonSahifa .kitob-nomi { font: 600 17px/1.25 var(--sans) !important; }
+#javonSahifa .kitob-ong > .kichik-matn { font-size: 14px !important; color: var(--kulrang); }
+#javonSahifa .surgich { accent-color: var(--qora) !important; }
+#javonSahifa .kitob-ochir { background: transparent !important; top: 10px !important; right: 8px !important; width: 30px !important; height: 30px !important; }
+#javonSahifa .kitob-ochir:hover { background: var(--to-ldir) !important; color: var(--qora) !important; }
+#javonSahifa .kitob-ong > .amal.tanlangan { height: 32px; padding: 0 14px !important; display: inline-flex; align-items: center; border: .5px solid var(--chegara) !important;
+  border-radius: 10px !important; background: var(--qogoz) !important; color: var(--qora) !important; font: 600 14px var(--sans) !important; }
+#javonSahifa .kitob-ong > .amal.tanlangan:hover { background: var(--to-ldir) !important; }
+#javonSahifa .fayl-qator { border-top: .5px solid var(--chegara) !important; margin-top: 10px !important; padding-top: 10px !important; }
+#javonSahifa .kitob-ong > .matn-tugma, #javonSahifa .fayl-qator .matn-tugma { font: 500 14px var(--sans) !important; color: var(--qora) !important; }
+#javonSahifa .kitob-ong > .matn-tugma:hover, #javonSahifa .fayl-qator .matn-tugma:hover { color: var(--kulrang) !important; text-decoration: none; }
+#javonSahifa .kitob-sharh { font: 15px/1.45 var(--sans) !important; font-style: normal !important; color: var(--qora); }

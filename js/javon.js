@@ -114,7 +114,7 @@ async function javonChiz() {
     tablar.appendChild(b);
   });
   s.appendChild(tablar);
-  const royxat = yarat("div", "royxat");
+  const royxat = yarat("div", "royxat javon-royxat");
   const tanlangan = d.kitoblar.filter((k) => k.holat === javonHolati.tab);
   if (javonHolati.tab === "oqidim") tanlangan.sort((a, b) => (b.tugatilgan || "").localeCompare(a.tugatilgan || ""));
   if (!tanlangan.length) royxat.appendChild(yarat("p", "bosh-holat", {
@@ -162,7 +162,10 @@ function rasmTanlagich(tayyor, xato) {
 
 function kitobQoshishFormasi(m) {
   const quti = yarat("details", "kitob-qoshish");
-  quti.appendChild(yarat("summary", "", "+ Kitob qo'shish"));
+  const sar = yarat("summary", "guruh-qator javon-qoshish-sar");
+  const plyus = yarat("span", "guruh-belgi plyus"); plyus.innerHTML = ikonka("plyus", 20);
+  sar.append(plyus, yarat("b", "", "Kitob qo'shish"));
+  quti.appendChild(sar);
   const ichi = yarat("div", "karta-sozlama");
   const kitob = yarat("input", "matn-maydon bir-qator"); kitob.placeholder = "Kitob nomi"; kitob.maxLength = 120; kitob.setAttribute("list", "kitoblarRoyxati");
   const royxat = yarat("datalist"); royxat.id = "kitoblarRoyxati";
@@ -327,7 +330,7 @@ function kitobKartasi(m, k) {
       yangila({ sahifalar: n, sahifa: Math.round((Number(sur.value) / 100) * n) });
     });
     q.append(sur);
-    const tugat = yarat("button", "amal tanlangan", "✓ Tugatdim"); tugat.type = "button";
+    const tugat = yarat("button", "amal tanlangan", "Tugatdim"); tugat.type = "button";
     tugat.addEventListener("click", tugatish);
     ong.append(q, kirit, tugat);
   } else if (k.holat === "oqimoqchi") {
