@@ -950,3 +950,63 @@ html[data-mavzu="tun"] .lenta-varaq .post-amal.yurak.tanlangan { color: #FF4458 
 .ilova > footer.pastki a { color: var(--kulrang) !important; text-decoration: none !important; }
 .ilova > footer.pastki a:hover { color: var(--qora) !important; }
 @media (min-width: 1400px) { body.ong-ustunli .ilova > footer.pastki { display: none !important; } }
+
+/* ---------- Profil — Threads uslubida: chapda ism, o'ngda rasm, matnli sanoqlar, ikki teng tugma ---------- */
+#profilSahifa .profil-banner { display: none !important; }
+#profilSahifa .banner-tanlov { display: none !important; }   /* banner endi ko'rinmaydi — rang tanlash ham kerak emas */
+.profil-bosh { gap: 14px !important; padding: 22px 20px 4px !important; }
+.profil-yuqori { display: flex; align-items: center; gap: 16px; }
+.profil-ism-qism { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.profil-bosh h2 { margin: 0 !important; font: 700 26px/1.15 var(--sans) !important; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.profil-bosh .profil-avatar { margin: 0 !important; flex: none; }
+.profil-bosh .avatar-qalam { width: 26px !important; height: 26px !important; font-size: 13px !important; background: var(--qora) !important; color: var(--qogoz) !important;
+  border: 2px solid var(--qogoz) !important; }
+.profil-osti { display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px 10px !important; justify-content: flex-start !important; }
+.profil-osti .taxallus-yozuv { font: 15px var(--sans) !important; color: var(--qora) !important; }
+.profil-osti .daraja-yorliq { margin: 0 !important; padding: 0 10px 0 2px !important; height: 26px; gap: 4px !important; border: 0 !important; box-shadow: none !important;
+  background: var(--to-ldir) !important; border-radius: 999px !important; font: 500 12px var(--sans) !important; color: var(--kulrang) !important; text-decoration: none; }
+.profil-osti .daraja-yorliq svg, .profil-osti .daraja-yorliq .nishon { width: 22px !important; height: 22px !important; }
+.profil-osti .daraja-yorliq b { font: 600 12px var(--sans) !important; color: var(--qora) !important; }
+.profil-osti .daraja-yorliq span { font-size: 12px !important; }
+.profil-bio { margin: 0 !important; font: 15px/1.45 var(--sans) !important; color: var(--qora) !important; white-space: pre-line; }
+/* Sanoqlar — bir qator matn: «7 kitobdosh · 12 iqtibos · 48 yoqtirma» */
+.profil-raqamlar { display: flex !important; flex-wrap: wrap; justify-content: flex-start !important; gap: 0 !important; padding: 0 !important; }
+.profil-raqamlar .raqam { display: inline-flex !important; flex-direction: row !important; align-items: baseline; gap: 4px; padding: 0 !important; background: none !important;
+  box-shadow: none !important; border: 0 !important; text-decoration: none; color: var(--kulrang) !important; font: 15px var(--sans) !important; }
+.profil-raqamlar .raqam + .raqam::before { content: "·"; margin: 0 8px; color: var(--kulrang); }
+.profil-raqamlar .raqam b { font: 500 15px var(--sans) !important; color: var(--qora) !important; }
+.profil-raqamlar .raqam span { font: 15px var(--sans) !important; color: var(--kulrang) !important; text-transform: none !important; letter-spacing: 0 !important; }
+.profil-raqamlar a.raqam:hover span { text-decoration: underline; }
+/* Ijtimoiy tarmoqlar — kulrang, ixcham */
+.profil-tarmoqlar { gap: 4px 14px !important; margin-top: -4px; }
+.profil-tarmoqlar .tarmoq { font: 14px var(--sans) !important; color: var(--qora) !important; }
+.profil-tarmoqlar .tarmoq svg { width: 16px; height: 16px; color: var(--kulrang); }
+.profil-tarmoqlar .tarmoq.qoshish { color: var(--kulrang) !important; }
+/* Tugmalar — ikki teng, chegarali (Threads «Редактировать профиль») */
+.profil-amallar { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px !important; align-items: stretch !important; margin-top: 2px; }
+.profil-amallar > * { min-width: 0; }
+.profil-tugma, .profil-amallar .kitobdosh-quti > button, .profil-amallar .kitobdosh-quti > a {
+  display: flex !important; align-items: center; justify-content: center; width: 100%; min-height: 36px !important; height: auto; padding: 6px 12px !important;
+  border: .5px solid var(--chegara) !important; border-radius: 10px !important; background: var(--qogoz) !important; box-shadow: none !important;
+  font: 600 15px var(--sans) !important; color: var(--qora) !important; text-decoration: none !important; cursor: pointer; transition: background .15s; text-align: center; }
+.profil-tugma:hover, .profil-amallar .kitobdosh-quti > button:hover, .profil-amallar .kitobdosh-quti > a:hover { background: var(--to-ldir) !important; filter: none !important; }
+.profil-amallar .kitobdosh-quti { display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+.profil-amallar .kitobdosh-quti > button:not(:disabled):first-child:last-child { background: var(--qora) !important; color: var(--qogoz) !important; border-color: var(--qora) !important; }
+.profil-amallar .kitobdosh-quti .kichik-matn { font: 13px var(--sans) !important; color: var(--kulrang) !important; text-align: center; margin: 0 !important; }
+/* Xulosa — oddiy qator */
+.profil-bosh .xulosa-tugma { box-shadow: none !important; border: .5px solid var(--chegara); padding: 12px 16px !important; border-radius: 12px !important; }
+.profil-bosh .xulosa-tugma b { font: 500 15px var(--sans) !important; }
+/* Bo'lim tablari — to'liq kenglikdagi chiziq */
+#profilSahifa .profil-tablar { margin: 14px 0 0 !important; border-bottom: .5px solid var(--chegara) !important; }
+#profilSahifa .profil-tablar button { padding: 12px 6px !important; color: var(--kulrang) !important; border-bottom: 1px solid transparent !important; font: 600 15px var(--sans) !important; }
+#profilSahifa .profil-tablar button.faol { color: var(--qora) !important; border-bottom-color: var(--qora) !important; }
+.profil-bosh { text-align: left !important; padding-top: 18px !important; }
+.profil-raqamlar .raqam { flex: none !important; width: auto !important; min-width: 0 !important; }
+#profilSahifa .profil-tab-tana { padding: 16px 20px 0 !important; text-align: left; }
+#profilSahifa .profil-tab-tana .javon-qism { box-shadow: none !important; background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+.profil-raqamlar { gap: 2px 14px !important; }
+.profil-raqamlar .raqam + .raqam::before { content: none !important; }
+.profil-bosh { padding-left: 2px !important; padding-right: 2px !important; }
+#profilSahifa .profil-tab-tana { padding-left: 2px !important; padding-right: 2px !important; }
+#profilSahifa .profil-sozlamalar { box-shadow: none !important; border: .5px solid var(--chegara) !important; }
+#profilSahifa .profil-bosh { padding-top: 0 !important; }

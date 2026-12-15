@@ -1276,7 +1276,9 @@ Object.assign(TARJIMA.ru, Object.assign({
   "sitata.uz kitobxoni": "Читатель sitata.uz",
   "Shartlar": "Условия",
   "Sevimlilar": "Избранное",
-  "Qaysi jumla yoqdi?": "Какая фраза понравилась?"
+  "Qaysi jumla yoqdi?": "Какая фраза понравилась?",
+  "Havola nusxalandi": "Ссылка скопирована",
+  "Tahrirlash": "Редактировать"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2545,5 +2547,7 @@ Object.assign(TARJIMA.en, Object.assign({
   "sitata.uz kitobxoni": "sitata.uz reader",
   "Shartlar": "Terms",
   "Sevimlilar": "Favorites",
-  "Qaysi jumla yoqdi?": "Which line did you love?"
+  "Qaysi jumla yoqdi?": "Which line did you love?",
+  "Havola nusxalandi": "Link copied",
+  "Tahrirlash": "Edit"
 }, TARJIMA.en));

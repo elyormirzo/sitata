@@ -330,14 +330,16 @@ async function profilSahifasiniKor(kod) {
     tahrir.addEventListener("click", () => tahrirOch());
     banner.appendChild(tahrir);
   }
-  sahifa.appendChild(banner);
-
+  // Threads uslubi: banner ko'rsatilmaydi (rang ma'lumoti bazada qoladi); chapda ism, o'ngda rasm
   const bosh = el("div", "profil-bosh");
+  const yuqori = el("div", "profil-yuqori"), ismQism = el("div", "profil-ism-qism");
+  yuqori.appendChild(ismQism);
+  bosh.appendChild(yuqori);
   if (typeof avatarEl === "function") {
     const rasmQuti = el("div", "profil-avatar");
     const chizRasm = () => {
       rasmQuti.innerHTML = "";
-      const a = avatarEl(profil, 104, "katta");
+      const a = avatarEl(profil, 84, "katta");
       if (ozimniki) {
         const b = el("button", "avatar-tugma"); b.type = "button"; b.setAttribute("aria-label", "Profil rasmini o'zgartirish");
         b.append(a, el("span", "avatar-qalam", profil.rasm ? "✎" : "+"));
@@ -346,13 +348,13 @@ async function profilSahifasiniKor(kod) {
       } else rasmQuti.appendChild(a);
     };
     chizRasm();
-    bosh.appendChild(rasmQuti);
+    yuqori.appendChild(rasmQuti);
   }
-  bosh.appendChild(el("h2", "", profil.ism));
+  ismQism.appendChild(el("h2", "", profil.ism));
   const ostiQator = el("div", "profil-osti");
   if (profil.taxallus) ostiQator.appendChild(el("span", "taxallus-yozuv", "@" + profil.taxallus));
   if (typeof darajaYorligi === "function") ostiQator.appendChild(darajaYorligi(profil.id));
-  bosh.appendChild(ostiQator);
+  ismQism.appendChild(ostiQator);
   if (ozimniki && (!mening || mening.taxallus !== profil.taxallus || mening.rasm !== profil.rasm)) profilniEsla({ id: profil.id, kod: profil.kod, ism: profil.ism, taxallus: profil.taxallus, rasm: profil.rasm || null });
 
   // Raqamlar: iqtibos, yoqtirma, kitobdosh
@@ -362,8 +364,7 @@ async function profilSahifasiniKor(kod) {
     r.append(el("b", "", String(son)), el("span", "", nom)); return r;
   };
   const iq = raqam("–", "iqtibos"), yo = raqam("–", "yoqtirma"), kd = raqam("–", "kitobdosh", ozimniki ? "#kitobdoshlar" : null);
-  raqamlar.append(iq, yo, kd);
-  bosh.appendChild(raqamlar);
+  raqamlar.append(kd, iq, yo);
   (async () => {
     try {
       const m = await mijozOl();
@@ -375,6 +376,7 @@ async function profilSahifasiniKor(kod) {
   })();
 
   if (profil.bio) bosh.appendChild(el("p", "profil-bio", profil.bio));
+  bosh.appendChild(raqamlar);
 
   // Ijtimoiy tarmoqlar
   const tarmoqlar = el("div", "profil-tarmoqlar");
@@ -393,14 +395,18 @@ async function profilSahifasiniKor(kod) {
 
   // Amallar: kitobdosh + ulashish
   const amallar = el("div", "profil-amallar");
-  if (ozimniki) amallar.appendChild(havola("#kitobdoshlar", "amal-asosiy", "Kitobdosh qo'shish"));
-  else if (typeof kitobdoshTugmasi === "function") amallar.appendChild(kitobdoshTugmasi(profil));
-  const ulash = el("button", "amal-doira", "↗"); ulash.type = "button";
+  if (ozimniki) {
+    const tahrirTugma = el("button", "profil-tugma", t("Tahrirlash")); tahrirTugma.type = "button";
+    tahrirTugma.addEventListener("click", () => tahrirOch());
+    amallar.appendChild(tahrirTugma);
+  } else if (typeof kitobdoshTugmasi === "function") amallar.appendChild(kitobdoshTugmasi(profil));
+  const ULASH_MATNI = t("Ulashish");
+  const ulash = el("button", "profil-tugma", ULASH_MATNI); ulash.type = "button";
   ulash.title = "Profilni ulashish"; ulash.setAttribute("aria-label", "Profilni ulashish");
   ulash.addEventListener("click", async () => {
     const url = profilManzili(profil);
     try { if (navigator.share) { await navigator.share({ title: profil.ism + " — sitata.uz", url }); return; } } catch (e) { return; }
-    try { await navigator.clipboard.writeText(url); ulash.textContent = "✓"; setTimeout(() => (ulash.textContent = "↗"), 1500); } catch (e) { prompt("Havolani nusxalang:", url); }
+    try { await navigator.clipboard.writeText(url); ulash.textContent = t("Havola nusxalandi"); setTimeout(() => (ulash.textContent = ULASH_MATNI), 1500); } catch (e) { prompt("Havolani nusxalang:", url); }
   });
   amallar.appendChild(ulash);
   bosh.appendChild(amallar);
