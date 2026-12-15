@@ -416,7 +416,7 @@ function lentaPlyus() {
 function lentaYozishQatori() {
   const b = yarat("button", "iqtibos-yozish lenta-yozish"); b.type = "button";
   if (typeof avatarEl === "function") b.appendChild(avatarEl(mening, 40, "kichik"));
-  b.append(yarat("span", "", "Qaysi jumla yoqdi? Iqtibos joylang…"), yarat("b", "", "Joylash"));
+  b.append(yarat("span", "", "Qaysi jumla yoqdi?"), yarat("b", "", "Joylash"));
   b.addEventListener("click", () => { lentaFormaniOch = true; location.hash = "#lenta/kitobdoshlar"; });
   return b;
 }

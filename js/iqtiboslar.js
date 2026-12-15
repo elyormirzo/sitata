@@ -79,7 +79,7 @@ function iqtibosJoylashFormasi(m, s) {
   // Yig'ilgan holda — X dagi «Nima yangilik?» qatori kabi: rasm + taklif matni
   const sarlavha = yarat("summary", "iqtibos-yozish");
   if (typeof avatarEl === "function") sarlavha.appendChild(avatarEl(mening, 40, "kichik"));
-  sarlavha.append(yarat("span", "", "Qaysi jumla yoqdi? Iqtibos joylang…"), yarat("b", "", "Joylash"));
+  sarlavha.append(yarat("span", "", "Qaysi jumla yoqdi?"), yarat("b", "", "Joylash"));
   quti.appendChild(sarlavha);
   const ichi = yarat("div", "karta-sozlama");
   // Manba turi: kitob, ko'chadagi yozuv, o'zi yozgan fikr yoki boshqa (film, qo'shiq, sayt…)

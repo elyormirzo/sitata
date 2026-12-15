@@ -939,3 +939,14 @@ html[data-mavzu="tun"] .lenta-varaq .post-amal.yurak.tanlangan { color: #FF4458 
 @media (max-width: 699.98px) { .lenta-varaq { padding-bottom: 72px; } }
 @media (min-width: 1100px) { #lentaSahifa .lenta-plyus { display: none !important; } }   /* kompyuterda yozish qatori yetarli */
 .lenta-varaq .iqtibos-yozish > span:not(.avatar), .lenta-varaq .kunlik-qator > div > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Lenta varag'i — tuzatishlar: yozish qatorida strelka yo'q, telefonda ham oq varaq, pastki havolalar sokin */
+.lenta-varaq .iqtibos-joylash > summary::after { display: none !important; }
+.lenta-varaq .iqtibos-joylash[open] .iqtibos-yozish > b { display: none !important; }
+@media (max-width: 699.98px) {
+  .lenta-varaq { background: var(--qogoz); border-bottom: .5px solid var(--chegara); padding-bottom: 0 !important; }
+  #lentaSahifa { padding-bottom: 72px; }
+}
+.ilova > footer.pastki { border-top: .5px solid var(--chegara) !important; font: 12px/1.9 var(--sans) !important; color: var(--kulrang) !important; text-align: center; }
+.ilova > footer.pastki a { color: var(--kulrang) !important; text-decoration: none !important; }
+.ilova > footer.pastki a:hover { color: var(--qora) !important; }
+@media (min-width: 1400px) { body.ong-ustunli .ilova > footer.pastki { display: none !important; } }
