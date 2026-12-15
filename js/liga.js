@@ -83,7 +83,7 @@ async function ligaChiz() {
     if (i === yuqori && yuqori > 0 && i < n) royxat.appendChild(yarat("li", "liga-chegara kotarilish", "⬆ Ko'tarilish chegarasi"));
     if (quyi && i === n - quyi) royxat.appendChild(yarat("li", "liga-chegara tushish", "⬇ Tushish chegarasi"));
     const li = yarat("li", "reyting-qator" + (r.meniki ? " meniki" : "") + (i < yuqori ? " zona-yuqori" : "") + ((quyi && i >= n - quyi) || (liga > 0 && r.xp === 0) ? " zona-quyi" : ""));
-    li.appendChild(yarat("span", "orin", i < 3 && r.xp > 0 ? ["🥇", "🥈", "🥉"][i] : String(r.orin)));
+    li.appendChild(orinEl(i, r.xp > 0, "orin", r.orin));
     li.appendChild(avatarEl({ ism: r.ism, rasm: rasmlar[r.kod] }, 38, "jadval"));
     const nom = yarat("div", "reyting-nom");
     nom.append(havola(profilIchkiHavola(r), "", r.ism + (r.meniki ? " (siz)" : "")), yarat("small", "", r.taxallus ? "@" + r.taxallus : ""));

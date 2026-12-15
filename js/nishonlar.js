@@ -3,24 +3,24 @@
 // Baza: oqish_jurnali (javonda sahifa belgilanganda yoziladi), oqish_holati(p) — supabase/guruhlar.sql
 
 const NISHONLAR = [
-  { k: "kitob1", belgi: "📗", nom: "Birinchi kitob", olchov: "kitoblar", chegara: 1, tavsif: "1 ta kitobni tugating" },
-  { k: "kitob5", belgi: "📚", nom: "Kitobxon", olchov: "kitoblar", chegara: 5, tavsif: "5 ta kitob o'qing" },
-  { k: "kitob20", belgi: "🐛", nom: "Kitob qurti", olchov: "kitoblar", chegara: 20, tavsif: "20 ta kitob o'qing" },
-  { k: "sahifa100", belgi: "📄", nom: "Yuz sahifa", olchov: "jami_sahifa", chegara: 100, tavsif: "Jami 100 sahifa o'qing" },
-  { k: "sahifa1000", belgi: "📜", nom: "Ming sahifa", olchov: "jami_sahifa", chegara: 1000, tavsif: "Jami 1000 sahifa o'qing" },
-  { k: "sahifa5000", belgi: "🏛", nom: "Kutubxona", olchov: "jami_sahifa", chegara: 5000, tavsif: "Jami 5000 sahifa o'qing" },
-  { k: "seriya3", belgi: "🔥", nom: "Uch kun", olchov: "eng_uzun_seriya", chegara: 3, tavsif: "3 kun ketma-ket o'qing" },
-  { k: "seriya7", belgi: "⚡", nom: "Bir hafta", olchov: "eng_uzun_seriya", chegara: 7, tavsif: "7 kun ketma-ket o'qing" },
-  { k: "seriya30", belgi: "🌋", nom: "Bir oy", olchov: "eng_uzun_seriya", chegara: 30, tavsif: "30 kun ketma-ket o'qing" },
-  { k: "iqtibos1", belgi: "❝", nom: "Birinchi iqtibos", olchov: "iqtiboslar", chegara: 1, tavsif: "Lentaga iqtibos joylang" },
-  { k: "iqtibos25", belgi: "✒️", nom: "Iqtibosshunos", olchov: "iqtiboslar", chegara: 25, tavsif: "25 ta iqtibos joylang" },
-  { k: "yoqtirma50", belgi: "💛", nom: "Sevimli", olchov: "yoqtirmalar", chegara: 50, tavsif: "Iqtiboslaringiz 50 ta yoqtirma olsin" },
-  { k: "dost5", belgi: "👥", nom: "Do'stona", olchov: "kitobdoshlar", chegara: 5, tavsif: "5 ta kitobdosh orttiring" },
-  { k: "guruh1", belgi: "🏫", nom: "Jamoaviy", olchov: "guruhlar", chegara: 1, tavsif: "Sinf yoki guruhga qo'shiling" },
-  { k: "birga1", belgi: "🤝", nom: "Birga o'qidik", olchov: "birga_oqishlar", chegara: 1, tavsif: "Kitobdosh bilan birga kitob tugating" },
-  { k: "topgan10", belgi: "🎯", nom: "Topqir", olchov: "topilgan", chegara: 10, tavsif: "«Kim aytgan?»da 10 marta toping" },
-  { k: "topgan50", belgi: "🧠", nom: "Bilimdon", olchov: "topilgan", chegara: 50, tavsif: "«Kim aytgan?»da 50 marta toping" },
-  { k: "jadid3", belgi: "🖋", nom: "Jadidlar izidan", olchov: "jadid_kitoblar", chegara: 3, tavsif: "Jadid adiblarining 3 ta asarini o'qing" },
+  { k: "kitob1", ik: "kitob", rang: "yashil", belgi: "📗", nom: "Birinchi kitob", olchov: "kitoblar", chegara: 1, tavsif: "1 ta kitobni tugating" },
+  { k: "kitob5", ik: "kitoblar", rang: "zumrad", belgi: "📚", nom: "Kitobxon", olchov: "kitoblar", chegara: 5, tavsif: "5 ta kitob o'qing" },
+  { k: "kitob20", ik: "ochiqKitob", rang: "kok", belgi: "🐛", nom: "Kitob qurti", olchov: "kitoblar", chegara: 20, tavsif: "20 ta kitob o'qing" },
+  { k: "sahifa100", ik: "sahifa", rang: "indigo", belgi: "📄", nom: "Yuz sahifa", olchov: "jami_sahifa", chegara: 100, tavsif: "Jami 100 sahifa o'qing" },
+  { k: "sahifa1000", ik: "royxat", rang: "binafsha", belgi: "📜", nom: "Ming sahifa", olchov: "jami_sahifa", chegara: 1000, tavsif: "Jami 1000 sahifa o'qing" },
+  { k: "sahifa5000", ik: "gumbaz", rang: "jigar", belgi: "🏛", nom: "Kutubxona", olchov: "jami_sahifa", chegara: 5000, tavsif: "Jami 5000 sahifa o'qing" },
+  { k: "seriya3", ik: "olov", rang: "olovrang", belgi: "🔥", nom: "Uch kun", olchov: "eng_uzun_seriya", chegara: 3, tavsif: "3 kun ketma-ket o'qing" },
+  { k: "seriya7", ik: "chaqmoqBelgi", rang: "sariq", belgi: "⚡", nom: "Bir hafta", olchov: "eng_uzun_seriya", chegara: 7, tavsif: "7 kun ketma-ket o'qing" },
+  { k: "seriya30", ik: "vulqon", rang: "qizil", belgi: "🌋", nom: "Bir oy", olchov: "eng_uzun_seriya", chegara: 30, tavsif: "30 kun ketma-ket o'qing" },
+  { k: "iqtibos1", ik: "tirnoq", rang: "terrakota", belgi: "❝", nom: "Birinchi iqtibos", olchov: "iqtiboslar", chegara: 1, tavsif: "Lentaga iqtibos joylang" },
+  { k: "iqtibos25", ik: "peroUch", rang: "terrakota", belgi: "✒️", nom: "Iqtibosshunos", olchov: "iqtiboslar", chegara: 25, tavsif: "25 ta iqtibos joylang" },
+  { k: "yoqtirma50", ik: "yurak", rang: "pushti", belgi: "💛", nom: "Sevimli", olchov: "yoqtirmalar", chegara: 50, tavsif: "Iqtiboslaringiz 50 ta yoqtirma olsin" },
+  { k: "dost5", ik: "odamlar", rang: "kok", belgi: "👥", nom: "Do'stona", olchov: "kitobdoshlar", chegara: 5, tavsif: "5 ta kitobdosh orttiring" },
+  { k: "guruh1", ik: "maktab", rang: "indigo", belgi: "🏫", nom: "Jamoaviy", olchov: "guruhlar", chegara: 1, tavsif: "Sinf yoki guruhga qo'shiling" },
+  { k: "birga1", ik: "odamlar", rang: "zumrad", belgi: "🤝", nom: "Birga o'qidik", olchov: "birga_oqishlar", chegara: 1, tavsif: "Kitobdosh bilan birga kitob tugating" },
+  { k: "topgan10", ik: "nishon", rang: "qizil", belgi: "🎯", nom: "Topqir", olchov: "topilgan", chegara: 10, tavsif: "«Kim aytgan?»da 10 marta toping" },
+  { k: "topgan50", ik: "miya", rang: "binafsha", belgi: "🧠", nom: "Bilimdon", olchov: "topilgan", chegara: 50, tavsif: "«Kim aytgan?»da 50 marta toping" },
+  { k: "jadid3", ik: "qalam", rang: "jigar", belgi: "🖋", nom: "Jadidlar izidan", olchov: "jadid_kitoblar", chegara: 3, tavsif: "Jadid adiblarining 3 ta asarini o'qing" },
 ];
 
 async function oqishHolatiniOl(m, profilId) {
@@ -61,7 +61,8 @@ function seriyaKartasi(m) {
     if (!h) { q.remove(); return; }
     yangiNishonlarniAyt(h);
     const olov = yarat("div", "seriya-olov" + (h.bugun > 0 ? " yondi" : ""));
-    olov.append(yarat("span", "", "🔥"), yarat("b", "", String(h.joriy_seriya)), yarat("small", "", "kun"));
+    const olovB = yarat("span", "seriya-olov-belgi"); olovB.innerHTML = ikonka("olov", 30, 1.8);
+    olov.append(olovB, yarat("b", "", String(h.joriy_seriya)), yarat("small", "", "kun"));
     const ong = yarat("div", "seriya-ong");
     const maqsad = h.maqsad;
     if (maqsad) {
@@ -103,17 +104,18 @@ function nishonlarQismi(m, profil, ozimniki) {
     if (ozimniki) yangiNishonlarniAyt(h);
     const olingan = NISHONLAR.filter((n) => (h[n.olchov] || 0) >= n.chegara);
     const xulosa = yarat("div", "nishon-xulosa");
+    const xq = (ik, rang, matn) => { const x = yarat("span", "nishon-xq"); x.append(plitka(ik, rang, "kichik"), yarat("span", "", matn)); return x; };
     xulosa.append(
-      yarat("span", "", `🏅 ${olingan.length} / ${NISHONLAR.length} nishon`),
-      yarat("span", "", `🔥 ${h.joriy_seriya} kun seriya`),
-      yarat("span", "", `📖 ${h.jami_sahifa} sahifa`));
+      xq("medal", "sariq", `${olingan.length} / ${NISHONLAR.length} nishon`),
+      xq("olov", "olovrang", `${h.joriy_seriya} kun seriya`),
+      xq("ochiqKitob", "kok", `${h.jami_sahifa} sahifa`));
     q.appendChild(xulosa);
     const panjara = yarat("div", "nishon-panjara");
     NISHONLAR.forEach((n) => {
       const qiymat = h[n.olchov] || 0, bor = qiymat >= n.chegara;
       const k = yarat("div", "nishon-k" + (bor ? " olingan" : ""));
       k.title = n.tavsif;
-      k.append(yarat("span", "nishon-belgi", n.belgi), yarat("b", "", n.nom),
+      k.append(nishonBelgisi(n.ik, n.rang, bor), yarat("b", "", n.nom),
         yarat("small", "", bor ? n.tavsif : `${Math.min(qiymat, n.chegara)} / ${n.chegara}`));
       if (!bor) { const bar = yarat("i", "nishon-bar"); bar.style.setProperty("--f", Math.round((qiymat / n.chegara) * 100) + "%"); k.appendChild(bar); }
       panjara.appendChild(k);

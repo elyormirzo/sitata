@@ -123,7 +123,7 @@ async function guruhlarniChiz() {
   if (!top || !top.length) bellashuv.appendChild(yarat("p", "bosh-holat", "Hali bellashuvda guruh yo'q."));
   else top.forEach((g, i) => {
     const li = yarat("li", "reyting-qator" + (meniki.has(g.id) ? " meniki" : ""));
-    li.appendChild(yarat("span", "orin", i < 3 ? ["🥇", "🥈", "🥉"][i] : String(i + 1)));
+    li.appendChild(orinEl(i));
     const nomEl = yarat("div", "reyting-nom");
     nomEl.append(meniki.has(g.id) ? havola("#guruh/" + g.id, "", g.nom) : yarat("b", "", g.nom), yarat("small", "", `${GURUH_TURLARI[g.tur] || ""} · ${g.azolar} a'zo`));
     li.append(nomEl, yarat("b", "reyting-ball", `${g.sahifalar} sah.`));
@@ -289,7 +289,7 @@ async function guruhReytingi(m, g, tana) {
     data.sort((a, b) => b[olchov] - a[olchov] || b.sahifalar - a.sahifalar || a.ism.localeCompare(b.ism)).forEach((r, i) => {
       const li = yarat("li", "reyting-qator" + (r.profil_id === mening.id ? " meniki" : ""));
       const bor = r[olchov] > 0;
-      li.appendChild(yarat("span", "orin", bor && i < 3 ? ["🥇", "🥈", "🥉"][i] : String(i + 1)));
+      li.appendChild(orinEl(i, bor));
       li.appendChild(avatarEl(r, 38, "jadval"));
       const nom = yarat("div", "reyting-nom");
       nom.append(havola(profilIchkiHavola(r), "", r.ism + (r.profil_id === mening.id ? " (siz)" : "")),

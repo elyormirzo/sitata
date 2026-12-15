@@ -126,8 +126,8 @@ let viktorinaTaymeri = null;
 // Bo'lim tablari: bir-biriga yaqin sahifalar bitta bo'lim ostida, tepasida tablar bilan.
 // [menyudagi band, [[manzil, nom], ...]] — manzil joriy yo'lga mos kelsa, shu tablar chiqadi va menyuda shu band belgilanadi.
 const BOLIM_TABLARI = [
-  ["reyting", [["liga", "🏆 Haftalik liga"], ["reyting", "📊 Umumiy"], ["jang/reyting", "⚔️ Duel"]]],
-  ["kitobdoshlar", [["kitobdoshlar", "👥 Kitobdoshlar"], ["birga", "📖 Birga o'qish"]]],   // ularning iqtiboslari — Lenta → «Kitobdoshlar» tabi
+  ["reyting", [["liga", "Haftalik liga"], ["reyting", "Umumiy"], ["jang/reyting", "Duel"]]],
+  ["kitobdoshlar", [["kitobdoshlar", "Kitobdoshlar"], ["birga", "Birga o'qish"]]],   // ularning iqtiboslari — Lenta → «Kitobdoshlar» tabi
   ["profilim", [["profilim", "Profil"], ["profilim/daraja", "Daraja"]]],
 ];
 // Joriy yo'l qaysi bo'lim tablariga tegishli: { band, tablar, faol } yoki null
@@ -158,7 +158,7 @@ function yuqoriAvatarniYangila() {
   if (a.dataset.kalit === kalit) return;
   a.dataset.kalit = kalit; a.innerHTML = "";
   if (mening && typeof avatarEl === "function") a.appendChild(avatarEl(mening, 36, "kichik"));
-  else a.appendChild(yarat("span", "avatar bosh-avatar", "👤"));
+  else { const s = yarat("span", "avatar bosh-avatar"); s.innerHTML = ikonka("odam", 20, 1.9); a.appendChild(s); }
   a.title = mening ? mening.ism + " — profilim" : "Profil ochish";
 }
 
@@ -253,19 +253,19 @@ function boshniChiz() {
   // Bo'limlar
   const enYaxshi = xotiradanOl("sitataViktorina", 0);
   const bolimlar = [
-    ["#viktorina", "Viktorina", enYaxshi ? `Eng yaxshi natijangiz: ${enYaxshi} ball` : "10 savol, vaqtga qarshi", "?"],
-    ["#lenta/hammasi", "Iqtiboslar lentasi", `${barchaIqtiboslar().length} ta iqtibos`, "“"],
-    ["#mualliflar", "Mualliflar", `${Object.keys(MUALLIFLAR).length} ta muallif`, "✒"],
-    ["#javon", "Kitob javonim", "O'qiyapman, o'qidim, yillik maqsad", "📚"],
-    ["#karta", "Karta yaratish", "Story, post yoki kvadrat", "▣"],
-    ["#birga", "Birga o'qiymiz", "Kitobdoshlar bilan bir kitob", "❦"],
-    ["#liga", "Haftalik liga", "Varaqdan Xazinagacha", "🏆"],
-    ["#profilim", "Profilim", mening ? "Daraja, reyting, javon" : "Profil oching", "☺"],
+    ["#viktorina", "Viktorina", enYaxshi ? `Eng yaxshi natijangiz: ${enYaxshi} ball` : "10 savol, vaqtga qarshi", ["chiroq", "sariq"]],
+    ["#lenta/hammasi", "Iqtiboslar lentasi", `${barchaIqtiboslar().length} ta iqtibos`, ["tirnoq", "terrakota"]],
+    ["#mualliflar", "Mualliflar", `${Object.keys(MUALLIFLAR).length} ta muallif`, ["pero", "jigar"]],
+    ["#javon", "Kitob javonim", "O'qiyapman, o'qidim, yillik maqsad", ["kitob", "yashil"]],
+    ["#karta", "Karta yaratish", "Story, post yoki kvadrat", ["rasm", "pushti"]],
+    ["#birga", "Birga o'qiymiz", "Kitobdoshlar bilan bir kitob", ["odamlar", "zumrad"]],
+    ["#liga", "Haftalik liga", "Varaqdan Xazinagacha", ["kubok", "olovrang"]],
+    ["#profilim", "Profilim", mening ? "Daraja, reyting, javon" : "Profil oching", ["odam", "kok"]],
   ];
   const panjara = yarat("div", "bolimlar");
   bolimlar.forEach(([href, nom, izoh, belgi]) => {
     const a = havola(href, "bolim-karta");
-    a.append(yarat("span", "bolim-belgi", belgi), yarat("b", "", nom), yarat("span", "", izoh));
+    a.append(plitka(belgi[0], belgi[1], "bolim-belgi"), yarat("b", "", nom), yarat("span", "", izoh));
     panjara.appendChild(a);
   });
   s.appendChild(panjara);
@@ -574,7 +574,7 @@ function viktorinaBoshi() {
   const savollar = Math.min(VIKTORINA_SAVOLLARI, ochiqIqtiboslar().length);
   const enYaxshi = xotiradanOl("sitataViktorina", 0);
   const iq = yarat("button", "adabiyot-karta vik-asosiy"); iq.type = "button";
-  iq.append(yarat("span", "adabiyot-belgi", "❝"), yarat("b", "", t("Kim aytgan?")),
+  iq.append(plitka("tirnoq", "terrakota", "adabiyot-belgi katta"), yarat("b", "", t("Kim aytgan?")),
     yarat("small", "", t("Iqtibos chiqadi — muallifini toping. Har savolga {s} soniya.", { s: VIKTORINA_SONIYA })),
     yarat("span", "adabiyot-son", enYaxshi ? t("Eng yaxshi natijangiz: {n} ball", { n: enYaxshi }) : t("{n} ta savol", { n: savollar })));
   iq.addEventListener("click", viktorinaniBoshla);
@@ -996,11 +996,13 @@ async function reytingniChiz() {
   holatMatni.textContent = qatorlar.length ? "" : "Hali hech kim yo'q — birinchi bo'ling!";
   qatorlar.forEach((r, i) => {
     const li = yarat("li", "reyting-qator" + (mening && r.kod === mening.kod ? " meniki" : ""));
-    li.appendChild(yarat("span", "orin", i < 3 ? ["🥇", "🥈", "🥉"][i] : String(i + 1)));
+    li.appendChild(orinEl(i));
     const nom = yarat("div", "reyting-nom");
-    nom.append(havola(profilIchkiHavola(r), "", r.ism), yarat("small", "", (r.taxallus ? "@" + r.taxallus + " · " : "") + tur.izoh(r)));
-    li.appendChild(avatarEl({ ism: r.ism, rasm: rasmlar[r.kod] }, 38, "jadval"));
-    if (tur.nishon) li.appendChild(nishonEl(darajaIndeksi(r.ball), 30));
+    const izoh = yarat("small", "");
+    if (tur.nishon) izoh.appendChild(darajaChip(darajaIndeksi(r.ball)));
+    izoh.appendChild(document.createTextNode((r.taxallus ? "@" + r.taxallus + " · " : "") + tur.izoh(r)));
+    nom.append(havola(profilIchkiHavola(r), "", r.ism), izoh);
+    li.appendChild(avatarEl({ ism: r.ism, rasm: rasmlar[r.kod] }, 40, "jadval"));
     li.append(nom, yarat("b", "reyting-ball", tur.asosiy(r)));
     royxat.appendChild(li);
   });

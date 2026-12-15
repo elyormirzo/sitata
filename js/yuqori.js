@@ -16,16 +16,16 @@ const ochiqKalit = (k, q) => { try { return localStorage.getItem(k) || q; } catc
 const yozKalit = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
 // WMO ob-havo kodlari → belgi va tavsif
-function obHavoTuri(kod, kunduz) {
-  if (kod === 0) return [kunduz ? "☀️" : "🌙", "Ochiq osmon"];
-  if (kod <= 2) return [kunduz ? "⛅" : "☁️", "Qisman bulutli"];
-  if (kod === 3) return ["☁️", "Bulutli"];
-  if (kod === 45 || kod === 48) return ["🌫️", "Tuman"];
-  if (kod >= 51 && kod <= 57) return ["🌦️", "Mayda yomg'ir"];
-  if ((kod >= 61 && kod <= 67) || (kod >= 80 && kod <= 82)) return ["🌧️", "Yomg'ir"];
-  if ((kod >= 71 && kod <= 77) || kod === 85 || kod === 86) return ["🌨️", "Qor"];
-  if (kod >= 95) return ["⛈️", "Momaqaldiroq"];
-  return ["🌡️", ""];
+function obHavoTuri(kod, kunduz) {   // [belgi (js/belgilar.js), tavsif, rang sinfi]
+  if (kod === 0) return kunduz ? ["quyosh", "Ochiq osmon", "oh-quyosh"] : ["oy", "Ochiq osmon", "oh-oy"];
+  if (kod <= 2) return kunduz ? ["quyosh-bulut", "Qisman bulutli", "oh-quyosh"] : ["oy-bulut", "Qisman bulutli", "oh-oy"];
+  if (kod === 3) return ["bulut", "Bulutli", "oh-bulut"];
+  if (kod === 45 || kod === 48) return ["tuman", "Tuman", "oh-bulut"];
+  if (kod >= 51 && kod <= 57) return ["yomgir", "Mayda yomg'ir", "oh-yomgir"];
+  if ((kod >= 61 && kod <= 67) || (kod >= 80 && kod <= 82)) return ["yomgir", "Yomg'ir", "oh-yomgir"];
+  if ((kod >= 71 && kod <= 77) || kod === 85 || kod === 86) return ["qor", "Qor", "oh-qor"];
+  if (kod >= 95) return ["chaqmoq", "Momaqaldiroq", "oh-chaqmoq"];
+  return ["termometr", "", "oh-bulut"];
 }
 
 async function obHavoOl(sh) {
@@ -66,8 +66,8 @@ function obHavoTugmasi() {
   const quti = yarat("div", "ob-havo-quti");
   const b = yarat("button", "ob-havo"); b.type = "button";
   b.setAttribute("aria-label", "Ob-havo");
-  const belgi = yarat("span", "ob-havo-belgi", "🌡️"), daraja = yarat("span", "ob-havo-daraja", "—"), shahar = yarat("span", "ob-havo-shahar");
-  b.append(belgi, daraja, shahar);
+  const belgiQ = yarat("span", "ob-havo-belgi oh-bulut"), daraja = yarat("span", "ob-havo-daraja", "—"), shahar = yarat("span", "ob-havo-shahar");
+  belgiQ.innerHTML = ikonka("termometr", 20); b.append(belgiQ, daraja, shahar);
   quti.appendChild(b);
   const tanlangan = () => SHAHARLAR.find((s) => s[0] === ochiqKalit("sitataShahar", "Toshkent")) || SHAHARLAR[0];
   const yukla = async () => {
@@ -75,8 +75,8 @@ function obHavoTugmasi() {
     shahar.textContent = shaharNomi(sh);
     try {
       const d = await obHavoOl(sh);
-      const [bl, tavsif] = obHavoTuri(d.kod, d.kunduz);
-      belgi.textContent = bl; daraja.textContent = (d.t > 0 ? "+" : "") + d.t + "°C";
+      const [bl, tavsif, rang] = obHavoTuri(d.kod, d.kunduz);
+      belgiQ.innerHTML = ikonka(bl, 21); belgiQ.className = "ob-havo-belgi " + rang; daraja.textContent = (d.t > 0 ? "+" : "") + d.t + "°C";
       b.title = shaharNomi(sh) + ": " + (tavsif ? t(tavsif) + ", " : "") + d.t + "°C";
       quti.classList.remove("yashirin");
     } catch (e) {
@@ -96,18 +96,19 @@ function obHavoTugmasi() {
   return quti;
 }
 
-const GLOBUS = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg>';
 const OY = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
 const QUYOSH = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
 
 function tilTugmasi() {
   const quti = yarat("div", "yuqori-til");
-  const b = yarat("button", "yuqori-belgi"); b.type = "button"; b.innerHTML = GLOBUS;
-  b.setAttribute("aria-label", "Til"); b.title = TILLAR[TIL];
+  const b = yarat("button", "til-tugma"); b.type = "button";
+  b.innerHTML = bayroq(TIL, 22) + `<span class="til-kod" translate="no">${TIL.toUpperCase()}</span><svg class="til-strelka" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  b.setAttribute("aria-label", "Til: " + TILLAR[TIL]); b.title = TILLAR[TIL];
   quti.appendChild(b);
   ochiluvchi(b, (ro) => {
     Object.entries(TILLAR).forEach(([k, nom]) => {
-      const x = yarat("button", "yuqori-och-qator" + (k === TIL ? " faol" : ""), nom); x.type = "button"; x.lang = k; x.setAttribute("role", "menuitem");
+      const x = yarat("button", "yuqori-och-qator til-qator" + (k === TIL ? " faol" : "")); x.type = "button"; x.lang = k; x.setAttribute("role", "menuitem");
+      x.innerHTML = bayroq(k, 24) + `<span>${nom}</span>` + (k === TIL ? ikonka("belgi", 18, 2.2) : "");
       x.setAttribute("translate", "no");
       x.addEventListener("click", () => { if (k !== TIL) tilniAlmashtir(k); });
       ro.appendChild(x);

@@ -391,7 +391,7 @@ function adabiyotKataklari(panjara) {
     const b = yarat("button", "adabiyot-karta"); b.type = "button";
     const rekord = xotiradanOl("sitataAdabiyot_" + k, null);
     const son = mv.yarat ? mv.yarat().length : mv.aralash ? mv.juftlar.length : mv.savollar.length;
-    b.append(yarat("span", "adabiyot-belgi", mv.belgi), yarat("b", "", mv.nom), yarat("small", "", mv.izoh),
+    b.append(emojiPlitka(mv.belgi, "adabiyot-belgi"), yarat("b", "", mv.nom), yarat("small", "", mv.izoh),
       yarat("span", "adabiyot-son", rekord !== null ? `Eng yaxshi: ${rekord} / ${Math.min(son, ADABIYOT_SAVOLLARI)}` : `${Math.min(son, ADABIYOT_SAVOLLARI)} ta savol`));
     b.addEventListener("click", () => adabiyotniBoshla(k));
     panjara.appendChild(b);

@@ -1,22 +1,12 @@
 // ===== YON PANEL: har sahifada chetda qotib turadi =====
-// 🎧 tinglash · ✦ tasodifiy iqtibos · 👍/👎 sahifa bahosi · 💬 fikr · ✈ Telegram'da yuborish · ulashish · 🔖 saqlash
-// Kompyuterda — kontent ustunining chap yonida; telefonda — ekranning chap chetida (kontent biroz o'ngga suriladi).
-// Baza: sahifa_baholari, fikrlar — supabase/panel.sql. Saqlanganlar — shu brauzerda (localStorage).
+// Tinglash (mini-pleyer: pauza, oldinga/orqaga, tezlik) · tasodifiy iqtibos · foydali/yoqmadi · fikr ·
+// Telegram · ulashish · saqlash (soni ko'rinadi) · «Ko'proq»: matn o'lchami, havola, chop etish, saqlanganlar · yuqoriga.
+// Kompyuterda — kontent ustunining chap yonida; telefonda — ekranning chap chetida yig'ilgan til.
+// Baza: sahifa_baholari, fikrlar — supabase/panel.sql. Saqlanganlar va matn o'lchami — shu brauzerda (localStorage).
 
-const PANEL_IKON = (d, extra = "") =>
-  `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra}>${d}</svg>`;
-const PIKON = {
-  tingla: PANEL_IKON('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>'),
-  toxta: PANEL_IKON('<rect x="7" y="6" width="3.5" height="12" rx="1"/><rect x="13.5" y="6" width="3.5" height="12" rx="1"/>'),
-  uchqun: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M10 3.5l1.6 4.6 4.6 1.6-4.6 1.6L10 15.9l-1.6-4.6-4.6-1.6 4.6-1.6z"/><path d="M17.5 13l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></svg>',
-  yoqdi: PANEL_IKON('<path d="M7 10v10H4V10zM7 10l4-7c1.4 0 2.3 1.2 2 2.6L12.4 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/>'),
-  yoqmadi: PANEL_IKON('<path d="M17 14V4h3v10zM17 14l-4 7c-1.4 0-2.3-1.2-2-2.6l.6-3.4H5a2 2 0 0 1-2-2.3l1.2-7A2 2 0 0 1 6.2 4H17"/>'),
-  fikr: PANEL_IKON('<path d="M4 5h16v11H9l-5 4z"/>'),
-  telegram: '<svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M21.4 3.6 2.9 10.8c-1.2.5-1.2 1.2 0 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.6-1.5z"/></svg>',
-  ulash: PANEL_IKON('<circle cx="18" cy="5" r="2.3"/><circle cx="6" cy="12" r="2.3"/><circle cx="18" cy="19" r="2.3"/><path d="m8 11 8-5M8 13l8 5"/>'),
-  saqla: PANEL_IKON('<path d="M6 3h12v18l-6-4.5L6 21z"/>'),
-  saqlandi: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
-};
+const PIKON = {};
+["quloqchin", "pauza", "ijro", "toxtat", "oldinga", "orqaga", "uchqun", "yoqdi", "yoqmadi", "gap", "tgSamolyot", "ulash", "xatcho", "xatchoT",
+  "nuqtalar", "matnOlcham", "yuqoriga", "havola", "chop", "yopish", "karta", "pero"].forEach((k) => { PIKON[k] = ikonka(k, 20, 1.8); });
 
 // Joriy sahifa kaliti: #lenta, #muallif/alisher-navoiy, ...
 const panelYoli = () => (location.hash.split("?")[0] || "#lenta").slice(0, 120);
@@ -36,7 +26,7 @@ function panelOynasi(sarlavha) {
   const quti = yarat("div", "panel-oyna-quti");
   const bosh = yarat("div", "panel-oyna-bosh");
   bosh.appendChild(yarat("b", "", sarlavha));
-  const yop = yarat("button", "panel-oyna-yop", "✕"); yop.type = "button"; yop.setAttribute("aria-label", "Yopish");
+  const yop = yarat("button", "panel-oyna-yop"); yop.innerHTML = ikonka("yopish", 18, 2); yop.type = "button"; yop.setAttribute("aria-label", "Yopish");
   bosh.appendChild(yop);
   const ichi = yarat("div", "panel-oyna-ichi");
   quti.append(bosh, ichi); fon.appendChild(quti);
@@ -55,7 +45,7 @@ function panelOynasi(sarlavha) {
 function tasodifiyIqtibos() {
   const r = typeof ochiqIqtiboslar === "function" ? ochiqIqtiboslar() : IQTIBOSLAR;
   if (!r.length) return;
-  const { ichi } = panelOynasi("✦ Tasodifiy iqtibos");
+  const { ichi, ket } = panelOynasi(t("Tasodifiy iqtibos"));
   let oldingi = null;
   const chiz = () => {
     let iq; do { iq = r[Math.floor(Math.random() * r.length)]; } while (r.length > 1 && iq === oldingi);
@@ -64,18 +54,26 @@ function tasodifiyIqtibos() {
     ichi.appendChild(yarat("blockquote", "panel-iqtibos", "«" + iqtibosMatni(iq) + "»"));
     const kim = yarat("p", "panel-muallif");
     kim.appendChild(havola("#muallif/" + muallifSlug(iq.muallif), "", "— " + muallifNomi(iq.muallif)));
-    const asar = asarNomi(iq); if (asar) kim.appendChild(yarat("span", "", ", «" + asar + "»"));
+    const asar = asarNomi(iq); if (asar) kim.appendChild(yarat("span", "", ", " + (/^[«"“]/.test(asar) ? asar : "«" + asar + "»")));
     ichi.appendChild(kim);
-    const tug = yarat("div", "panel-oyna-tugmalar");
-    const yana = yarat("button", "asosiy", "Yana bittasi ✦"); yana.type = "button"; yana.addEventListener("click", chiz);
-    const nusxa = yarat("button", "ikkilamchi", "Nusxa olish"); nusxa.type = "button";
-    nusxa.addEventListener("click", async () => {
-      const ok = await nusxaOl("«" + iqtibosMatni(iq) + "» — " + muallifNomi(iq.muallif) + "\nsitata.uz");
-      nusxa.textContent = ok ? "Nusxa olindi ✓" : "Nusxa olib bo'lmadi";
-    });
-    tug.append(yana, nusxa);
-    ichi.appendChild(tug);
+    const matn = "«" + iqtibosMatni(iq) + "» — " + muallifNomi(iq.muallif);
+    const amallar = yarat("div", "panel-iq-amallar");
+    const amal = (ik, nom, fn) => { const b = yarat("button", "panel-iq-amal"); b.type = "button"; b.innerHTML = ikonka(ik, 18, 1.9) + `<span>${t(nom)}</span>`; b.addEventListener("click", () => fn(b)); return b; };
+    amallar.append(
+      amal("havola", "Nusxa", async (b) => { const ok = await nusxaOl(matn + "\nsitata.uz"); b.querySelector("span").textContent = t(ok ? "Nusxalandi ✓" : "Nusxa olinmadi"); }),
+      amal("tgSamolyot", "Telegram", () => window.open("https://t.me/share/url?url=" + encodeURIComponent(SAYT_MANZILI || location.origin) + "&text=" + encodeURIComponent(matn), "_blank", "noopener")),
+      amal("karta", "Karta", () => { ket(); location.hash = "#karta/" + iqKalit(iq); }),
+      amal("pero", "Muallif", () => { ket(); location.hash = "#muallif/" + muallifSlug(iq.muallif); }));
+    ichi.appendChild(amallar);
+    const yana = yarat("button", "asosiy panel-yana"); yana.type = "button";
+    yana.innerHTML = ikonka("uchqun", 18) + `<span>${t("Yana bittasi")}</span>`;
+    yana.addEventListener("click", chiz);
+    ichi.appendChild(yana);
+    ichi.appendChild(yarat("p", "panel-maslahat", t("Maslahat: probel yoki → tugmasi — keyingi iqtibos")));
   };
+  const klav = (e) => { if (!document.body.contains(ichi)) { document.removeEventListener("keydown", klav); return; }
+    if ((e.key === " " || e.key === "ArrowRight") && !/input|textarea/i.test(e.target.tagName)) { e.preventDefault(); chiz(); } };
+  document.addEventListener("keydown", klav);
   chiz();
 }
 
@@ -89,32 +87,81 @@ function sahifaMatni() {
   nusxa.querySelectorAll(".yashirin, nav, .yuqori, .menyu, button, input, textarea, select, script, style, svg, .lenta-plyus, [aria-hidden=true]").forEach((e) => e.remove());
   return (nusxa.innerText || nusxa.textContent || "").replace(/\s+/g, " ").trim().slice(0, 6000);
 }
-function tinglash(tugma) {
+// Gaplar navbat bilan o'qiladi — shunda pauza, oldinga/orqaga va tezlikni o'zgartirish mumkin
+const OVOZ = { bolaklar: [], i: 0, tezlik: 1, pauza: false, tugma: null, pleyer: null };
+function ovozTezligi() { try { return parseFloat(localStorage.getItem("sitataOvozTezligi")) || 1; } catch (e) { return 1; } }
+function ovozIjro() {
   const ss = window.speechSynthesis;
-  if (ss.speaking || ss.pending) { ss.cancel(); return; }
-  const matn = sahifaMatni();
-  if (!matn) return;
+  ss.cancel();
+  if (OVOZ.i >= OVOZ.bolaklar.length) { ovozTugat(); return; }
   const lang = { uz: "uz-UZ", ru: "ru-RU", en: "en-US" }[TIL] || "uz-UZ";
-  // Uzun matnni gaplarga bo'lib o'qiymiz (ba'zi brauzerlar uzun matnni yarmida to'xtatadi)
-  const bolaklar = matn.match(/[^.!?…]+[.!?…]*/g) || [matn];
   const ovozlar = ss.getVoices();
   const ovoz = ovozlar.find((v) => v.lang && v.lang.toLowerCase().startsWith(TIL)) || (TIL === "uz" ? ovozlar.find((v) => /^tr/i.test(v.lang)) : null);
+  const u = new SpeechSynthesisUtterance(OVOZ.bolaklar[OVOZ.i]);
+  u.lang = ovoz ? ovoz.lang : lang; if (ovoz) u.voice = ovoz; u.rate = OVOZ.tezlik;
+  const shu = OVOZ.i;
+  u.onend = () => { if (OVOZ.pauza || shu !== OVOZ.i || !OVOZ.bolaklar.length) return; OVOZ.i++; ovozIjro(); };
+  ss.speak(u); OVOZ.pauza = false; pleyerniChiz();
+}
+function tinglash(tugma) {
+  if (OVOZ.bolaklar.length) { ovozTugat(); return; }
+  const matn = sahifaMatni();
+  if (!matn) return;
+  const ovozlar = window.speechSynthesis.getVoices();
   if (TIL === "uz" && !ovozlar.some((v) => /^uz/i.test(v.lang))) qisqaXabar(t("Qurilmangizda o'zbekcha ovoz yo'q — matn boshqa ovozda o'qiladi."));
-  bolaklar.forEach((b, i) => {
-    const u = new SpeechSynthesisUtterance(b.trim());
-    u.lang = ovoz ? ovoz.lang : lang; if (ovoz) u.voice = ovoz; u.rate = 1;
-    if (i === bolaklar.length - 1) u.onend = () => panelOvozHolati(tugma);
-    ss.speak(u);
+  OVOZ.bolaklar = (matn.match(/[^.!?…]+[.!?…]*/g) || [matn]).map((b) => b.trim()).filter((b) => b.length > 1);
+  OVOZ.i = 0; OVOZ.tezlik = ovozTezligi(); OVOZ.tugma = tugma;
+  pleyerniQur(); ovozIjro();
+}
+function ovozTugat() {
+  OVOZ.bolaklar = []; OVOZ.i = 0; OVOZ.pauza = false;
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  if (OVOZ.pleyer) { OVOZ.pleyer.remove(); OVOZ.pleyer = null; } document.body.classList.remove("ovoz-faol");
+  if (OVOZ.tugma) panelOvozHolati(OVOZ.tugma);
+}
+function pleyerniQur() {
+  if (OVOZ.pleyer) return;
+  const p = yarat("div", "ovoz-pleyer"); p.setAttribute("role", "region"); p.setAttribute("aria-label", t("Sahifani tinglash"));
+  const tb = (ik, nom, fn, sinf) => { const b = yarat("button", "ovoz-tugma" + (sinf ? " " + sinf : "")); b.type = "button"; b.innerHTML = PIKON[ik]; b.setAttribute("aria-label", t(nom)); b.title = t(nom); b.addEventListener("click", fn); return b; };
+  const holat = yarat("div", "ovoz-holat");
+  holat.append(yarat("b", "", t("Tinglanmoqda")), yarat("small", "ovoz-son", ""));
+  const chiziq = yarat("div", "ovoz-chiziq"); chiziq.appendChild(yarat("i"));
+  holat.appendChild(chiziq);
+  const orqa = tb("orqaga", "Oldingi gap", () => { OVOZ.i = Math.max(0, OVOZ.i - 1); ovozIjro(); });
+  const ijro = tb("pauza", "Pauza", () => {
+    const ss = window.speechSynthesis;
+    if (OVOZ.pauza) ovozIjro();                       // davom (shu gapdan qayta — pause/resume ba'zi brauzerlarda ishonchsiz)
+    else { OVOZ.pauza = true; ss.cancel(); pleyerniChiz(); }
+  }, "ovoz-ijro");
+  const old = tb("oldinga", "Keyingi gap", () => { OVOZ.i = Math.min(OVOZ.bolaklar.length, OVOZ.i + 1); ovozIjro(); });
+  const tez = yarat("button", "ovoz-tezlik"); tez.type = "button"; tez.setAttribute("aria-label", t("Tezlik"));
+  tez.addEventListener("click", () => {
+    const qator = [1, 1.25, 1.5, 0.75]; OVOZ.tezlik = qator[(qator.indexOf(OVOZ.tezlik) + 1) % qator.length];
+    try { localStorage.setItem("sitataOvozTezligi", OVOZ.tezlik); } catch (e) {}
+    if (!OVOZ.pauza) ovozIjro(); else pleyerniChiz();
   });
-  panelOvozHolati(tugma);
+  const yop = tb("yopish", "To'xtatish", ovozTugat, "ovoz-yop");
+  p.append(holat, orqa, ijro, old, tez, yop);
+  document.body.appendChild(p); OVOZ.pleyer = p; document.body.classList.add("ovoz-faol");
+  requestAnimationFrame(() => p.classList.add("korin"));
+}
+function pleyerniChiz() {
+  const p = OVOZ.pleyer; if (!p) return;
+  const n = OVOZ.bolaklar.length, i = Math.min(OVOZ.i + 1, n);
+  p.querySelector(".ovoz-son").textContent = `${i} / ${n}`;
+  p.querySelector(".ovoz-chiziq i").style.width = (n ? (i / n) * 100 : 0) + "%";
+  p.querySelector(".ovoz-holat b").textContent = t(OVOZ.pauza ? "To'xtatildi" : "Tinglanmoqda");
+  const ijro = p.querySelector(".ovoz-ijro"); ijro.innerHTML = OVOZ.pauza ? PIKON.ijro : PIKON.pauza;
+  ijro.setAttribute("aria-label", t(OVOZ.pauza ? "Davom etish" : "Pauza"));
+  p.querySelector(".ovoz-tezlik").textContent = String(OVOZ.tezlik).replace(".", ",") + "×";
+  if (OVOZ.tugma) panelOvozHolati(OVOZ.tugma);
 }
 function panelOvozHolati(tugma) {
-  const ss = window.speechSynthesis;
-  const gapiryapti = !!ss && (ss.speaking || ss.pending);
-  tugma.innerHTML = gapiryapti ? PIKON.toxta : PIKON.tingla;
-  tugma.classList.toggle("faol", gapiryapti);
-  tugma.setAttribute("aria-label", gapiryapti ? "To'xtatish" : "Sahifani tinglash");
-  tugma.title = tugma.getAttribute("aria-label");
+  const faol = OVOZ.bolaklar.length > 0;
+  tugma.innerHTML = faol ? PIKON.toxtat : PIKON.quloqchin;
+  tugma.classList.toggle("faol", faol);
+  const nom = t(faol ? "To'xtatish" : "Sahifani tinglash");
+  tugma.setAttribute("aria-label", nom); tugma.dataset.nom = nom;
 }
 
 // ---------- 👍/👎 Sahifa bahosi ----------
@@ -147,7 +194,8 @@ async function bahoBer(qiymat, yoqdi, yoqmadi) {
       : await m.from("sahifa_baholari").upsert({ profil_id: mening.id, yol, baho: panelBaho, vaqt: new Date().toISOString() }, { onConflict: "profil_id,yol" });
     if (error) throw error;
     if (panelBaho === 1) qisqaXabar(t("Rahmat! Sahifa sizga yoqqani saqlandi."));
-    if (panelBaho === -1) qisqaXabar(t("Rahmat! Nima yoqmaganini 💬 orqali yozib qoldiring."));
+    if (panelBaho === -1) qisqaXabar(t("Rahmat! Nima yoqmaganini «Fikr yozish» orqali yozib qoldiring."));
+    if (panelBaho === -1) setTimeout(fikrOynasi, 600);
   } catch (e) {
     panelBaho = eski; bahoniChiz(yoqdi, yoqmadi);
     qisqaXabar(t("Saqlab bo'lmadi — qayta urinib ko'ring."));
@@ -159,7 +207,7 @@ function fikrOynasi() {
   if (!BAZA_YOQIQ) return;
   if (!mening) { qisqaXabar(t("Fikr yozish uchun avval profil oching.")); return; }
   const yol = panelYoli();
-  const { ichi, ket } = panelOynasi("💬 Fikringiz");
+  const { ichi, ket } = panelOynasi(t("Fikringiz"));
   ichi.appendChild(yarat("p", "kichik-matn", "Shu sahifa haqida fikr, taklif yoki xato haqida yozing — sayt jamoasi o'qiydi."));
   const ta = yarat("textarea", "panel-fikr"); ta.maxLength = 1000; ta.rows = 5; ta.placeholder = "Fikringizni yozing…";
   const x = yarat("p", "kichik-matn");
@@ -201,8 +249,9 @@ function telegramdaYubor() {
 function saqlanganmi() { const y = panelYoli(); return saqlanganlar().some((s) => s.yol === y); }
 function saqlashniChiz(b) {
   const bor = saqlanganmi();
-  b.innerHTML = bor ? PIKON.saqlandi : PIKON.saqla;
+  b.innerHTML = (bor ? PIKON.xatchoT : PIKON.xatcho) + (saqlanganlar().length ? `<i class="panel-son">${saqlanganlar().length}</i>` : "");
   b.classList.toggle("tanlangan", bor); b.setAttribute("aria-pressed", String(bor));
+  b.dataset.nom = t(bor ? "Saqlangan — olib tashlash" : "Saqlash");
 }
 function sahifaniSaqla(b) {
   const y = panelYoli();
@@ -221,16 +270,16 @@ function sahifaniSaqla(b) {
   setTimeout(() => { x.classList.remove("korin"); setTimeout(() => x.remove(), 400); }, 4200);
 }
 function saqlanganlarOynasi() {
-  const { ichi } = panelOynasi("🔖 Saqlanganlar");
+  const { ichi } = panelOynasi(t("Saqlanganlar"));
   const chiz = () => {
     ichi.innerHTML = "";
     const r = saqlanganlar();
-    if (!r.length) { ichi.appendChild(yarat("p", "kichik-matn", "Hali hech narsa saqlanmagan. Istalgan sahifada 🔖 belgisini bosing.")); return; }
+    if (!r.length) { ichi.appendChild(yarat("p", "kichik-matn", "Hali hech narsa saqlanmagan. Istalgan sahifada panelning «Saqlash» tugmasini bosing.")); return; }
     const ul = yarat("ul", "panel-royxat");
     r.forEach((s) => {
       const li = yarat("li");
       li.appendChild(havola(s.yol, "", (s.nom || s.yol).replace(/\s*—\s*sitata\.uz$/, "")));
-      const o = yarat("button", "matn-tugma", "✕"); o.type = "button"; o.setAttribute("aria-label", "O'chirish");
+      const o = yarat("button", "matn-tugma"); o.innerHTML = ikonka("yopish", 16, 2); o.type = "button"; o.setAttribute("aria-label", "O'chirish");
       o.addEventListener("click", () => { saqlanganlarniYoz(saqlanganlar().filter((z) => z.yol !== s.yol)); chiz(); panelniYangila(); });
       li.appendChild(o); ul.appendChild(li);
     });
@@ -243,20 +292,68 @@ function saqlanganlarOynasi() {
 let panelYangila = () => {};
 function panelniYangila() { panelYangila(); }
 
+// ---------- Matn o'lchami (shu brauzerda) ----------
+const MATN_OLCHAMLARI = [0.9, 1, 1.1, 1.2];
+function matnOlchami() { try { const v = parseFloat(localStorage.getItem("sitataMatnOlcham")); return MATN_OLCHAMLARI.includes(v) ? v : 1; } catch (e) { return 1; } }
+function matnOlchaminiQoy(v) {
+  document.documentElement.style.setProperty("--matn-olcham", v);
+  document.documentElement.classList.toggle("matn-olchamli", v !== 1);
+  try { localStorage.setItem("sitataMatnOlcham", v); } catch (e) {}
+}
+
+// ---------- «Ko'proq» — panel yonida ochiladigan kichik menyu ----------
+function koproqMenyusi(tugma) {
+  const eski = document.querySelector(".panel-koproq");
+  if (eski) { eski.remove(); tugma.setAttribute("aria-expanded", "false"); return; }
+  const m = yarat("div", "panel-koproq"); m.setAttribute("role", "menu");
+  const qator = (ik, nom, fn, qoshimcha) => {
+    const b = yarat("button", "panel-koproq-qator"); b.type = "button"; b.setAttribute("role", "menuitem");
+    b.innerHTML = ikonka(ik, 19, 1.8) + `<span>${t(nom)}</span>` + (qoshimcha || "");
+    b.addEventListener("click", () => { yop(); fn(); }); return b;
+  };
+  // Matn o'lchami: A− · 100% · A+
+  const olcham = yarat("div", "panel-olcham");
+  const yozuv = yarat("span", "panel-olcham-qiymat");
+  const chiz = () => { const v = matnOlchami(); yozuv.textContent = Math.round(v * 100) + "%"; kam.disabled = v <= MATN_OLCHAMLARI[0]; kop.disabled = v >= MATN_OLCHAMLARI[MATN_OLCHAMLARI.length - 1]; };
+  const qadam = (d) => { const k = MATN_OLCHAMLARI.indexOf(matnOlchami()); matnOlchaminiQoy(MATN_OLCHAMLARI[Math.max(0, Math.min(MATN_OLCHAMLARI.length - 1, k + d))]); chiz(); };
+  const kam = yarat("button", "panel-olcham-t kichik-a", "A"); kam.type = "button"; kam.setAttribute("aria-label", t("Matnni kichraytirish")); kam.addEventListener("click", () => qadam(-1));
+  const kop = yarat("button", "panel-olcham-t katta-a", "A"); kop.type = "button"; kop.setAttribute("aria-label", t("Matnni kattalashtirish")); kop.addEventListener("click", () => qadam(1));
+  const sar = yarat("div", "panel-olcham-sar"); sar.innerHTML = ikonka("matnOlcham", 19, 1.8) + `<span>${t("Matn o'lchami")}</span>`;
+  olcham.append(sar, kam, yozuv, kop); chiz();
+  const soni = saqlanganlar().length;
+  m.append(olcham, yarat("hr"),
+    qator("xatchoT", "Saqlanganlar", saqlanganlarOynasi, soni ? `<i class="panel-koproq-son">${soni}</i>` : ""),
+    qator("havola", "Havolani nusxalash", async () => { const ok = await nusxaOl(panelHavola()); qisqaXabar(t(ok ? "Havola nusxalandi." : "Nusxa olinmadi")); }),
+    qator("uchqun", "Tasodifiy iqtibos", tasodifiyIqtibos),
+    qator("chop", "Chop etish", () => window.print()));
+  document.body.appendChild(m);
+  const r = tugma.getBoundingClientRect(), mr = m.getBoundingClientRect();
+  m.style.left = Math.min(window.innerWidth - mr.width - 8, r.right + 10) + "px";
+  m.style.top = Math.max(8, Math.min(window.innerHeight - mr.height - 8, r.top + r.height / 2 - mr.height / 2)) + "px";
+  tugma.setAttribute("aria-expanded", "true");
+  const tashqi = (e) => { if (!m.contains(e.target) && e.target !== tugma && !tugma.contains(e.target)) yop(); };
+  const esc = (e) => { if (e.key === "Escape") yop(); };
+  function yop() { m.remove(); tugma.setAttribute("aria-expanded", "false"); document.removeEventListener("click", tashqi, true); document.removeEventListener("keydown", esc); window.removeEventListener("hashchange", yop); }
+  setTimeout(() => { document.addEventListener("click", tashqi, true); document.addEventListener("keydown", esc); window.addEventListener("hashchange", yop); }, 0);
+  const birinchi = m.querySelector("button"); if (birinchi) birinchi.focus();
+}
+
 function yonPanel() {
-  const p = yarat("aside", "yon-panel"); p.setAttribute("aria-label", "Sahifa amallari");
+  const p = yarat("aside", "yon-panel"); p.setAttribute("aria-label", t("Sahifa amallari"));
   const tugma = (ikon, nom, sinf) => {
     const b = yarat("button", "yon-panel-tugma" + (sinf ? " " + sinf : "")); b.type = "button"; b.dataset.amal = sinf || nom;
-    b.innerHTML = ikon; b.setAttribute("aria-label", nom); b.title = nom; return b;
+    b.innerHTML = ikon; b.setAttribute("aria-label", t(nom)); b.dataset.nom = t(nom); return b;
   };
-  const tingla = "speechSynthesis" in window ? tugma(PIKON.tingla, "Sahifani tinglash", "tingla") : null;
+  const tingla = "speechSynthesis" in window ? tugma(PIKON.quloqchin, "Sahifani tinglash", "tingla") : null;
   const uchqun = tugma(PIKON.uchqun, "Tasodifiy iqtibos", "uchqun");
   const yoqdi = tugma(PIKON.yoqdi, "Foydali sahifa", "yoqdi");
   const yoqmadi = tugma(PIKON.yoqmadi, "Yoqmadi", "yoqmadi");
-  const fikr = tugma(PIKON.fikr, "Fikr yozish", "fikr");
-  const tg = tugma(PIKON.telegram, "Telegram'da yuborish", "telegram");
+  const fikr = tugma(PIKON.gap, "Fikr yozish", "fikr");
+  const tg = tugma(PIKON.tgSamolyot, "Telegram'da yuborish", "telegram");
   const ul = tugma(PIKON.ulash, "Ulashish", "ulash");
-  const saqla = tugma(PIKON.saqla, "Saqlash", "saqla");
+  const saqla = tugma(PIKON.xatcho, "Saqlash", "saqla");
+  const koproq = tugma(PIKON.nuqtalar, "Ko'proq", "koproq"); koproq.setAttribute("aria-haspopup", "menu"); koproq.setAttribute("aria-expanded", "false");
+  const yuqoriga = tugma(PIKON.yuqoriga, "Yuqoriga", "yuqoriga");
 
   if (tingla) { tingla.addEventListener("click", () => tinglash(tingla)); p.appendChild(tingla); }
   uchqun.addEventListener("click", tasodifiyIqtibos);
@@ -266,7 +363,15 @@ function yonPanel() {
   tg.addEventListener("click", telegramdaYubor);
   ul.addEventListener("click", sahifaniUlash);
   saqla.addEventListener("click", () => sahifaniSaqla(saqla));
-  p.append(uchqun, yoqdi, yoqmadi, fikr, yarat("hr", "yon-panel-chiziq"), tg, ul, saqla);
+  saqla.addEventListener("contextmenu", (e) => { e.preventDefault(); saqlanganlarOynasi(); });   // o'ng tugma — ro'yxat
+  koproq.addEventListener("click", (e) => { e.stopPropagation(); koproqMenyusi(koproq); });
+  yuqoriga.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+  p.append(uchqun, yoqdi, yoqmadi, fikr, yarat("hr", "yon-panel-chiziq"), tg, ul, saqla, koproq, yuqoriga);
+
+  // «Yuqoriga» — sahifa pastga aylantirilganda ko'rinadi
+  let kutish = false;
+  const aylantirish = () => { if (kutish) return; kutish = true; requestAnimationFrame(() => { kutish = false; p.classList.toggle("pastda", window.scrollY > 700); }); };
+  window.addEventListener("scroll", aylantirish, { passive: true });
 
   // Telefonda panel yig'ilgan turadi: chetda kichik til, bosilganda ochiladi (kontentni to'smaydi)
   const och = yarat("button", "yon-panel-och"); och.type = "button";
@@ -274,14 +379,14 @@ function yonPanel() {
   och.setAttribute("aria-label", t("Sahifa amallari")); och.setAttribute("aria-expanded", "false");
   const ochiqmi = (v) => { document.body.classList.toggle("panel-ochiq", v); och.setAttribute("aria-expanded", String(v)); };
   och.addEventListener("click", (e) => { e.stopPropagation(); ochiqmi(!document.body.classList.contains("panel-ochiq")); });
-  p.addEventListener("click", (e) => { if (e.target.closest(".yon-panel-tugma")) setTimeout(() => ochiqmi(false), 150); });
-  document.addEventListener("click", (e) => { if (!p.contains(e.target)) ochiqmi(false); });
+  p.addEventListener("click", (e) => { const b = e.target.closest(".yon-panel-tugma"); if (b && !b.classList.contains("koproq")) setTimeout(() => ochiqmi(false), 150); });
+  document.addEventListener("click", (e) => { if (!p.contains(e.target) && !e.target.closest(".panel-koproq")) ochiqmi(false); });
   p.prepend(och);
 
   panelYangila = () => {
     saqlashniChiz(saqla);
     bahoniYukla(yoqdi, yoqmadi);
-    if (tingla && window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
+    if (OVOZ.bolaklar.length) ovozTugat();       // boshqa sahifaga o'tildi — o'qish to'xtaydi
     if (tingla) panelOvozHolati(tingla);
   };
   return p;
@@ -308,6 +413,7 @@ function panelJoyiniTop() {
 
 function yonPanelniBoshla() {
   if (document.querySelector(".yon-panel")) return;
+  if (matnOlchami() !== 1) matnOlchaminiQoy(matnOlchami());
   document.body.appendChild(yonPanel());
   document.body.classList.add("panelli");
   panelJoyiniTop(); panelniYangila();
