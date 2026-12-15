@@ -104,7 +104,7 @@ function nishonlarQismi(m, profil, ozimniki) {
     if (ozimniki) yangiNishonlarniAyt(h);
     const olingan = NISHONLAR.filter((n) => (h[n.olchov] || 0) >= n.chegara);
     const xulosa = yarat("div", "nishon-xulosa");
-    const xq = (ik, rang, matn) => { const x = yarat("span", "nishon-xq"); x.append(plitka(ik, rang, "kichik"), yarat("span", "", matn)); return x; };
+    const xq = (ik, rang, matn) => { const x = yarat("span", "nishon-xq"); x.append(yarat("span", "", matn)); return x; };
     xulosa.append(
       xq("medal", "sariq", `${olingan.length} / ${NISHONLAR.length} nishon`),
       xq("olov", "olovrang", `${h.joriy_seriya} kun seriya`),

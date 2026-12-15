@@ -11,7 +11,6 @@ const jangDarajasi = (ball) => { let d = JANG_DARAJALAR[0]; JANG_DARAJALAR.forEa
 const QILICH = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.4" fill="currentColor" fill-opacity=".1" stroke-width="1.3" stroke-opacity=".75"/><g transform="translate(12 12) rotate(-45)"><path d="M.3 -12.6 C-3.6 -10 -4 -5 -2.2 -1.6 L-.9 -2.4 L-1.6 .2 L0 1 C1.2 -.6 1.9 -3 1.8 -5.6 L.9 -5.2 L1.6 -7.6 C1.6 -9.6 1.1 -11.4 .3 -12.6Z" fill="currentColor" fill-opacity=".16" stroke-width="1.1"/><path d="M.3 -11.8 Q0 -2 0 9.8" stroke-width="1.05"/><path d="M0 -7.4 L-2.7 -9.2 M0 -4.2 L-2.8 -5.8" stroke-width=".65"/><path d="M-.8 9.4 L.8 9.4 L0 12.4Z" fill="currentColor" stroke="none"/></g><g transform="matrix(-1 0 0 1 24 0)"><g transform="translate(12 12) rotate(-45)"><path d="M.3 -12.6 C-3.6 -10 -4 -5 -2.2 -1.6 L-.9 -2.4 L-1.6 .2 L0 1 C1.2 -.6 1.9 -3 1.8 -5.6 L.9 -5.2 L1.6 -7.6 C1.6 -9.6 1.1 -11.4 .3 -12.6Z" fill="currentColor" fill-opacity=".16" stroke-width="1.1"/><path d="M.3 -11.8 Q0 -2 0 9.8" stroke-width="1.05"/><path d="M0 -7.4 L-2.7 -9.2 M0 -4.2 L-2.8 -5.8" stroke-width=".65"/><path d="M-.8 9.4 L.8 9.4 L0 12.4Z" fill="currentColor" stroke="none"/></g></g></svg>';   // ikki kesishgan qalam — duel belgisi
 // Lobbidagi katta gerb: charm qalqon (tilla hoshiya, perchinlar, sakkiz qirrali naqsh) va ikki kesishgan qadimiy pat qalam
 // Duel belgisi: qizil-olovrang gradientli yumaloq kvadrat ichida kesishgan ikki qilich (js/belgilar.js «qilich»)
-const JANG_GERB = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Duel"><defs><linearGradient id="jgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A4C"/><stop offset="1" stop-color="#D9381E"/></linearGradient><linearGradient id="jgY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="6" y="6" width="108" height="108" rx="30" fill="url(#jgG)"/><rect x="6" y="6" width="108" height="108" rx="30" fill="url(#jgY)"/><g transform="translate(24 24) scale(3)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${B.qilich}</g></svg>`;
 
 let jangTaymer = null, jangQidiruv = null;
 function jangniTozala() {
@@ -74,8 +73,7 @@ async function jangLobbi() {
   s.innerHTML = "";
   const q = yarat("div", "jang-lobbi");
   const bosh = yarat("div", "jang-bosh");
-  const belgi = yarat("div", "jang-belgi"); belgi.innerHTML = JANG_GERB;
-  bosh.append(belgi, yarat("h2", "", "DUEL"), yarat("p", "", "Onlayn bellashuv"));
+  bosh.append(yarat("h2", "", "Duel"), yarat("p", "", "Onlayn bellashuv"));
   q.appendChild(bosh);
   s.appendChild(q);
   const m = await profilniTekshir(s);
@@ -86,8 +84,7 @@ async function jangLobbi() {
   const tile = (href, sarlavha, izoh, sinf, belgiMatn) => {
     const a = havola(href, "jang-tile " + (sinf || ""), "");
     a.append(yarat("b", "", sarlavha)); if (izoh) a.appendChild(yarat("small", "", izoh));
-    a.appendChild(emojiPlitka(belgiMatn, "jang-tile-belgi"));
-    return a;
+        return a;
   };
   const panjara = yarat("div", "jang-tilelar");
   const onlayn = tile("#jang/onlayn", "Onlayn o'yinchilar", "", "", "📡");

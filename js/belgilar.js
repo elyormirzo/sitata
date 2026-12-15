@@ -164,4 +164,5 @@ const EMOJI_PLITKA = {
 const emojiPlitka = (e, sinf) => { const [ik, rang] = EMOJI_PLITKA[e] || (B[e] ? [e, "terrakota"] : ["yulduz", "kulrang"]); return plitka(ik, rang, sinf); };
 
 // Natija va holat ekranlari uchun katta belgi (emoji o'rniga): <div class="katta-belgi"><span class="plitka katta-xl">…</span></div>
-function kattaBelgi(e) { const d = document.createElement("div"); d.className = "katta-belgi"; d.appendChild(emojiPlitka(e, "katta-xl")); return d; }
+// Apple uslubi: natija ekranlarida bezak belgi yo'q — sarlavha va raqamning o'zi gapiradi.
+function kattaBelgi() { return document.createDocumentFragment(); }

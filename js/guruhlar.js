@@ -19,7 +19,7 @@ function guruhXatosi(e) {
 // Telegram guruhlari: «Kunning savoli» boti (har kuni 10:00) — qo'shish tugmasi va haftalik reyting
 function telegramGuruhKartasi() {
   const k = yarat("section", "tg-guruh-karta");
-  k.append(emojiPlitka("📣", "tg-guruh-belgi katta"), yarat("h3", "", t("Telegram guruhingizga «Kunning savoli»")),
+  k.append(yarat("h3", "", t("Telegram guruhingizga «Kunning savoli»")),
     yarat("p", "", t("Botni sinf, oila yoki do'stlar guruhiga qo'shing — har kuni soat 10:00 da mashhur iqtibos tashlaydi. Kim birinchi bo'lib muallifni topadi? Har dushanba — haftaning chempionlari.")));
   const tugma = yarat("a", "tg-guruh-tugma", t("Botni guruhga qo'shish")); tugma.target = "_blank"; tugma.rel = "noopener";
   tugma.href = "https://t.me/";
@@ -114,8 +114,7 @@ async function guruhlarniChiz() {
     royxat.appendChild(yarat("p", "bosh-holat", "Hali hech qaysi guruhda emassiz. Kod bilan qo'shiling yoki o'zingiz oching."));
   } else guruhlar.forEach((g) => {
     const a = havola("#guruh/" + g.id, "guruh-karta", "");
-    a.append(emojiPlitka(g.tur === "sinf" ? "🏫" : "👥", "guruh-belgi"));
-    const t = yarat("div", ""); t.append(yarat("b", "", g.nom), yarat("span", "kichik-matn", `${g.azolar} a'zo` + (g.egasi === mening.id ? " · siz ochgansiz" : "")));
+        const t = yarat("div", ""); t.append(yarat("b", "", g.nom), yarat("span", "kichik-matn", `${g.azolar} a'zo` + (g.egasi === mening.id ? " · siz ochgansiz" : "")));
     a.append(t, yarat("span", "guruh-otish", "→"));
     royxat.appendChild(a);
   });
@@ -196,7 +195,6 @@ async function guruhniChiz(param) {
   document.title = g.nom + " — sitata.uz";
 
   const bosh = yarat("div", "guruh-bosh");
-  bosh.append(emojiPlitka(g.tur === "sinf" ? "🏫" : "👥", "guruh-belgi katta"));
   const t = yarat("div", "");
   t.append(yarat("h2", "", g.nom), yarat("span", "kichik-matn", `${GURUH_TURLARI[g.tur]} · ${g.azolar} a'zo`));
   bosh.appendChild(t);

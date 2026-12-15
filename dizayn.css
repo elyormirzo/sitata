@@ -517,3 +517,9 @@ body.panel-mobil.panel-ochiq .yon-panel:not(.pastda) .yon-panel-tugma.yuqoriga {
 .mashq-rejim > .rejim-ik { width: 38px; height: 38px; justify-content: center; border-radius: 11px; background: color-mix(in srgb, var(--teri) 12%, transparent); margin-bottom: 6px; }
 .himoya-belgi { display: inline-flex; align-items: center; }
 .xulosa-belgi { display: inline-flex; width: 72px; height: 72px; align-items: center; justify-content: center; border-radius: 22px; background: rgba(255,255,255,.18); color: #fff; font-size: 0; }
+
+/* ===== Apple uslubi: bezak belgilarsiz, tipografiya ustun ===== */
+.jonli-ik, .rejim-ik, .tanishuv-ik, .kirish-afzal-b, .xulosa-belgi, .xulosa-tugma-ik, .hafta-stat b svg { display: none !important; }
+.jang-bosh h2 { font: 700 40px/1.05 var(--sans); letter-spacing: -.025em; }
+.jang-bosh p { font: 400 17px var(--sans); letter-spacing: -.01em; text-transform: none; }
+.jang-lobbi:not(:has(.jang-tilelar, .jang-stat)) { padding-bottom: 12px; }

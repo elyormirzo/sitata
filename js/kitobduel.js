@@ -360,8 +360,7 @@ async function kitobDueli(id) {
   const { data: k } = await m.from("kitob_javoni").select("id,profil_id,kitob,muallif,fayl_yoli,fayl_nomi,fayl_hajmi,fayl_turi,fayl_qismlar").eq("id", id).maybeSingle();
   if (!k || !k.fayl_yoli) { s.appendChild(yarat("p", "bosh-holat", t("Bu kitobning fayli yo'q — avval kitob faylini biriktiring."))); return; }
   const bosh = yarat("div", "jang-bosh");
-  const belgi = yarat("div", "jang-belgi"); belgi.innerHTML = JANG_GERB;
-  bosh.append(belgi, yarat("h2", "", t("Kitob bo'yicha duel")), yarat("p", "", `«${k.kitob}»`));
+  bosh.append(yarat("h2", "", t("Kitob bo'yicha duel")), yarat("p", "", `«${k.kitob}»`));
   const holat = yarat("p", "bosh-holat", t("Savollar tayyorlanmoqda…"));
   s.append(bosh, holat);
   let savollar = [];

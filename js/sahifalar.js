@@ -265,7 +265,7 @@ function boshniChiz() {
   const panjara = yarat("div", "bolimlar");
   bolimlar.forEach(([href, nom, izoh, belgi]) => {
     const a = havola(href, "bolim-karta");
-    a.append(plitka(belgi[0], belgi[1], "bolim-belgi"), yarat("b", "", nom), yarat("span", "", izoh));
+    a.append(yarat("b", "", nom), yarat("span", "", izoh));
     panjara.appendChild(a);
   });
   s.appendChild(panjara);
@@ -574,7 +574,7 @@ function viktorinaBoshi() {
   const savollar = Math.min(VIKTORINA_SAVOLLARI, ochiqIqtiboslar().length);
   const enYaxshi = xotiradanOl("sitataViktorina", 0);
   const iq = yarat("button", "adabiyot-karta vik-asosiy"); iq.type = "button";
-  iq.append(plitka("tirnoq", "terrakota", "adabiyot-belgi katta"), yarat("b", "", t("Kim aytgan?")),
+  iq.append(yarat("b", "", t("Kim aytgan?")),
     yarat("small", "", t("Iqtibos chiqadi — muallifini toping. Har savolga {s} soniya.", { s: VIKTORINA_SONIYA })),
     yarat("span", "adabiyot-son", enYaxshi ? t("Eng yaxshi natijangiz: {n} ball", { n: enYaxshi }) : t("{n} ta savol", { n: savollar })));
   iq.addEventListener("click", viktorinaniBoshla);
