@@ -197,7 +197,7 @@ function sahifaniKor() {
   clearInterval(viktorinaTaymeri);
   if (typeof tashrifYoz === "function") tashrifYoz(bolim);   // statistika (js/statistika.js)
   document.querySelectorAll(".sahifa").forEach((s) => s.classList.toggle("yashirin", !korinadigan.includes(s.dataset.sahifa)));
-  document.querySelectorAll("#menyu a, .yon-menyu a[data-yol]").forEach((a) => a.classList.toggle("faol", (bt ? a.dataset.yol === bt.band : a.dataset.yol === nom || a.dataset.yol === bolim)));
+  document.querySelectorAll("#menyu a, .yon-menyu a[data-yol], .pastki-tab a[data-yol]").forEach((a) => a.classList.toggle("faol", (bt ? a.dataset.yol === bt.band : a.dataset.yol === nom || a.dataset.yol === bolim)));
   menyuniYop();
   document.title = t(SARLAVHALAR[bolim]);
   if (bt) bolimTablariniChiz(bt);

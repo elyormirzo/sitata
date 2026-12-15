@@ -17,7 +17,7 @@ const OQ_FONLAR = {
   yashil: ["Yashil",  "#DDE8D3", "#26331F", "#D0DEC4", "#AFC3A0", "#C5D5B8"],
   tun:    ["Tun",     "#1B1813", "#CDC1AC", "#13110D", "#352E24", "#0E0C09"],
 };
-const OQ_SHRIFTLAR = { serif: "Lora, Georgia, serif", sans: "Inter, system-ui, sans-serif" };
+const OQ_SHRIFTLAR = { serif: "Literata, Lora, Georgia, serif", sans: "-apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif" };
 const OQ_SOZ_KALIT = "sitataOquvchiSoz";
 const oqSoz = Object.assign({ olcham: 19, oraliq: 1.7, shrift: "serif", fon: null, zum: 1 }, xotiradanOl(OQ_SOZ_KALIT, {}) || {});
 const oqFon = () => OQ_FONLAR[oqSoz.fon] ? oqSoz.fon : (document.documentElement.dataset.mavzu === "tun" ? "tun" : "qogoz");
@@ -100,7 +100,7 @@ function oqSozPaneli(o) {
     [[1.45, "Zich"], [1.7, "O'rta"], [2, "Keng"]].forEach(([v, nom]) => or.appendChild(tugma(t(nom), "", () => oqSozniOzgartir(o, { oraliq: v }), oqSoz.oraliq === v)));
     qator("Qator oralig'i", or);
     const sh = yarat("div", "oq-guruh");
-    [["serif", "Lora"], ["sans", "Inter"]].forEach(([k, nom]) => {
+    [["serif", "Literata"], ["sans", "Inter"]].forEach(([k, nom]) => {
       const b = tugma(nom, "", () => oqSozniOzgartir(o, { shrift: k }), oqSoz.shrift === k);
       b.style.fontFamily = OQ_SHRIFTLAR[k]; sh.appendChild(b);
     });

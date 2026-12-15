@@ -13,13 +13,15 @@ def rgb(h):
     return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 def hls(c): return colorsys.rgb_to_hls(*(x / 255 for x in c))
 def back(h, l, s_): return tuple(round(x * 255) for x in colorsys.hls_to_rgb(h, l, s_))
-def fon(c):      # ochiq fon → qorong'i, tartib saqlanadi (karta fondan biroz ochroq)
+def fon(c):      # ochiq fon → qorong'i (Apple tun rejimi): oq karta → #1C1C1E, sahifa foni → deyarli qora, kulrang plashka → ko'tarilgan #2C2C2E
     h, l, s_ = hls(c)
     if l < 0.62: return None
-    return back(h, 0.10 + (l - 0.62) / 0.38 * 0.11, s_ * 0.35)
+    if l >= 0.97: return back(h, 0.115, s_ * 0.35)
+    if l >= 0.94: return back(h, 0.075, s_ * 0.35)
+    return back(h, 0.17 + (0.94 - l) * 0.25, s_ * 0.35)
 def chiziq(c):   # chegara: ochiq → o'rta qorong'i; juda to'q → ochiq
     h, l, s_ = hls(c)
-    if l >= 0.62: return back(h, 0.20 + (l - 0.62) * 0.35, s_ * 0.35)
+    if l >= 0.62: return back(h, 0.22 + (l - 0.62) * 0.1, s_ * 0.35)
     if l < 0.25: return back(h, 0.80, s_ * 0.5)
     return None
 def matn(c):     # to'q matn → ochiq
@@ -55,8 +57,8 @@ def dekl(m):
 # :root blokini o'zgartirmaymiz
 i = s.index(":root {"); j = s.index("}", i) + 1
 s = s[:j] + DEKL.sub(dekl, s[j:])
-ROOT = {"--fon": "#1A1511", "--qogoz": "#272019", "--qora": "#EBE0CC", "--kulrang": "#B3A083", "--teri": "#C77650",
-        "--teri-toq": "#E09A75", "--zaytun": "#66764A", "--zaytun-och": "#2B3123", "--qizil-och": "#3A261C", "--chegara": "#3F352A"}
+ROOT = {"--fon": "#000000", "--qogoz": "#1C1C1E", "--qora": "#F5F5F7", "--kulrang": "#98989D", "--teri": "#E2794C",
+        "--teri-toq": "#F29A72", "--zaytun": "#4FB37E", "--zaytun-och": "#1D2B23", "--qizil-och": "#3A231A", "--chegara": "#38383A"}
 blok = "html[data-mavzu=\"tun\"] {\n  color-scheme: dark;\n" + "".join("  %s: %s;\n" % kv for kv in list(ROOT.items()) + sorted(tun.items())) + "}\n"
 blok += "html[data-mavzu=\"tun\"] img:not([src$=\".svg\"]) { filter: brightness(.92); }\n"
 s += "\n" + BOSH + "\n" + blok + OXIR + "\n"

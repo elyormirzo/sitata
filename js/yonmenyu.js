@@ -82,3 +82,36 @@ function yonMenyuniQur() {
   document.body.classList.add("yon-menyuli");
 }
 yonMenyuniQur();
+
+// ===== TELEFONDA PASTKI TAB PANEL (1100px gacha) =====
+// To'rtta eng ko'p ishlatiladigan bo'lim + «Yana» — qolganlari (#menyu) pastdan chiqadigan varaqda.
+const PASTKI_TABLAR = [["lenta", "Lenta"], ["kim-aytgan", "Kim aytgan?"], ["duellar", "Duel"], ["javon", "Javon"]];
+const YANA_BELGI = '<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>';
+function pastkiTabniQur() {
+  if (document.querySelector(".pastki-tab")) return;
+  const belgi = {};
+  MENYU_GURUHLAR.forEach(([, b]) => b.forEach(([yol, , d]) => { belgi[yol] = d; }));
+  const nav = document.createElement("nav");
+  nav.className = "pastki-tab"; nav.setAttribute("aria-label", t("Bo'limlar"));
+  PASTKI_TABLAR.forEach(([yol, nom]) => nav.appendChild(menyuBandi(yol, nom, belgi[yol], "pastki-band")));
+  const yana = document.createElement("button");
+  yana.type = "button"; yana.className = "pastki-band pastki-yana"; yana.setAttribute("aria-controls", "menyu"); yana.setAttribute("aria-expanded", "false");
+  yana.innerHTML = YON_BELGI(YANA_BELGI);
+  const s = document.createElement("span"); s.textContent = t("Yana"); yana.appendChild(s);
+  const menyu = document.getElementById("menyu"), tugma = document.getElementById("menyuTugma");
+  yana.addEventListener("click", (e) => { e.stopPropagation(); if (tugma) tugma.click(); });
+  if (menyu) {
+    document.body.appendChild(menyu);   // shisha panel ichida «fixed» buziladi — varaq body'ga ko'chiriladi
+    const fon = document.createElement("div"); fon.className = "varaq-fon"; fon.setAttribute("aria-hidden", "true");
+    document.body.appendChild(fon);   // bosilsa — hujjatdagi umumiy ishlovchi menyuni yopadi, ostidagi havola bosilmaydi
+    new MutationObserver(() => {
+      const ochiq = !menyu.classList.contains("yashirin");
+      yana.setAttribute("aria-expanded", String(ochiq)); yana.classList.toggle("ochiq", ochiq);
+      document.body.classList.toggle("varaq-ochiq", ochiq);
+    }).observe(menyu, { attributes: true, attributeFilter: ["class"] });
+  }
+  nav.appendChild(yana);
+  document.body.appendChild(nav);
+  document.body.classList.add("pastki-tabli");
+}
+pastkiTabniQur();

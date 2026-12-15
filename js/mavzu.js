@@ -6,5 +6,5 @@
   if (m !== "tun" && m !== "kun") m = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "tun" : "kun";
   document.documentElement.setAttribute("data-mavzu", m);
   var r = document.querySelector('meta[name="theme-color"]');
-  if (r) r.setAttribute("content", m === "tun" ? "#1A1511" : r.getAttribute("content"));
+  if (r) r.setAttribute("content", m === "tun" ? "#000000" : r.getAttribute("content"));
 })();

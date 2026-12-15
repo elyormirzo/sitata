@@ -1252,7 +1252,9 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Ism yoki @taxallus…": "Имя или @никнейм…",
   "Kimni chaqiramiz? Ism yoki taxallusning 2–3 harfini yozing:": "Кого вызовем? Введите 2–3 буквы имени или никнейма:",
   "Kitobdoshlarim": "Мои книжные друзья",
-  "Yuborilmadi: javob kutilayotgan chaqiruvlaringiz ko'p — avval ular o'ynasin.": "Не отправлено: слишком много вызовов ждут ответа — пусть сначала сыграют."
+  "Yuborilmadi: javob kutilayotgan chaqiruvlaringiz ko'p — avval ular o'ynasin.": "Не отправлено: слишком много вызовов ждут ответа — пусть сначала сыграют.",
+  "Yana": "Ещё",
+  "Javon": "Полка"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2495,5 +2497,7 @@ Object.assign(TARJIMA.en, Object.assign({
   "Ism yoki @taxallus…": "Name or @username…",
   "Kimni chaqiramiz? Ism yoki taxallusning 2–3 harfini yozing:": "Who do you want to challenge? Type 2–3 letters of a name or username:",
   "Kitobdoshlarim": "My book friends",
-  "Yuborilmadi: javob kutilayotgan chaqiruvlaringiz ko'p — avval ular o'ynasin.": "Not sent: too many challenges are still waiting — let them play first."
+  "Yuborilmadi: javob kutilayotgan chaqiruvlaringiz ko'p — avval ular o'ynasin.": "Not sent: too many challenges are still waiting — let them play first.",
+  "Yana": "More",
+  "Javon": "Shelf"
 }, TARJIMA.en));

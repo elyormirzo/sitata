@@ -1,0 +1,303 @@
+/* =====================================================================
+   sitata — zamonaviy dizayn qatlami (uslub.css dan keyin yuklanadi)
+   Toza oq-kulrang fon, oq kartalar, shisha (frosted) panellar,
+   katta qalin sarlavhalar, iOS uslubidagi tugma, maydon va segmentlar.
+   Brend rangi (--teri) faqat urg'u va asosiy tugmalarda.
+   ===================================================================== */
+:root {
+  --to-ldir: rgba(118,118,128,.12);      /* iOS «fill» — kulrang plashka */
+  --to-ldir-2: rgba(118,118,128,.20);
+  --shisha: rgba(245,245,247,.72);
+  --shisha-chiziq: rgba(0,0,0,.08);
+  --karta-soya: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.05);
+  --karta-soya-k: 0 2px 6px rgba(0,0,0,.06), 0 16px 36px rgba(0,0,0,.09);
+  --teri-fon: rgba(169,81,44,.10);
+  --teri-halqa: rgba(169,81,44,.22);
+  --segment-faol: #FFFFFF;
+  --r-karta: 20px;
+  --r-tugma: 14px;
+}
+html[data-mavzu="tun"] {
+  --to-ldir: rgba(118,118,128,.24);
+  --to-ldir-2: rgba(118,118,128,.34);
+  --shisha: rgba(22,22,24,.72);
+  --shisha-chiziq: rgba(255,255,255,.10);
+  --karta-soya: 0 0 0 1px rgba(255,255,255,.05);
+  --karta-soya-k: 0 0 0 1px rgba(255,255,255,.08), 0 16px 36px rgba(0,0,0,.5);
+  --teri-fon: rgba(226,121,76,.16);
+  --teri-halqa: rgba(226,121,76,.32);
+  --segment-faol: #636366;
+}
+
+/* ---------- Asos va tipografiya ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background-image: none !important;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+  font-feature-settings: "kern", "calt";
+  letter-spacing: -.005em;
+}
+::selection { background: var(--teri-halqa); }
+a { -webkit-tap-highlight-color: transparent; }
+button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--teri-halqa); outline-offset: 2px; }
+h1, h2, h3 { letter-spacing: -.022em; }
+
+/* Kitobiy bezaklar olib tashlanadi */
+header h1::after, .sahifa-sarlavha::after, .karta small::before, .karta small::after,
+.natija h2::before, .natija h2::after { content: none !important; display: none !important; }
+.bezak { display: none; }
+
+/* Katta sarlavhalar (Apple «Large Title») */
+.sahifa-sarlavha { font: 800 32px/1.1 var(--sans); letter-spacing: -.03em; text-align: left; margin: 6px 0 18px; }
+.bolim-sarlavha { font: 700 21px/1.2 var(--sans); letter-spacing: -.02em; }
+header h1 { font-weight: 800; letter-spacing: -.03em; }
+.kichik-matn, .bosh-holat { color: var(--kulrang); }
+.orqaga { font-weight: 600; }
+
+/* ---------- Yuqori panel — shisha ---------- */
+.yuqori {
+  background: var(--shisha) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: .5px solid var(--shisha-chiziq) !important;
+}
+.logo { font: 800 23px var(--sans); letter-spacing: -.035em; }
+.logo .logo-uz { font-weight: 600; letter-spacing: -.01em; }
+.menyu-tugma, .qongiroq {
+  border: 0 !important; background: var(--to-ldir) !important; border-radius: 999px !important;
+  transition: background .15s, transform .1s;
+}
+.menyu-tugma:hover, .qongiroq:hover { background: var(--to-ldir-2) !important; }
+.menyu-tugma:active, .qongiroq:active { transform: scale(.95); }
+
+/* Ochiluvchi oynalar: menyu, bildirishnomalar */
+.menyu, .bildirish-panel {
+  border: .5px solid var(--shisha-chiziq) !important; border-radius: 18px !important; overflow: hidden;
+  box-shadow: 0 12px 48px rgba(0,0,0,.16), 0 2px 8px rgba(0,0,0,.06) !important;
+}
+.menyu a { border-radius: 10px; margin: 0 6px; padding: 10px 12px; font-weight: 500; }
+.menyu a:hover { background: var(--to-ldir); }
+.menyu a.faol { box-shadow: none !important; background: var(--teri-fon); font-weight: 600; }
+.menyu hr { border-top: .5px solid var(--chegara) !important; }
+.panel-yuqori { border-bottom: .5px solid var(--chegara) !important; font-weight: 700; }
+
+/* ---------- Kompyuter: yon menyu — shisha, «pill» bandlar ---------- */
+@media (min-width: 1100px) {
+  .yon-menyu {
+    background: var(--shisha) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+    border-right: .5px solid var(--shisha-chiziq) !important; padding: 24px 12px 18px !important;
+  }
+  .yon-logo { font: 800 27px var(--sans) !important; letter-spacing: -.04em; margin: 0 12px 22px !important; }
+  .yon-band { font: 500 15px var(--sans) !important; padding: 9px 12px !important; border-radius: 10px !important; gap: 14px !important; }
+  .yon-band:hover { background: var(--to-ldir) !important; }
+  .yon-band.faol { background: var(--teri-fon); font-weight: 600 !important; }
+  .yon-band svg { width: 21px; height: 21px; }
+  .yon-pastki { border-top: .5px solid var(--chegara) !important; }
+  .yon-pastki a { font: 13px var(--sans) !important; }
+}
+.yon-guruh, .yon-sarlavha { letter-spacing: .04em; }
+
+/* ---------- Kartalar ---------- */
+.karta, .oyin-karta {
+  background: var(--qogoz) !important; background-image: none !important;
+  border: 0 !important; border-radius: var(--r-karta) !important; box-shadow: var(--karta-soya) !important;
+}
+.karta { padding: 24px 22px 20px !important; }
+.oyin-karta { padding: 20px 22px !important; transition: transform .2s, box-shadow .2s; }
+.oyin-karta:hover { transform: translateY(-2px); box-shadow: var(--karta-soya-k) !important; }
+.karta small { font: 600 12px var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--kulrang); }
+.karta blockquote { font-size: 22px; line-height: 1.5; }
+.karta blockquote::first-letter { float: none; font-size: inherit; line-height: inherit; margin: 0; color: inherit; font-weight: inherit; }
+.oyin-karta small { color: var(--kulrang); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; }
+.oyin-karta h2 { font-weight: 800; letter-spacing: -.03em; }
+
+.iqtibos-karta, .bolim-karta, .natija, .muallif-karta, .adabiyot-karta, .guruh-karta, .eslatma-karta, .tg-guruh-karta,
+.duel-yangi, .kitob-karta, .javon-qism, .profil-tahrir, .liga-bosh, .seriya, .kunlik-qator, .challenge, .jonli-karta,
+.stat-karta, .stat-katak, .vik-quti, .reyting-qator, .boglash-quti, .kirish-quti, .tanishuv, .eslatma-quti, .mashq-xulosa {
+  border-color: transparent !important; border-radius: 18px; box-shadow: var(--karta-soya);
+}
+.iqtibos-karta { padding: 18px 18px 14px; }
+.iqtibos-karta blockquote::before { color: var(--teri); opacity: .5; font-family: var(--serif); }
+.bolim-karta, .adabiyot-karta, .muallif-karta, .guruh-karta { transition: transform .2s, box-shadow .2s; }
+.bolim-karta:hover, .adabiyot-karta:hover, .muallif-karta:hover, .guruh-karta:hover { transform: translateY(-2px); box-shadow: var(--karta-soya-k) !important; }
+.bolim-karta .bolim-belgi { border-radius: 10px; background: var(--teri-fon); color: var(--teri); }
+.portret { border-radius: 22px !important; border: 0 !important; outline: 0 !important; box-shadow: var(--karta-soya-k) !important; }
+.natija-rasm { border-radius: 14px; }
+
+/* ---------- Tugmalar ---------- */
+.asosiy, .tugmacha, .amal-asosiy {
+  background: var(--teri) !important; background-image: none !important; color: #FFFFFF !important;
+  border: 0 !important; box-shadow: none !important; border-radius: var(--r-tugma) !important;
+  font-weight: 600; letter-spacing: -.01em; transition: filter .15s, transform .1s, opacity .15s;
+}
+.tugmacha { border-radius: 999px !important; padding: 10px 20px !important; }
+.asosiy:hover:not(:disabled), .tugmacha:hover, .amal-asosiy:hover { filter: brightness(1.08); }
+.asosiy:active:not(:disabled), .tugmacha:active, .amal-asosiy:active { transform: scale(.98); }
+.ikkilamchi {
+  background: var(--to-ldir) !important; border: 0 !important; color: var(--teri) !important; border-radius: var(--r-tugma) !important;
+  transition: background .15s, transform .1s;
+}
+.ikkilamchi:hover:not(:disabled) { background: var(--to-ldir-2) !important; }
+.ikkilamchi:active:not(:disabled) { transform: scale(.98); }
+button.kichik { background: var(--teri) !important; border: 0 !important; color: #FFFFFF !important; border-radius: 12px !important; }
+.matn-tugma, .info-tugma { border-radius: 999px; }
+
+/* Harf tugmalari (o'yin klaviaturasi) va katakchalar — tekis, yumaloq */
+.tugma {
+  border: 0 !important; border-radius: 12px !important; background: var(--qogoz) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 0 0 .5px rgba(0,0,0,.06) !important; font-weight: 600 !important;
+}
+html[data-mavzu="tun"] .tugma { background: #2C2C2E !important; box-shadow: none !important; }
+.tugma:active:not(:disabled) { transform: scale(.94) !important; }
+.tugma.togri { background: var(--zaytun) !important; color: #FFFFFF !important; }
+.tugma.tanlangan { box-shadow: 0 0 0 2px var(--teri), 0 8px 18px rgba(0,0,0,.12) !important; }
+.harf-katak { border-radius: 9px !important; border: 0 !important; box-shadow: inset 0 0 0 1px var(--chegara); background: var(--qogoz); }
+.harf-katak.topildi { box-shadow: inset 0 0 0 1.5px var(--zaytun); }
+.harf-katak.korsatildi, .harf-katak.notogri { box-shadow: inset 0 0 0 1.5px var(--teri); }
+.harf-katak.belgi { box-shadow: none; }
+.tanlov-bor .harf-katak.bosh { box-shadow: inset 0 0 0 1.5px var(--to-ldir-2); border: 0 !important; }
+.ishora { clip-path: none !important; border-radius: 999px !important; padding: 5px 12px !important; background: var(--teri-fon) !important; color: var(--teri) !important; font-weight: 600 !important; }
+.xatolar span { border-radius: 99px; }
+
+/* ---------- Maydonlar ---------- */
+.qidiruv-maydon, .matn-maydon, .profil-quti input, .profil-forma input, .taxallus-qator input, .ulash-matn, .tanlash,
+.kitob-qoshish input, .kitob-qoshish textarea, .kitob-qoshish select, .oq-oyna-quti textarea {
+  background: var(--to-ldir) !important; border: 1px solid transparent !important; border-radius: 12px !important;
+  transition: background .15s, border-color .15s, box-shadow .15s;
+}
+.qidiruv-maydon:focus, .matn-maydon:focus, .profil-quti input:focus, .profil-forma input:focus, .taxallus-qator input:focus,
+.ulash-matn:focus, .tanlash:focus, .kitob-qoshish input:focus, .kitob-qoshish textarea:focus, .oq-oyna-quti textarea:focus {
+  outline: none; background: var(--qogoz) !important; border-color: var(--teri) !important; box-shadow: 0 0 0 4px var(--teri-halqa);
+}
+::placeholder { color: var(--kulrang); opacity: .8; }
+
+/* ---------- Filtr «chip»lar ---------- */
+.filtr { border: 0 !important; background: var(--to-ldir) !important; font-weight: 500; transition: background .15s, transform .1s; }
+.filtr:hover { background: var(--to-ldir-2) !important; }
+.filtr:active { transform: scale(.96); }
+.filtr.faol { background: var(--qora) !important; color: var(--qogoz) !important; }
+
+/* ---------- Segment boshqaruv (iOS segmented control) ---------- */
+.manba-tablar {
+  border: 0 !important; background: var(--to-ldir) !important; border-radius: 12px !important; padding: 3px; gap: 2px; overflow: visible !important;
+}
+.manba-tab {
+  height: 36px !important; background: transparent !important; color: var(--qora) !important; border: 0 !important;
+  border-radius: 9px !important; font: 600 14px var(--sans) !important; letter-spacing: -.01em; transition: background .2s, box-shadow .2s;
+}
+.manba-tab + .manba-tab { border-left: 0 !important; }
+.manba-tab:hover:not(.faol) { background: rgba(118,118,128,.08) !important; }
+.manba-tab.faol { background: var(--segment-faol) !important; color: var(--qora) !important; box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 3px 1px rgba(0,0,0,.04) !important; }
+
+/* Profil ichidagi tablar */
+.profil-tablar button { font: 600 15px var(--sans) !important; }
+
+/* Lenta tablari — shisha, ingichka chiziq */
+.lenta-tablar {
+  background: var(--shisha) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: .5px solid var(--shisha-chiziq) !important;
+}
+.lenta-tab { font: 600 15px var(--sans) !important; }
+.lenta-tab span { border-bottom-width: 3px !important; border-radius: 3px; }
+.lenta-tab:hover { background: transparent !important; color: var(--qora); }
+
+/* ---------- Lenta postlari ---------- */
+.postlar { border-top: .5px solid var(--chegara) !important; }
+.post { border-bottom: .5px solid var(--chegara) !important; transition: background .15s; }
+.post-ism { font: 700 15px var(--sans) !important; letter-spacing: -.01em; }
+.post-matn { font-size: 18px !important; line-height: 1.55 !important; }
+.post.bugungi { background: var(--teri-fon) !important; }
+
+/* ---------- Kompyuter: lenta oq «varaq» ichida ---------- */
+@media (min-width: 700px) {
+  .postlar { background: var(--qogoz); border-radius: 20px; border-top: 0 !important; margin: 0 !important; overflow: hidden; box-shadow: var(--karta-soya); }
+  .post:last-child { border-bottom: 0 !important; }
+  .lenta-tablar { margin-bottom: 16px !important; }
+}
+
+/* ---------- Yon panel (suzuvchi asboblar) — shisha ---------- */
+.yon-panel {
+  background: var(--shisha) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 8px 30px rgba(0,0,0,.10), 0 0 0 .5px var(--shisha-chiziq) !important;
+}
+.yon-panel-tugma:hover { background: var(--to-ldir) !important; }
+
+/* ---------- Kichik detallar ---------- */
+.nishon { background: #FF3B30 !important; }
+html[data-mavzu="tun"] .nishon { background: #FF453A !important; }
+details > summary { cursor: pointer; }
+hr { border: 0; border-top: .5px solid var(--chegara); }
+img { -webkit-user-drag: none; }
+@media (prefers-reduced-motion: reduce) {
+  .oyin-karta, .bolim-karta, .adabiyot-karta, .muallif-karta, .guruh-karta { transition: none; }
+  .oyin-karta:hover, .bolim-karta:hover, .adabiyot-karta:hover, .muallif-karta:hover, .guruh-karta:hover { transform: none; }
+}
+
+/* ---------- Yuqori panel: «Kirish», kunlik o'yin qatori ---------- */
+.kirish-tugma { background: var(--teri) !important; border-radius: 999px !important; font-weight: 600 !important; transition: filter .15s, transform .1s; }
+.kirish-tugma:hover { filter: brightness(1.08); }
+.kirish-tugma:active { transform: scale(.97); }
+.kunlik-qator { border: 0 !important; border-left: 0 !important; background: var(--qogoz) !important; border-radius: 18px !important; box-shadow: var(--karta-soya) !important; }
+.kunlik-qator .kunlik-belgi { color: var(--teri) !important; font-family: var(--serif) !important; }
+.kunlik-tugma { color: var(--teri); font-weight: 600; }
+
+/* =====================================================================
+   Telefon/planshet: pastki tab panel (iOS uslubida) va «Yana» varag'i
+   ===================================================================== */
+.pastki-tab, .varaq-fon { display: none; }
+@media (max-width: 1099.98px) {
+  body.pastki-tabli { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+  .pastki-tab {
+    position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around;
+    padding: 6px max(6px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-right));
+    background: var(--shisha); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+    border-top: .5px solid var(--shisha-chiziq);
+  }
+  .pastki-band {
+    flex: 1; max-width: 110px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 2px 2px;
+    background: none; border: 0; cursor: pointer; text-decoration: none; color: var(--kulrang);
+    font: 600 10.5px/1.15 var(--sans); letter-spacing: 0; transition: color .15s, transform .1s;
+  }
+  .pastki-band svg { width: 25px; height: 25px; }
+  .pastki-band span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pastki-band:active { transform: scale(.92); }
+  .pastki-band.faol, .pastki-yana.ochiq { color: var(--teri); }
+  .pastki-band.faol svg { stroke-width: 2.2; }
+  .pastki-band:focus-visible { outline: 2px solid var(--teri-halqa); outline-offset: -2px; border-radius: 10px; }
+
+  /* Eski «Menyu» tugmasi kerak emas — uning o'rnida pastki panel */
+  .menyu-tugma { display: none !important; }
+
+  /* «Yana» — pastdan chiqadigan varaq */
+  .menyu {
+    position: fixed !important; z-index: 39; top: auto !important; right: 8px !important; left: 8px !important;
+    bottom: calc(68px + env(safe-area-inset-bottom)) !important; width: auto !important; max-width: 520px; margin: 0 auto;
+    max-height: calc(100dvh - 140px) !important; overflow-y: auto; padding: 14px 4px 14px !important; border-radius: 24px !important;
+    background: var(--qogoz) !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,.25) !important;
+    animation: varaq-chiq .26s cubic-bezier(.2,.9,.3,1.1);
+  }
+  @keyframes varaq-chiq { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .menyu .menyu-sarlavha { margin: 12px 18px 6px !important; }
+  .menyu-tor { gap: 6px !important; padding: 0 10px !important; }
+  .menyu a.menyu-band { background: var(--to-ldir); border: 0 !important; margin: 0 !important; padding: 12px !important; border-radius: 14px !important; font: 600 15px var(--sans) !important; }
+  .menyu a.menyu-band:hover { background: var(--to-ldir-2); }
+  .menyu a.menyu-band.faol { background: var(--teri-fon) !important; color: var(--teri); }
+  .menyu .menyu-pastki { margin: 14px 18px 0 !important; }
+  .menyu .menyu-pastki a { margin: 0 !important; padding: 4px 0 !important; }
+  body.varaq-ochiq { overflow: hidden; }
+  body.varaq-ochiq .varaq-fon { display: block; position: fixed; inset: 0; z-index: 38; background: rgba(0,0,0,.3); animation: fon-chiq .2s; }
+  @keyframes fon-chiq { from { opacity: 0; } }
+
+  /* Pastki panel ustidagi suzuvchi elementlar ko'tariladi */
+  .lenta-plyus { bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
+  .qisqa-xabar { bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+
+  /* Jang va to'liq ekranli oynalarda panel ko'rinmaydi */
+  body.jang-rejim .pastki-tab, body.oquvchi-ochiq .pastki-tab, .varaq-fon { display: none; }
+  body.jang-rejim.pastki-tabli { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .menyu { animation: none !important; } }
+
+/* Katta sarlavha chapda — ostidagi izoh ham chapga */
+.sahifa-sarlavha + p, .sahifa-sarlavha + .kichik-matn, .sahifa-sarlavha + .markaz { text-align: left !important; }
