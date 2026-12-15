@@ -680,7 +680,12 @@ function hisobQutisi() {
     } else {
       const p = document.createElement("p"); p.className = "kichik-matn";
       const tgEmail = /@telegram\.sitata\.uz$/.test(user.email || "");
-      p.textContent = tgHisob && (tgEmail || !user.email) ? "✓ Telegram orqali kirgan" : "✓ Google hisobiga bog'langan" + (user.email ? ": " + user.email : "");
+      // Apple «Sozlamalar» uslubi: sarlavha + qiymat
+      const sar = document.createElement("b"); sar.className = "soz-sarlavha";
+      const tgKirgan = tgHisob && (tgEmail || !user.email);
+      sar.textContent = tgKirgan ? "Telegram hisobi" : "Google hisobi";
+      p.textContent = tgKirgan ? "Telegram orqali kirgansiz" : (user.email || "Bog'langan");
+      quti.appendChild(sar);
       const chiq = document.createElement("button"); chiq.type = "button"; chiq.className = "matn-tugma"; chiq.textContent = "Shu qurilmadan chiqish";
       chiq.addEventListener("click", async () => {
         if (!confirm("Shu qurilmadan chiqasizmi? Keyin Telegram yoki Google orqali qayta kirishingiz mumkin.")) return;
@@ -758,13 +763,13 @@ function taxallusQutisi(profil) {
   if (!profil.taxallus) {
     forma("Taxallus tanlang — do'stlaringiz sizni @taxallus orqali topadi, profilingiz manzili esa sitata.uz/taxallus bo'ladi.");
   } else {
-    const havola = document.createElement("p"); havola.className = "kichik-matn";
-    havola.append(document.createTextNode("Profilingiz manzili: "));
-    const b = document.createElement("b"); b.textContent = profilManzili(profil).replace(/^https?:\/\//, ""); havola.appendChild(b);
-    const ozgartir = document.createElement("button"); ozgartir.type = "button"; ozgartir.className = "matn-tugma"; ozgartir.textContent = "taxallusni o'zgartirish";
+    const sar = document.createElement("b"); sar.className = "soz-sarlavha"; sar.textContent = "Profil manzili";
+    quti.appendChild(sar);
+    const havola = document.createElement("p"); havola.className = "kichik-matn soz-qiymat";
+    const b = document.createElement("span"); b.textContent = profilManzili(profil).replace(/^https?:\/\//, ""); havola.appendChild(b);
+    const ozgartir = document.createElement("button"); ozgartir.type = "button"; ozgartir.className = "matn-tugma"; ozgartir.textContent = "Taxallusni o'zgartirish";
     ozgartir.addEventListener("click", () => forma("Yangi taxallus (eski havolalar ishlamay qoladi):"));
-    havola.append(document.createTextNode(" · "), ozgartir);
-    quti.appendChild(havola);
+    quti.append(havola, ozgartir);
   }
   return quti;
 }

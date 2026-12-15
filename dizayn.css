@@ -581,3 +581,64 @@ html[data-mavzu="tun"] .avatar.harfli, html[data-mavzu="tun"] .mini-portret.harf
 .logo { font-weight: 700 !important; letter-spacing: -.03em !important; }
 .yon-logo { font-weight: 700 !important; letter-spacing: -.035em !important; }
 .logo .logo-belgi, .yon-logo .logo-belgi { color: var(--qora) !important; }
+
+/* ===================================================================
+   Tipografiya va joylashuv — Apple darajasida sayqal (v141)
+   =================================================================== */
+h1, h2, h3, .markaz, header > p, .kichik-matn.markaz { text-wrap: balance; }
+.kichik-matn { font: 400 15px/1.45 var(--sans); }
+p.kichik-matn.markaz { font-size: 13px; line-height: 1.45; max-width: 46ch; margin-left: auto; margin-right: auto; }
+
+/* «Kim aytgan?» sarlavhasi: pill o'rniga yengil meta qator */
+.oyin-jonli { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 10px auto 0 !important;
+  font: 500 15px var(--sans) !important; color: var(--kulrang) !important; }
+.oyin-jonli .jonli-raqam { color: var(--qora) !important; font-weight: 600; font-variant-numeric: tabular-nums; }
+.oyin-jonli .jonli-ayir { color: var(--kulrang); opacity: .5; }
+#oyinSahifa > header > p { font: 400 17px/1.45 var(--sans) !important; color: var(--kulrang) !important; max-width: 36ch; margin: 8px auto 0 !important; }
+
+/* Izoh matnlari (footnote) */
+.jang-mavzu-izoh { margin: 14px 4px 0 !important; font: 400 13px/1.5 var(--sans) !important; color: var(--kulrang) !important; }
+
+/* Telegram guruh kartasi — oq karta, chapga tekislangan, bitta aniq tugma */
+.tg-guruh-karta { background: var(--qogoz) !important; color: var(--qora) !important; text-align: left !important; padding: 24px 22px !important;
+  border-radius: 20px !important; box-shadow: var(--karta-soya) !important; }
+.tg-guruh-karta h3 { margin: 0 0 8px !important; font: 700 22px/1.2 var(--sans) !important; letter-spacing: -.022em; color: var(--qora) !important; }
+.tg-guruh-karta > p { margin: 0 0 18px !important; max-width: 52ch !important; font: 400 15px/1.5 var(--sans) !important; color: var(--kulrang) !important; }
+.tg-guruh-tugma { display: inline-flex !important; align-items: center; padding: 11px 22px !important; border-radius: 999px !important; background: #2AABEE !important;
+  color: #fff !important; font: 600 15px var(--sans) !important; box-shadow: none !important; text-decoration: none; }
+.tg-guruh-tugma:hover { background: #1E9AD9 !important; }
+.tg-guruh-son { text-align: left !important; margin: 12px 0 0 !important; font: 400 13px var(--sans) !important; color: var(--kulrang) !important; }
+.tg-guruh-reyting .jang-mavzu-sarlavha { color: var(--kulrang) !important; }
+.tg-guruh-royxat a, .tg-guruh-royxat span { color: var(--qora) !important; }
+.tg-guruh-royxat small { color: var(--kulrang) !important; }
+
+/* Profil sozlamalari — Apple «Sozlamalar» guruhlangan ro'yxati */
+.profil-sozlamalar { margin: 28px 0 0 !important; padding: 0 !important; border: 0 !important; text-align: left !important; }
+.profil-sozlamalar > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 15px 18px !important;
+  background: var(--qogoz); border-radius: 14px; box-shadow: var(--karta-soya-k); font: 500 17px var(--sans) !important; color: var(--qora) !important; }
+.profil-sozlamalar > summary::-webkit-details-marker { display: none; }
+.profil-sozlamalar > summary::after { content: ""; width: 8px; height: 8px; margin-right: 4px; border-right: 2px solid var(--kulrang); border-bottom: 2px solid var(--kulrang);
+  transform: rotate(-45deg); transition: transform .2s; }
+.profil-sozlamalar[open] > summary::after { transform: rotate(45deg); }
+.profil-sozlamalar[open] { display: flex; flex-direction: column; gap: 12px !important; text-align: left !important; }
+.profil-sozlamalar .taxallus-quti, .profil-sozlamalar .hisob-quti, .profil-sozlamalar .eslatma-quti, .profil-sozlamalar .hisob-ochir {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px !important; padding: 16px 18px !important; margin: 0 !important;
+  background: var(--qogoz); border: 0 !important; border-radius: 14px; box-shadow: var(--karta-soya-k); text-align: left !important; }
+.soz-sarlavha, .profil-sozlamalar .eslatma-quti > b { font: 600 17px/1.3 var(--sans) !important; color: var(--qora); letter-spacing: -.01em; }
+.profil-sozlamalar .kichik-matn { margin: 0 !important; text-align: left !important; font: 400 15px/1.45 var(--sans) !important; color: var(--kulrang); }
+.soz-qiymat span { color: var(--qora); font-weight: 500; }
+.profil-sozlamalar .matn-tugma { align-self: flex-start !important; margin: 4px 0 0 !important; padding: 0 !important; background: none; border: 0;
+  font: 500 15px var(--sans) !important; color: var(--teri) !important; text-decoration: none !important; cursor: pointer; }
+.profil-sozlamalar .matn-tugma:hover { text-decoration: underline !important; }
+.profil-sozlamalar .hisob-quti .matn-tugma, .profil-sozlamalar .hisob-ochir .matn-tugma { color: #FF3B30 !important; }
+html[data-mavzu="tun"] .profil-sozlamalar .hisob-quti .matn-tugma, html[data-mavzu="tun"] .profil-sozlamalar .hisob-ochir .matn-tugma { color: #FF453A !important; }
+.profil-sozlamalar > a.matn-tugma { padding: 2px 18px !important; }
+.profil-sozlamalar .asosiy, .profil-sozlamalar .telegram-tugma, .profil-sozlamalar .google-tugma { align-self: flex-start; margin-top: 6px; }
+.profil-sozlamalar .belgilash { font: 400 15px var(--sans); color: var(--qora); }
+
+/* Seriya izohi */
+.seriya-quti + .kichik-matn.markaz { margin-top: 10px; }
+.profil-sozlamalar[open] > :not(summary) { margin-top: 12px !important; }
+.profil-sozlamalar > summary { margin-bottom: 0 !important; }
+.oyin-jonli { font: 500 13px var(--sans) !important; margin: 8px auto 0 !important; }
+#oyinSahifa > header > p { max-width: 40ch; margin-top: 12px !important; }

@@ -94,7 +94,7 @@ async function jangLobbi() {
   const meningTile = panjara.lastChild;
   const qidiruvchi = havola("#jang/qidir", "jang-qidiruvchi yashirin", "");
   q.append(qidiruvchi, panjara);
-  q.appendChild(yarat("p", "jang-mavzu-izoh", t("Savollar aralash: iqtiboslar va adabiyot. Raqib topilmasa — Kitobcha bot bilan o'ynaysiz. Javondagi kitob bo'yicha duel — Kitob javonim → kitob → «⚔ Duel».")));
+  q.appendChild(yarat("p", "jang-mavzu-izoh", t("Savollar aralash: iqtiboslar va adabiyot. Raqib topilmasa — Kitobcha bot bilan o'ynaysiz. Javondagi kitob bo'yicha duel — Kitob javonim → kitob → «Duel».")));
   const boshla = havola("#jang/qidir", "jang-katta-tugma", "");
   boshla.innerHTML = QILICH;
   const boshlaYozuv = yarat("span", "", t("Raqib qidirish"));

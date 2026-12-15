@@ -1094,7 +1094,7 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Bo'sh joyga qaysi so'z tushadi?": "Какое слово пропущено?",
   "Bu format bo'yicha duel qilib bo'lmaydi (PDF, EPUB, FB2, TXT yoki DOCX kerak).": "Для этого формата дуэль невозможна (нужен PDF, EPUB, FB2, TXT или DOCX).",
   "Bu kitobning fayli yo'q — avval kitob faylini biriktiring.": "У этой книги нет файла — сначала прикрепите файл.",
-  "Javoningizdagi kitob bo'yicha duel — Kitob javonim → kitob → «⚔ Duel».": "Дуэль по книге с вашей полки — Моя полка → книга → «⚔ Дуэль».",
+  "Javoningizdagi kitob bo'yicha duel — Kitob javonim → kitob → «Duel».": "Дуэль по книге с вашей полки — Моя полка → книга → «Дуэль».",
   "Kitob bo'yicha duel": "Дуэль по книге",
   "Kitob matni o'qilmoqda…": "Читаем текст книги…",
   "Kitob matnini o'qib bo'lmadi.": "Не удалось прочитать текст книги.",
@@ -1199,7 +1199,7 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Maqolni davom ettiring": "Продолжите пословицу",
   "Xalq maqollari va hikmatlari": "Узбекские пословицы и мудрости",
   "Aralash savollar": "Смешанные вопросы",
-  "Savollar aralash: iqtiboslar va adabiyot. Raqib topilmasa — Kitobcha bot bilan o'ynaysiz. Javondagi kitob bo'yicha duel — Kitob javonim → kitob → «⚔ Duel».": "Вопросы смешанные: цитаты и литература. Если соперник не найдётся — сыграете с ботом Kitobcha. Дуэль по книге с полки — Моя книжная полка → книга → «⚔ Дуэль».",
+  "Savollar aralash: iqtiboslar va adabiyot. Raqib topilmasa — Kitobcha bot bilan o'ynaysiz. Javondagi kitob bo'yicha duel — Kitob javonim → kitob → «Duel».": "Вопросы смешанные: цитаты и литература. Если соперник не найдётся — сыграете с ботом Kitobcha. Дуэль по книге с полки — Моя книжная полка → книга → «Дуэль».",
   "Hozir bot bilan o'ynash": "Играть с ботом сейчас",
   "{n} soniyada raqib topilmasa — Kitobcha bot bilan o'ynaysiz.": "Если за {n} с соперник не найдётся — сыграете с ботом Kitobcha.",
   "Mualliflar iqtiboslari": "Цитаты авторов",
@@ -1248,7 +1248,13 @@ Object.assign(TARJIMA.ru, Object.assign({
   "nishon": "наград",
   "kun seriya": "дней подряд",
   "sahifa": "страниц",
-  "Liga": "Лига"
+  "Liga": "Лига",
+  "Telegram hisobi": "Аккаунт Telegram",
+  "Google hisobi": "Аккаунт Google",
+  "Telegram orqali kirgansiz": "Вы вошли через Telegram",
+  "Bog'langan": "Привязан",
+  "Profil manzili": "Адрес профиля",
+  "Taxallusni o'zgartirish": "Изменить никнейм"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2336,7 +2342,7 @@ Object.assign(TARJIMA.en, Object.assign({
   "Bo'sh joyga qaysi so'z tushadi?": "Which word fills the gap?",
   "Bu format bo'yicha duel qilib bo'lmaydi (PDF, EPUB, FB2, TXT yoki DOCX kerak).": "A duel isn't possible for this format (PDF, EPUB, FB2, TXT or DOCX needed).",
   "Bu kitobning fayli yo'q — avval kitob faylini biriktiring.": "This book has no file — attach the book file first.",
-  "Javoningizdagi kitob bo'yicha duel — Kitob javonim → kitob → «⚔ Duel».": "Duel on a book from your shelf — My bookshelf → book → “⚔ Duel”.",
+  "Javoningizdagi kitob bo'yicha duel — Kitob javonim → kitob → «Duel».": "Duel on a book from your shelf — My bookshelf → book → “Duel”.",
   "Kitob bo'yicha duel": "Book duel",
   "Kitob matni o'qilmoqda…": "Reading the book text…",
   "Kitob matnini o'qib bo'lmadi.": "Couldn't read the book text.",
@@ -2440,7 +2446,7 @@ Object.assign(TARJIMA.en, Object.assign({
   "Maqolni davom ettiring": "Finish the proverb",
   "Xalq maqollari va hikmatlari": "Uzbek proverbs and sayings",
   "Aralash savollar": "Mixed questions",
-  "Savollar aralash: iqtiboslar va adabiyot. Raqib topilmasa — Kitobcha bot bilan o'ynaysiz. Javondagi kitob bo'yicha duel — Kitob javonim → kitob → «⚔ Duel».": "Mixed questions: quotes and literature. If no opponent is found, you play against Kitobcha bot. Duel on a book from your shelf — My bookshelf → book → “⚔ Duel”.",
+  "Savollar aralash: iqtiboslar va adabiyot. Raqib topilmasa — Kitobcha bot bilan o'ynaysiz. Javondagi kitob bo'yicha duel — Kitob javonim → kitob → «Duel».": "Mixed questions: quotes and literature. If no opponent is found, you play against Kitobcha bot. Duel on a book from your shelf — My bookshelf → book → “Duel”.",
   "Hozir bot bilan o'ynash": "Play the bot now",
   "{n} soniyada raqib topilmasa — Kitobcha bot bilan o'ynaysiz.": "If no opponent is found in {n} s, you'll play Kitobcha bot.",
   "Mualliflar iqtiboslari": "Authors' quotes",
@@ -2489,5 +2495,11 @@ Object.assign(TARJIMA.en, Object.assign({
   "nishon": "badges",
   "kun seriya": "day streak",
   "sahifa": "pages",
-  "Liga": "League"
+  "Liga": "League",
+  "Telegram hisobi": "Telegram account",
+  "Google hisobi": "Google account",
+  "Telegram orqali kirgansiz": "Signed in with Telegram",
+  "Bog'langan": "Linked",
+  "Profil manzili": "Profile address",
+  "Taxallusni o'zgartirish": "Change username"
 }, TARJIMA.en));
