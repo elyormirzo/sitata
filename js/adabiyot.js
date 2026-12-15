@@ -385,11 +385,8 @@ function adabiyotSavollari(k) {
 }
 
 // Viktorina sahifasidagi bo'lim: mavzular ro'yxati
-function adabiyotBolimi() {
-  const q = yarat("div", "adabiyot-bolim");
-  q.append(yarat("h3", "bolim-sarlavha", "📚 Maktab dasturi bo'yicha"),
-    yarat("p", "kichik-matn markaz", "Asarlar, qahramonlar va mualliflar — imtihon va olimpiadaga tayyorgarlik uchun"));
-  const panjara = yarat("div", "adabiyot-panjara");
+// Viktorina sahifasidagi umumiy panjaraga adabiyot yo'nalishlari kataklari (js/sahifalar.js — viktorinaBoshi)
+function adabiyotKataklari(panjara) {
   Object.entries(ADABIYOT_MAVZULARI).forEach(([k, mv]) => {
     const b = yarat("button", "adabiyot-karta"); b.type = "button";
     const rekord = xotiradanOl("sitataAdabiyot_" + k, null);
@@ -399,8 +396,6 @@ function adabiyotBolimi() {
     b.addEventListener("click", () => adabiyotniBoshla(k));
     panjara.appendChild(b);
   });
-  q.appendChild(panjara);
-  return q;
 }
 
 function adabiyotniBoshla(k) {

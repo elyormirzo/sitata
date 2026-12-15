@@ -1062,6 +1062,8 @@ a.post-ism:hover { text-decoration: underline; }
 .adabiyot-belgi { font-size: 28px; line-height: 1.1; }
 .adabiyot-karta b { font: 600 15px Lora, Georgia, serif; }
 .adabiyot-karta small { font: italic 12px Lora, Georgia, serif; color: var(--kulrang); }
+.adabiyot-karta.vik-asosiy { grid-column: 1 / -1; border-color: var(--teri); border-width: 2px; }
+.adabiyot-karta.vik-asosiy b { font-size: 18px; }
 .adabiyot-son { margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--zaytun); }
 .adabiyot-savol p { margin: 0; font: 600 21px/1.4 Lora, Georgia, serif; }
 .adabiyot-variantlar .vik-variant { justify-content: flex-start; text-align: left; }
@@ -1561,6 +1563,8 @@ body.jang-rejim .yon-panel, body.jang-rejim .lenta-plyus { display: none; }
 .jang-qator.men { border-color: var(--teri); box-shadow: 0 0 0 2px rgba(140,74,47,.2); }
 .jang-chaqir { flex: none; padding: 9px 14px; border: 0; border-radius: 12px; background: #58B523; color: #fff; font: 700 14px Inter, system-ui, sans-serif; cursor: pointer; }
 .jang-chaqir:disabled { opacity: .6; }
+.jang-chaqir-tugmalar { display: flex; gap: 6px; flex: none; }
+.jang-chaqir.ikkinchi { background: #6B7A8C; text-decoration: none; display: inline-flex; align-items: center; }
 .jang-orin { flex: none; min-width: 34px; text-align: center; font: 800 18px Inter, system-ui, sans-serif; color: var(--kulrang); }
 .jang-oz { flex: none; min-width: 30px; text-align: right; font: 800 15px Inter, system-ui, sans-serif; color: var(--kulrang); }
 .jang-oz.plus { color: var(--tm-3f8a2e, #3F8A2E); } .jang-oz.minus { color: #D23B3B; }

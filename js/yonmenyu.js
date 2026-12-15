@@ -2,23 +2,24 @@
 // Keng ekranda (1100px dan) chapda belgili doimiy menyu; telefonda ko'rinmaydi (u yerda «Menyu» tugmasi).
 
 const YON_BELGI = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-// Menyu bo'limlari — kompyuterdagi chap menyu ham, telefondagi «Menyu» ham shu ro'yxatdan quriladi
+// Menyu bo'limlari — kompyuterdagi chap menyu ham, telefondagi «Menyu» ham shu ro'yxatdan quriladi.
+// Yaqin sahifalar bitta band ostida, ichida tablar bilan (js/sahifalar.js — BOLIM_TABLARI):
+//   Reyting = haftalik liga · umumiy · duel reytingi;  Do'stlar = kitobdoshlar · birga o'qish.
+//   Karta yaratish — har bir iqtibosdagi tugma va bosh sahifadan.
 const MENYU_GURUHLAR = [
   ["Iqtiboslar", [
     ["lenta", "Lenta", '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],
     ["mualliflar", "Mualliflar", '<path d="M20 4C11 4 6 10 5 20M20 4c0 6-4 10-10 11M9 13h5"/>'],
-    ["karta", "Karta yaratish", '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>'],
   ]],
   ["O'yinlar", [
     ["kim-aytgan", "Kim aytgan?", '<path d="M7 7h4v4c0 3-1.5 5-4 6M15 7h4v4c0 3-1.5 5-4 6"/>'],
     ["viktorina", "Viktorina", '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>'],
-    ["duellar", "Duellar", '<circle cx="12" cy="12" r="7.4" fill="currentColor" fill-opacity=".1" stroke-width="1.3" stroke-opacity=".75"/><g transform="translate(12 12) rotate(-45)"><path d="M.3 -12.6 C-3.6 -10 -4 -5 -2.2 -1.6 L-.9 -2.4 L-1.6 .2 L0 1 C1.2 -.6 1.9 -3 1.8 -5.6 L.9 -5.2 L1.6 -7.6 C1.6 -9.6 1.1 -11.4 .3 -12.6Z" fill="currentColor" fill-opacity=".16" stroke-width="1.1"/><path d="M.3 -11.8 Q0 -2 0 9.8" stroke-width="1.05"/><path d="M0 -7.4 L-2.7 -9.2 M0 -4.2 L-2.8 -5.8" stroke-width=".65"/><path d="M-.8 9.4 L.8 9.4 L0 12.4Z" fill="currentColor" stroke="none"/></g><g transform="matrix(-1 0 0 1 24 0)"><g transform="translate(12 12) rotate(-45)"><path d="M.3 -12.6 C-3.6 -10 -4 -5 -2.2 -1.6 L-.9 -2.4 L-1.6 .2 L0 1 C1.2 -.6 1.9 -3 1.8 -5.6 L.9 -5.2 L1.6 -7.6 C1.6 -9.6 1.1 -11.4 .3 -12.6Z" fill="currentColor" fill-opacity=".16" stroke-width="1.1"/><path d="M.3 -11.8 Q0 -2 0 9.8" stroke-width="1.05"/><path d="M0 -7.4 L-2.7 -9.2 M0 -4.2 L-2.8 -5.8" stroke-width=".65"/><path d="M-.8 9.4 L.8 9.4 L0 12.4Z" fill="currentColor" stroke="none"/></g></g>'],
-    ["liga", "Haftalik liga", '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'],
+    ["duellar", "Duel", '<circle cx="12" cy="12" r="7.4" fill="currentColor" fill-opacity=".1" stroke-width="1.3" stroke-opacity=".75"/><g transform="translate(12 12) rotate(-45)"><path d="M.3 -12.6 C-3.6 -10 -4 -5 -2.2 -1.6 L-.9 -2.4 L-1.6 .2 L0 1 C1.2 -.6 1.9 -3 1.8 -5.6 L.9 -5.2 L1.6 -7.6 C1.6 -9.6 1.1 -11.4 .3 -12.6Z" fill="currentColor" fill-opacity=".16" stroke-width="1.1"/><path d="M.3 -11.8 Q0 -2 0 9.8" stroke-width="1.05"/><path d="M0 -7.4 L-2.7 -9.2 M0 -4.2 L-2.8 -5.8" stroke-width=".65"/><path d="M-.8 9.4 L.8 9.4 L0 12.4Z" fill="currentColor" stroke="none"/></g><g transform="matrix(-1 0 0 1 24 0)"><g transform="translate(12 12) rotate(-45)"><path d="M.3 -12.6 C-3.6 -10 -4 -5 -2.2 -1.6 L-.9 -2.4 L-1.6 .2 L0 1 C1.2 -.6 1.9 -3 1.8 -5.6 L.9 -5.2 L1.6 -7.6 C1.6 -9.6 1.1 -11.4 .3 -12.6Z" fill="currentColor" fill-opacity=".16" stroke-width="1.1"/><path d="M.3 -11.8 Q0 -2 0 9.8" stroke-width="1.05"/><path d="M0 -7.4 L-2.7 -9.2 M0 -4.2 L-2.8 -5.8" stroke-width=".65"/><path d="M-.8 9.4 L.8 9.4 L0 12.4Z" fill="currentColor" stroke="none"/></g></g>'],
+    ["reyting", "Reyting", '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'],
   ]],
   ["Kitobxonlik", [
     ["javon", "Kitob javonim", '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>'],
-    ["birga", "Birga o'qish", '<path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>'],
-    ["kitobdoshlar", "Kitobdoshlar", '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/>'],
+    ["kitobdoshlar", "Do'stlar", '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/>'],
     ["guruhlar", "Guruhlar", '<path d="M12 7V2.5l4 1.6-4 1.6M2 21h20M4 21v-9l8-5 8 5v9"/><path d="M10 21v-4h4v4M7.5 13.5h1M15.5 13.5h1"/>'],
   ]],
   ["", [

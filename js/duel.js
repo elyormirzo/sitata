@@ -1,18 +1,23 @@
-// ===== DO'ST BILAN DUEL =====
-// Kitobdoshingizni chaqirasiz: avval siz 10 ta savolga javob berasiz, u keyin xuddi shu savollarga javob beradi.
-// Manzillar: #duellar, #duel/yangi/<profil-id>, #duel/<id>. Baza: duellar, duelni_yakunla, duelni_rad_et — supabase/duel.sql
+// ===== NAVBATLI DUEL (do'st keyinroq o'ynaydi) =====
+// Onlayn duelning bir turi (js/jang.js): do'st hozir saytda bo'lmasa — avval siz 10 ta savolga javob berasiz,
+// u kirganda xuddi shu savollarga javob beradi. Do'stni chaqirish oynasida «⏳ Keyinroq» tugmasi.
+// Manzillar: #duellar/yangi/<profil-id> — darhol boshlanadi, #duel/<id> — natija yoki o'ynash.
+// Ro'yxat — «Mening duellarim» (#jang/mening) ichida. Baza: duellar, duelni_yakunla, duelni_rad_et — supabase/duel.sql
 
 const DUEL_IQTIBOS = { nom: "«Kim aytgan?»", belgi: "❝", izoh: "Iqtibos muallifini toping" };
-const duelMavzusi = (k) => (k === "iqtibos" ? DUEL_IQTIBOS : ADABIYOT_MAVZULARI[k]) || { nom: k, belgi: "❓" };
+const DUEL_ARALASH = { nom: "Aralash savollar", belgi: "🎲" };
+const duelMavzusi = (k) => (k === "iqtibos" ? DUEL_IQTIBOS : k === "aralash" ? DUEL_ARALASH : ADABIYOT_MAVZULARI[k]) || { nom: k, belgi: "❓" };
 
-// Duel savollari: adabiyot mavzusi yoki lentadagi iqtiboslar
-function duelSavollari(mavzu) {
-  if (mavzu !== "iqtibos") return adabiyotSavollari(mavzu);
-  return aralashtir(ochiqIqtiboslar(), Math.random).slice(0, 10).map((iq) => ({
-    savol: `«${iq.matn.length > 220 ? iq.matn.slice(0, 217) + "…" : iq.matn}» — kim aytgan?`,
-    togri: iq.muallif,
-    variantlar: aralashtir([iq.muallif, ...oxshashMualliflar(iq.muallif, 3)], Math.random),
-  }));
+// Savollar: aralash (onlayn dueldagi kabi) — iqtiboslar va adabiyot yo'nalishlari
+function duelSavollari(mavzu = "aralash") {
+  if (mavzu !== "iqtibos" && mavzu !== "aralash") return adabiyotSavollari(mavzu);
+  const iqtibosSavoli = (iq) => {
+    const matn = iqtibosMatni(iq);
+    return { savol: `«${matn.length > 220 ? matn.slice(0, 217) + "…" : matn}» — ${t("kim aytgan?")}`, togri: muallifNomi(iq.muallif),
+      variantlar: aralashtir([iq.muallif, ...oxshashMualliflar(iq.muallif, 3)], Math.random).map(muallifNomi) };
+  };
+  // jangSavollari("aralash") bilan bir xil tarkib, faqat savol matni tayyor holda (adabiyotSavoli ko'rsatadi)
+  return jangSavollari("aralash").map((sv) => (sv.s ? { savol: sv.s, togri: sv.togri, variantlar: sv.v } : iqtibosSavoli(IQTIBOSLAR[sv.i])));
 }
 
 function duelNatijasi(d, menId) {
@@ -32,114 +37,86 @@ async function kitobdoshlarRoyxati(m) {
   return idlar.map((id) => profillar[id]).filter(Boolean).sort((a, b) => a.ism.localeCompare(b.ism));
 }
 
-// ---------- #duellar ----------
-async function duellarniChiz(param) {
+// ---------- #duellar/yangi/<profil-id> — navbatli duelni darhol boshlash ----------
+async function navbatliDuel(raqibId) {
   const s = $("duellarSahifa");
   s.innerHTML = "";
-  const [qism, tanlanganId] = String(param || "").split("/");
-  if (qism && qism !== "yangi") { duelniChiz(qism); return; }
-  s.appendChild(yarat("h2", "sahifa-sarlavha", "⚔️ Duellar"));
-  s.appendChild(yarat("p", "kichik-matn markaz", "Kitobdoshingizni bellashuvga chaqiring: bir xil savollar — kim ko'p topadi?"));
+  s.appendChild(havola("#jang/chaqir", "orqaga", "← " + t("Do'stni duelga chaqirish")));
   const m = await profilniTekshir(s);
   if (!m) return;
-
-  // Yangi duel
-  const yangi = yarat("div", "karta-sozlama duel-yangi");
-  yangi.appendChild(yarat("b", "", "Yangi duel"));
-  const raqib = yarat("select", "tanlash");
-  const mavzu = yarat("select", "tanlash");
-  [["iqtibos", DUEL_IQTIBOS], ...Object.entries(ADABIYOT_MAVZULARI)].forEach(([k, mv]) => {
-    const o = yarat("option", "", `${mv.belgi} ${mv.nom}`); o.value = k; mavzu.appendChild(o);
-  });
-  const boshla = yarat("button", "asosiy", "⚔️ Duelni boshlash"); boshla.type = "button";
-  const xabar = yarat("p", "kichik-matn");
-  yangi.append(raqib, mavzu, boshla, xabar);
-  s.appendChild(yangi);
-
-  const royxatlar = yarat("div", "duel-royxatlar");
-  royxatlar.appendChild(yarat("p", "bosh-holat", "Yuklanmoqda…"));
-  s.appendChild(royxatlar);
-
-  const [dostlar, { data: duellar }] = await Promise.all([
-    kitobdoshlarRoyxati(m),
-    m.from("duellar").select("id,chaqiruvchi,raqib,mavzu,chaqiruvchi_ball,chaqiruvchi_togri,raqib_ball,raqib_togri,holat,yaratilgan,savollar").order("yaratilgan", { ascending: false }).limit(60),
-  ]);
-  if (!dostlar.length) {
-    raqib.disabled = mavzu.disabled = boshla.disabled = true;
-    const o = yarat("option", "", "Hali kitobdoshingiz yo'q"); raqib.appendChild(o);
-    xabar.append("Duel faqat kitobdoshlar bilan o'ynaladi. ", havola("#kitobdoshlar", "", "Kitobdosh qo'shish →"));
-  } else dostlar.forEach((p) => { const o = yarat("option", "", p.ism + (p.taxallus ? " @" + p.taxallus : "")); o.value = p.id; o.selected = p.id === tanlanganId; raqib.appendChild(o); });
-
-  boshla.addEventListener("click", () => {
-    const r = dostlar.find((p) => p.id === raqib.value);
-    if (!r) return;
-    const k = mavzu.value;
-    const savollar = duelSavollari(k);
-    if (savollar.length < 3) { xabar.textContent = "Bu mavzuda savollar yetarli emas."; return; }
+  const r = (await profillarniOl(m, [raqibId]))[raqibId];
+  if (!r) { s.appendChild(yarat("p", "bosh-holat", t("Kitobxon topilmadi."))); return; }
+  const savollar = duelSavollari("aralash");
+  const q = yarat("div", "vik-quti markaz");
+  q.append(yarat("p", "katta-belgi", "⏳"), yarat("h3", "", t("{n} bilan navbatli duel", { n: r.ism })),
+    yarat("p", "", t("Avval siz {s} ta savolga javob berasiz. {n} saytga kirganda xuddi shu savollarga javob beradi — natijani bildirishnomada bilasiz.", { s: savollar.length, n: r.ism })));
+  const b = yarat("button", "asosiy", t("Boshlash")); b.type = "button";
+  q.appendChild(b);
+  s.appendChild(q);
+  b.addEventListener("click", () => {
     adab = {
-      k, belgi: duelMavzusi(k).belgi, savollar, i: 0, ball: 0, togri: 0, sahifaId: "duellarSahifa",
+      k: "aralash", belgi: DUEL_ARALASH.belgi, savollar, i: 0, ball: 0, togri: 0, sahifaId: "duellarSahifa",
       yakun: async () => {
         const sh = $("duellarSahifa");
         sh.innerHTML = "";
-        const q = yarat("div", "vik-quti markaz");
-        q.append(yarat("p", "katta-belgi", "⚔️"), yarat("p", "katta-son", `${adab.togri} / ${savollar.length}`), yarat("p", "", "Chaqiruv yuborilmoqda…"));
-        sh.appendChild(q);
+        const q2 = yarat("div", "vik-quti markaz");
+        q2.append(yarat("p", "katta-belgi", "⚔️"), yarat("p", "katta-son", `${adab.togri} / ${savollar.length}`), yarat("p", "", t("Chaqiruv yuborilmoqda…")));
+        sh.appendChild(q2);
         const { data, error } = await m.from("duellar").insert({
-          raqib: r.id, mavzu: k, savollar, chaqiruvchi_ball: Math.min(400, adab.ball), chaqiruvchi_togri: adab.togri,
+          raqib: r.id, mavzu: "aralash", savollar, chaqiruvchi_ball: Math.min(400, adab.ball), chaqiruvchi_togri: adab.togri,
         }).select("id").single();
-        q.lastChild.textContent = error
-          ? (/row-level/.test(error.message || "") ? "Yuborilmadi: kutilayotgan chaqiruvlaringiz ko'p (10 ta) — avval ular o'ynasin." : "Yuborilmadi — internetni tekshiring.")
-          : `${r.ism}ga chaqiruv yuborildi! U o'ynagach, natijani bildirishnoma orqali bilasiz.`;
-        q.appendChild(havola("#duellar", "asosiy", "Duellarga qaytish"));
-        if (data) q.appendChild(havola("#duel/" + data.id, "barchasi", "Duel sahifasi →"));
+        q2.lastChild.textContent = error
+          ? (/row-level/.test(error.message || "") ? t("Yuborilmadi: kutilayotgan chaqiruvlaringiz ko'p (10 ta) — avval ular o'ynasin.") : t("Yuborilmadi — internetni tekshiring."))
+          : t("{n}ga chaqiruv yuborildi! U o'ynagach, natijani bildirishnoma orqali bilasiz.", { n: r.ism });
+        q2.appendChild(havola("#jang/mening", "asosiy", t("Mening duellarim")));
+        if (data) q2.appendChild(havola("#duel/" + data.id, "barchasi", t("Duel sahifasi →")));
       },
     };
     adabiyotSavoli();
   });
+}
 
-  // Ro'yxatlar
-  royxatlar.innerHTML = "";
-  const hammasi = duellar || [];
+// «Mening duellarim» ichidagi navbatli duellar: sizni chaqirishgan, javob kutilayotgan, natijalar
+async function navbatliDuellarRoyxati(m, konteyner) {
+  const { data } = await m.from("duellar").select("id,chaqiruvchi,raqib,mavzu,chaqiruvchi_ball,chaqiruvchi_togri,raqib_ball,raqib_togri,holat,yaratilgan").order("yaratilgan", { ascending: false }).limit(40);
+  const hammasi = data || [];
+  if (!hammasi.length) return 0;
   const profillar = await profillarniOl(m, hammasi.flatMap((d) => [d.chaqiruvchi, d.raqib]));
   const kutyapti = hammasi.filter((d) => d.holat === "kutmoqda" && d.raqib === mening.id);
   const yuborilgan = hammasi.filter((d) => d.holat === "kutmoqda" && d.chaqiruvchi === mening.id);
   const tugagan = hammasi.filter((d) => d.holat === "tugadi");
-  const stat = { yutdi: 0, durang: 0, yutqazdi: 0 };
-  tugagan.forEach((d) => { stat[duelNatijasi(d, mening.id)]++; });
-  if (tugagan.length) royxatlar.appendChild(yarat("p", "duel-stat", `🏆 ${stat.yutdi} g'alaba · 🤝 ${stat.durang} durang · 😅 ${stat.yutqazdi} mag'lubiyat`));
-
   const qator = (d) => {
     const menChaqirdim = d.chaqiruvchi === mening.id;
     const u = profillar[menChaqirdim ? d.raqib : d.chaqiruvchi] || { ism: "Kitobxon" };
     const mv = duelMavzusi(d.mavzu);
     const a = havola("#duel/" + d.id, "duel-qator", "");
     a.appendChild(avatarEl(u, 40, "kichik"));
-    const t = yarat("div", "");
-    t.append(yarat("b", "", u.ism), yarat("span", "kichik-matn", `${mv.belgi} ${mv.nom} · ${vaqtOldin(d.yaratilgan)}`));
-    a.appendChild(t);
+    const tt = yarat("div", "");
+    tt.append(yarat("b", "", u.ism), yarat("span", "kichik-matn", `⏳ ${mv.belgi} ${t(mv.nom)} · ${vaqtOldin(d.yaratilgan)}`));
+    a.appendChild(tt);
     const n = duelNatijasi(d, mening.id);
     if (n) {
       const [men, u2] = menChaqirdim ? [d.chaqiruvchi_togri, d.raqib_togri] : [d.raqib_togri, d.chaqiruvchi_togri];
       a.appendChild(yarat("span", "duel-hisob " + n, `${men} : ${u2}`));
-    } else a.appendChild(yarat("span", "duel-hisob", menChaqirdim ? "kutilmoqda" : "o'ynash →"));
+    } else a.appendChild(yarat("span", "duel-hisob", menChaqirdim ? t("kutilmoqda") : t("o'ynash →")));
     return a;
   };
   const bolimQosh = (sarlavha, royxat) => {
     if (!royxat.length) return;
-    royxatlar.appendChild(yarat("h3", "bolim-sarlavha", sarlavha));
-    const q = yarat("div", "royxat"); royxat.forEach((d) => q.appendChild(qator(d))); royxatlar.appendChild(q);
+    konteyner.appendChild(yarat("h3", "bolim-sarlavha", sarlavha));
+    const q = yarat("div", "royxat"); royxat.forEach((d) => q.appendChild(qator(d))); konteyner.appendChild(q);
   };
-  bolimQosh("🔔 Sizni chaqirishdi", kutyapti);
-  bolimQosh("⏳ Javob kutilmoqda", yuborilgan);
-  bolimQosh("📜 Natijalar", tugagan.slice(0, 20));
-  if (!hammasi.length) royxatlar.appendChild(yarat("p", "bosh-holat", "Hali duel yo'q — birinchisini boshlang!"));
+  bolimQosh("🔔 " + t("Sizni chaqirishdi"), kutyapti);
+  bolimQosh("⏳ " + t("Javob kutilmoqda"), yuborilgan);
+  bolimQosh("📜 " + t("Navbatli duellar natijalari"), tugagan.slice(0, 10));
+  return kutyapti.length;
 }
 
 // ---------- #duel/<id> ----------
 async function duelniChiz(id) {
   const s = $("duellarSahifa");
   s.innerHTML = "";
-  s.appendChild(havola("#duellar", "orqaga", "← Duellar"));
+  s.appendChild(havola("#jang/mening", "orqaga", "← " + t("Mening duellarim")));
   const m = await profilniTekshir(s);
   if (!m) return;
   const { data: d } = await m.from("duellar").select("*").eq("id", Number(id)).maybeSingle();
@@ -153,12 +130,12 @@ async function duelniChiz(id) {
   if (d.holat === "kutmoqda" && d.raqib === mening.id) {
     const q = yarat("div", "vik-quti markaz");
     q.append(yarat("p", "katta-belgi", "⚔️"), yarat("h3", "", `${ch.ism} sizni duelga chaqirdi`),
-      yarat("p", "", `${mv.belgi} ${mv.nom} · ${n} ta savol`),
+      yarat("p", "", `${mv.belgi} ${t(mv.nom)} · ${n} ta savol`),
       yarat("p", "eng-yaxshi", `${ch.ism}: ${d.chaqiruvchi_togri} / ${n} to'g'ri`),
       yarat("p", "kichik-matn", "Undan ko'p toping — teng bo'lsa, tezroq javob bergan (ko'p ball olgan) yutadi."));
     const b = yarat("button", "asosiy", "Boshlash"); b.type = "button";
     const rad = yarat("button", "matn-tugma", "Rad etish"); rad.type = "button";
-    rad.addEventListener("click", async () => { if (!confirm("Duelni rad etasizmi?")) return; await m.rpc("duelni_rad_et", { p_id: d.id }); location.hash = "#duellar"; });
+    rad.addEventListener("click", async () => { if (!confirm("Duelni rad etasizmi?")) return; await m.rpc("duelni_rad_et", { p_id: d.id }); location.hash = "#jang/mening"; });
     b.addEventListener("click", () => {
       adab = {
         k: d.mavzu, belgi: mv.belgi, savollar: d.savollar, i: 0, ball: 0, togri: 0, sahifaId: "duellarSahifa",
@@ -186,7 +163,7 @@ async function duelniChiz(id) {
   const natija = duelNatijasi(d, d.chaqiruvchi);
   karta.append(tomon(ch, d.chaqiruvchi_togri, d.chaqiruvchi_ball, natija === "yutdi"), yarat("span", "duel-vs", "VS"),
     tomon(rq, d.raqib_togri, d.raqib_ball, natija === "yutqazdi"));
-  s.appendChild(yarat("p", "kichik-matn markaz", `${mv.belgi} ${mv.nom}`));
+  s.appendChild(yarat("p", "kichik-matn markaz", `${mv.belgi} ${t(mv.nom)}`));
   s.appendChild(karta);
   const holat = d.holat === "rad" ? `${rq.ism} duelni rad etdi.` : d.holat !== "tugadi" ? `${rq.ism} hali o'ynamadi.`
     : natija === "durang" ? "Durang! 🤝" : `${(natija === "yutdi" ? ch : rq).ism} yutdi! 🏆`;

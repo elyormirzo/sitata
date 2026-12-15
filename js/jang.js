@@ -93,20 +93,23 @@ async function jangLobbi() {
   const nishon = yarat("span", "jang-onlayn-son", "…"); onlayn.appendChild(nishon);
   panjara.append(onlayn, tile("#jang/reyting", "Eng zo'rlari", "Reytingni ko'ring", "oltin", "🏆"),
     tile("#jang/chaqir", "Do'stni duelga chaqirish", "", "", "👥"), tile("#jang/mening", "Mening duellarim", "", "", "📋"));
+  const meningTile = panjara.lastChild;
   const qidiruvchi = havola("#jang/qidir", "jang-qidiruvchi yashirin", "");
   q.append(qidiruvchi, panjara);
   q.appendChild(yarat("p", "jang-mavzu-izoh", t("Savollar aralash: iqtiboslar va adabiyot. Raqib topilmasa — Kitobcha bot bilan o'ynaysiz. Javondagi kitob bo'yicha duel — Kitob javonim → kitob → «⚔ Duel».")));
-  q.appendChild(havola("#duellar/eski", "jang-eski", "Kitobdosh bilan navbatma-navbat duel (eski) →"));
   const boshla = havola("#jang/qidir", "jang-katta-tugma", "");
   boshla.innerHTML = QILICH;
   const boshlaYozuv = yarat("span", "", t("Raqib qidirish"));
   boshla.appendChild(boshlaYozuv);
   q.appendChild(yarat("div", "jang-pastki")).appendChild(boshla);
 
-  const [{ data: r }, { data: on }] = await Promise.all([
+  const [{ data: r }, { data: on }, { count: chaqiruvlar }] = await Promise.all([
     m.from("jang_reyting").select("ball,janglar,yutuq").eq("profil_id", mening.id).maybeSingle(),
     m.rpc("onlayn_oyinchilar"),
+    m.from("duellar").select("id", { count: "exact", head: true }).eq("raqib", mening.id).eq("holat", "kutmoqda"),
   ]);
+  // Do'stlar navbatli duelga chaqirgan bo'lsa — «Mening duellarim» ustida belgi
+  if (chaqiruvlar) meningTile.appendChild(yarat("span", "jang-onlayn-son", "🔔 " + chaqiruvlar));
   const ball = r ? r.ball : 0, d = jangDarajasi(ball);
   stat.append(ustun(d.belgi, d.nom, "daraja"), ustun(String(ball), "ball", "ball"), ustun(String(r ? r.janglar : 0), "duellar"));
   nishon.textContent = "● " + ((on && on.soni) || 1);
@@ -515,6 +518,7 @@ async function jangOnlayn() {
 async function jangReytingi() {
   const s = $("duellarSahifa");
   jangRoyxatBoshi(s, "🏆 Eng zo'rlari");
+  s.querySelector(".orqaga")?.remove();   // Reyting bo'limining «⚔️ Duel» tabi — tepada tablar bor
   const m = await profilniTekshir(s);
   if (!m) return;
   const { data } = await m.rpc("jang_reytingi");
@@ -534,9 +538,18 @@ async function jangMening() {
   jangRoyxatBoshi(s, "📋 Mening duellarim");
   const m = await profilniTekshir(s);
   if (!m) return;
-  const { data } = await m.from("janglar").select("id,a,b,bot,a_ball,b_ball,natija,a_ozgarish,b_ozgarish,tugadi").eq("holat", "tugadi").order("tugadi", { ascending: false }).limit(30);
+  const navbatli = yarat("div", "duel-royxatlar");
+  s.appendChild(navbatli);
+  const [{ data }] = await Promise.all([
+    m.from("janglar").select("id,a,b,bot,a_ball,b_ball,natija,a_ozgarish,b_ozgarish,tugadi").eq("holat", "tugadi").order("tugadi", { ascending: false }).limit(30),
+    typeof navbatliDuellarRoyxati === "function" ? navbatliDuellarRoyxati(m, navbatli) : null,
+  ]);
   const r = data || [];
-  if (!r.length) { s.appendChild(yarat("p", "bosh-holat", "Hali duel o'ynamadingiz.")); s.appendChild(havola("#jang/qidir", "jang-katta-tugma", "Raqib qidirish")); return; }
+  if (!r.length) {
+    if (!navbatli.children.length) s.appendChild(yarat("p", "bosh-holat", "Hali duel o'ynamadingiz."));
+    s.appendChild(havola("#jang/qidir", "jang-katta-tugma", "Raqib qidirish")); return;
+  }
+  if (navbatli.children.length) s.appendChild(yarat("h3", "bolim-sarlavha", "⚡ " + t("Onlayn duellar")));
   const profillar = await profillarniOl(m, r.flatMap((d) => [d.a, d.b]).filter(Boolean));
   const q = yarat("div", "jang-royxat");
   r.forEach((d) => {
@@ -560,11 +573,16 @@ async function jangChaqir() {
   const m = await profilniTekshir(s);
   if (!m) return;
   const dostlar = await kitobdoshlarRoyxati(m);
-  s.appendChild(yarat("p", "kichik-matn markaz", "Kitobdoshingizni tanlang — unga bildirishnoma va Telegram'da xabar boradi. 90 soniya ichida qabul qilsa, duel boshlanadi."));
+  s.appendChild(yarat("p", "kichik-matn markaz", t("⚡ Hozir — do'stingizga xabar boradi, 90 soniya ichida qabul qilsa, birga o'ynaysiz. ⏳ Keyinroq — siz hozir o'ynaysiz, u saytga kirganda xuddi shu savollarga javob beradi.")));
   if (!dostlar.length) { s.appendChild(yarat("p", "bosh-holat", "Hali kitobdoshingiz yo'q.")); s.append(havola("#kitobdoshlar", "asosiy", "Kitobdosh qo'shish"), havola("#jang/onlayn", "barchasi", "Onlayn o'yinchilarni chaqirish →")); return; }
   const { data: rey } = await m.from("jang_reyting").select("profil_id,ball").in("profil_id", dostlar.map((p) => p.id));
   const ball = {}; (rey || []).forEach((r) => { ball[r.profil_id] = r.ball; });
   const q = yarat("div", "jang-royxat");
-  dostlar.forEach((p) => { const b = yarat("button", "jang-chaqir", "✒️ Chaqirish"); b.type = "button"; b.addEventListener("click", () => chaqirish(m, p, b)); q.appendChild(oyinchiQatori({ ...p, ball: ball[p.id] || 0 }, b)); });
+  dostlar.forEach((p) => {
+    const tugmalar = yarat("div", "jang-chaqir-tugmalar");
+    const b = yarat("button", "jang-chaqir", "⚡ " + t("Hozir")); b.type = "button"; b.addEventListener("click", () => chaqirish(m, p, b));
+    tugmalar.append(b, havola("#duellar/yangi/" + p.id, "jang-chaqir ikkinchi", "⏳ " + t("Keyinroq")));
+    q.appendChild(oyinchiQatori({ ...p, ball: ball[p.id] || 0 }, tugmalar));
+  });
   s.appendChild(q);
 }

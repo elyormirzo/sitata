@@ -123,16 +123,30 @@ function joriyYol() {
 
 let viktorinaTaymeri = null;
 
-// Daraja va Reyting — profil ichidagi tablar: #profilim/daraja, #profilim/reyting (eski #daraja, #reyting ham ishlaydi)
-const PROFIL_TABLARI = [["", "Profil"], ["daraja", "Daraja"], ["reyting", "Reyting"]];
-
-function profilTablariniChiz(tab) {
-  const t = $("profilTablar");
-  t.innerHTML = "";
-  PROFIL_TABLARI.forEach(([k, nom]) => {
-    const a = havola("#profilim" + (k ? "/" + k : ""), "manba-tab" + (k === tab ? " faol" : ""), nom);
-    if (k === tab) a.setAttribute("aria-current", "page");
-    t.appendChild(a);
+// Bo'lim tablari: bir-biriga yaqin sahifalar bitta bo'lim ostida, tepasida tablar bilan.
+// [menyudagi band, [[manzil, nom], ...]] — manzil joriy yo'lga mos kelsa, shu tablar chiqadi va menyuda shu band belgilanadi.
+const BOLIM_TABLARI = [
+  ["reyting", [["liga", "🏆 Haftalik liga"], ["reyting", "📊 Umumiy"], ["jang/reyting", "⚔️ Duel"]]],
+  ["kitobdoshlar", [["kitobdoshlar", "👥 Kitobdoshlar"], ["birga", "📖 Birga o'qish"]]],   // ularning iqtiboslari — Lenta → «Kitobdoshlar» tabi
+  ["profilim", [["profilim", "Profil"], ["profilim/daraja", "Daraja"]]],
+];
+// Joriy yo'l qaysi bo'lim tablariga tegishli: { band, tablar, faol } yoki null
+function bolimTablari(nom, param) {
+  const yol = nom + (param ? "/" + param : "");
+  for (const [band, tablar] of BOLIM_TABLARI) {
+    // Eng uzun mos keladigan tab (profilim/daraja > profilim); profilim ichidagi sozlamalar — Profil tabi
+    const mos = tablar.filter(([k]) => yol === k || (yol.startsWith(k + "/") && !tablar.some(([x]) => x !== k && yol.startsWith(x))));
+    if (mos.length) return { band, tablar, faol: mos[0][0] };
+  }
+  return null;
+}
+function bolimTablariniChiz(bt) {
+  const el = $("profilTablar");
+  el.innerHTML = "";
+  bt.tablar.forEach(([k, nom]) => {
+    const a = havola("#" + k, "manba-tab" + (k === bt.faol ? " faol" : ""), t(nom));
+    if (k === bt.faol) a.setAttribute("aria-current", "page");
+    el.appendChild(a);
   });
 }
 
@@ -166,28 +180,33 @@ function sahifaniKor() {
     param = "sozlamalar"; nom = "profilim";
     history.replaceState(null, "", location.pathname + location.search + "#profilim/" + param);
   }
-  if (nom === "daraja" || nom === "reyting") {          // eski manzillar → profil tablari
+  if (nom === "daraja") {                               // eski manzil → profil tabi
     param = nom; nom = "profilim";
     history.replaceState(null, "", location.pathname + location.search + "#profilim/" + param);
   }
+  if (nom === "profilim" && param === "reyting") {      // reyting endi alohida bo'lim
+    nom = "reyting"; param = "";
+    history.replaceState(null, "", location.pathname + location.search + "#reyting");
+  }
   if (nom !== "profilim" && !SARLAVHALAR[nom]) nom = "lenta";
-  const profilTab = nom === "profilim" ? (["daraja", "reyting"].includes(param) ? param : "") : null;
+  const profilTab = nom === "profilim" ? (param === "daraja" ? param : "") : null;
   const bolim = nom === "profilim" ? (profilTab || "profil") : (nom === "guruh" || nom === "qoshil") ? "guruhlar" : (nom === "duel" || nom === "jang") ? "duellar" : nom;
-  const korinadigan = nom === "profilim" ? ["profiltab", bolim] : [bolim];
+  const bt = bolimTablari(nom, param);
+  const korinadigan = bt ? ["profiltab", bolim] : [bolim];
 
   clearInterval(viktorinaTaymeri);
   document.querySelectorAll(".sahifa").forEach((s) => s.classList.toggle("yashirin", !korinadigan.includes(s.dataset.sahifa)));
-  document.querySelectorAll("#menyu a, .yon-menyu a[data-yol]").forEach((a) => a.classList.toggle("faol", a.dataset.yol === nom || a.dataset.yol === bolim));
+  document.querySelectorAll("#menyu a, .yon-menyu a[data-yol]").forEach((a) => a.classList.toggle("faol", (bt ? a.dataset.yol === bt.band : a.dataset.yol === nom || a.dataset.yol === bolim)));
   menyuniYop();
   document.title = t(SARLAVHALAR[bolim]);
-  if (profilTab !== null) profilTablariniChiz(profilTab);
+  if (bt) bolimTablariniChiz(bt);
 
   const chizuvchilar = {
     bosh: boshniChiz, viktorina: viktorinaBoshi, lenta: () => lentaniChiz(param), mualliflar: mualliflarniChiz,
     muallif: () => muallifniChiz(param), karta: () => kartaniChiz(param), reyting: reytingniChiz,
-    profilim: () => (profilTab === "daraja" ? darajaChiz() : profilTab === "reyting" ? reytingniChiz() : profilimniChiz()), profil: () => profilSahifasiniKor(param), admin: adminniChiz,
+    profilim: () => (profilTab === "daraja" ? darajaChiz() : profilimniChiz()), profil: () => profilSahifasiniKor(param), admin: adminniChiz,
     kitobdoshlar: kitobdoshlarniChiz, birga: () => birgaChiz(param),
-    xulosa: () => xulosaniChiz(param), duellar: () => (typeof jangLobbi === "function" && param !== "eski" && !String(param || "").startsWith("yangi") && !/^\d+$/.test(param || "") ? jangLobbi() : duellarniChiz(param === "eski" ? "" : param)), duel: () => duelniChiz(param), jang: () => jangniChiz(param),
+    xulosa: () => xulosaniChiz(param), duellar: () => duellarYoli(param), duel: () => duelniChiz(param), jang: () => jangniChiz(param),
     guruhlar: guruhlarniChiz, guruh: () => guruhniChiz(param), qoshil: () => qoshilishniChiz(param), daraja: darajaChiz, liga: ligaChiz, javon: javonChiz,
   };
   if (chizuvchilar[nom]) chizuvchilar[nom]();
@@ -535,23 +554,33 @@ function oxshashMualliflar(ism, soni) {
     .sort((a, b) => b.ball - a.ball).slice(0, soni).map((o) => o.x);
 }
 
+// #duellar — onlayn duel lobbisi; #duellar/yangi/<id> — do'stni navbatli duelga chaqirish; #duellar/<id> — eski havolalar
+function duellarYoli(param) {
+  const p = String(param || "");
+  if (p.startsWith("yangi/")) return navbatliDuel(p.slice(6));
+  if (/^\d+$/.test(p)) return duelniChiz(p);
+  if (p === "eski") { location.replace("#jang/mening"); return; }
+  return jangLobbi();
+}
+
+// Viktorina — bitta katakli sahifa: birinchi katak «Kim aytgan?» (iqtiboslar), keyin adabiyot yo'nalishlari (o'zbekcha)
 function viktorinaBoshi() {
   const s = $("viktorinaSahifa");
   s.innerHTML = "";
   s.appendChild(yarat("h2", "sahifa-sarlavha", t("Viktorina")));
-  const quti = yarat("div", "vik-quti markaz");
+  s.appendChild(yarat("p", "kichik-matn markaz", t("Yo'nalishni tanlang: 10 ta savol, har biriga 4 ta variant.")));
+  const panjara = yarat("div", "adabiyot-panjara");
   const savollar = Math.min(VIKTORINA_SAVOLLARI, ochiqIqtiboslar().length);
-  quti.append(yarat("p", "katta-belgi", "?"),
-    yarat("p", "", t("{n} ta savol. Iqtibos chiqadi — 4 ta variantdan muallifini tanlang. Har bir savolga {s} soniya.", { n: savollar, s: VIKTORINA_SONIYA })),
-    yarat("p", "kichik-matn", t("To'g'ri javob — 10 ball, ortib qolgan har bir soniya — yana 1 ball.")));
   const enYaxshi = xotiradanOl("sitataViktorina", 0);
-  if (enYaxshi) quti.appendChild(yarat("p", "eng-yaxshi", t("Eng yaxshi natijangiz: {n} ball", { n: enYaxshi })));
-  const b = yarat("button", "asosiy", t("Boshlash")); b.type = "button";
-  b.addEventListener("click", viktorinaniBoshla);
-  quti.appendChild(b);
-  s.appendChild(quti);
-  if (BAZA_YOQIQ && TIL === "uz") s.appendChild(havola("#duellar", "duel-havola", "⚔️ Do'stingiz bilan duel — kim ko'p topadi?"));
-  if (typeof adabiyotBolimi === "function" && TIL === "uz") s.appendChild(adabiyotBolimi());   // maktab dasturi — o'zbek adabiyoti
+  const iq = yarat("button", "adabiyot-karta vik-asosiy"); iq.type = "button";
+  iq.append(yarat("span", "adabiyot-belgi", "❝"), yarat("b", "", t("Kim aytgan?")),
+    yarat("small", "", t("Iqtibos chiqadi — muallifini toping. Har savolga {s} soniya.", { s: VIKTORINA_SONIYA })),
+    yarat("span", "adabiyot-son", enYaxshi ? t("Eng yaxshi natijangiz: {n} ball", { n: enYaxshi }) : t("{n} ta savol", { n: savollar })));
+  iq.addEventListener("click", viktorinaniBoshla);
+  panjara.appendChild(iq);
+  if (typeof adabiyotKataklari === "function" && TIL === "uz") adabiyotKataklari(panjara);   // maktab dasturi — o'zbek adabiyoti
+  s.appendChild(panjara);
+  if (BAZA_YOQIQ) s.appendChild(havola("#duellar", "duel-havola", t("⚔️ Do'stingiz bilan duel — kim ko'p topadi?")));
 }
 
 function viktorinaniBoshla() {

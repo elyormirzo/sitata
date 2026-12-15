@@ -5,8 +5,8 @@
 const QIDIRUV_BOLIMLARI = [
   ["#lenta", "Lenta"], ["#kim-aytgan", "Kim aytgan?"], ["#viktorina", "Viktorina"], ["#duellar", "Duellar"],
   ["#javon", "Kitob javonim"], ["#guruhlar", "Sinf va guruhlar"], ["#kitobdoshlar", "Kitobdoshlar"], ["#birga", "Birga o'qiymiz"],
-  ["#mualliflar", "Mualliflar"], ["#liga", "Haftalik liga"], ["#karta", "Karta yaratish"], ["#profilim", "Profilim"],
-  ["#profilim/daraja", "Darajam"], ["#profilim/reyting", "Reyting"], ["#xulosa", "Yillik xulosa"], ["#qoidalar", "Qanday o'ynash"],
+  ["#mualliflar", "Mualliflar"], ["#reyting", "Reyting"], ["#liga", "Haftalik liga"], ["#karta", "Karta yaratish"], ["#profilim", "Profilim"],
+  ["#profilim/daraja", "Darajam"], ["#xulosa", "Yillik xulosa"], ["#qoidalar", "Qanday o'ynash"],
   ["#haqida", "Loyiha haqida"], ["#telegram", "Telegram'ni ulash"],
 ];
 
