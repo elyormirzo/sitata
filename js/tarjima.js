@@ -115,7 +115,7 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Iqtibos matni…": "Текст цитаты…",
   "Iqtibos rasmi": "Фото цитаты",
   "✎ qayta tahrirlash": "✎ редактировать снова",
-  "Suratga olish": "Сделать фото",
+  "Suratga olish": "Сфотографировать",
   "Galereyadan": "Из галереи",
   "Kitob sahifasi yoki ko'chadagi yozuvni rasmga tushirib, kerakli qismini qirqing va belgilang:": "Сфотографируйте страницу книги или надпись на улице, обрежьте и выделите нужное:",
   "Sahifa (ixtiyoriy)": "Страница (необязательно)",
@@ -1283,7 +1283,15 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Tavsiya etiladi": "Рекомендуем",
   "Guruh kodi yoki havolasi": "Код или ссылка группы",
   "Guruh ochish": "Создать группу",
-  "siz ochgansiz": "вы создали"
+  "siz ochgansiz": "вы создали",
+  "Manba": "Источник",
+  "sah.": "стр.",
+  "Izoh (ixtiyoriy)": "Подпись (необязательно)",
+  "Boshqa manba": "Другой источник",
+  "Boshqa kitob…": "Другая книга…",
+  "Manbasiz": "Без источника",
+  "Kitobdoshlaringiz ko'radi": "Увидят ваши книголюбы",
+  "Qayerda ko'rdingiz? (ixtiyoriy)": "Где вы это видели? (необязательно)"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2559,5 +2567,13 @@ Object.assign(TARJIMA.en, Object.assign({
   "Tavsiya etiladi": "Suggested for you",
   "Guruh kodi yoki havolasi": "Group code or link",
   "Guruh ochish": "Create a group",
-  "siz ochgansiz": "created by you"
+  "siz ochgansiz": "created by you",
+  "Manba": "Source",
+  "sah.": "p.",
+  "Izoh (ixtiyoriy)": "Caption (optional)",
+  "Boshqa manba": "Other source",
+  "Boshqa kitob…": "Another book…",
+  "Manbasiz": "No source",
+  "Kitobdoshlaringiz ko'radi": "Your reading friends will see it",
+  "Qayerda ko'rdingiz? (ixtiyoriy)": "Where did you see it? (optional)"
 }, TARJIMA.en));

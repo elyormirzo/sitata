@@ -1134,3 +1134,48 @@ html .guruh-belgi.plyus, html[data-mavzu="tun"] .guruh-belgi.plyus { background:
 .muallif-qator + .muallif-qator::before { left: 72px !important; border-top-width: .5px !important; }
 .muallif-qator-rasm.mini-portret { width: 44px !important; height: 44px !important; }
 .muallif-qator-matn b { font: 600 16px/1.3 var(--sans) !important; }
+
+/* ---------- Iqtibos yozish — Threads uslubidagi tezkor oyna ---------- */
+.iqtibos-yozish .yozish-ism { display: none; }
+.iqtibos-joylash[open] > .iqtibos-yozish { padding-bottom: 2px !important; cursor: default; }
+.iqtibos-joylash[open] > .iqtibos-yozish .yozish-taklif, .iqtibos-joylash[open] > .iqtibos-yozish .yozish-tugma { display: none !important; }
+.iqtibos-joylash[open] > .iqtibos-yozish .yozish-ism { display: block; flex: 1; font: 600 15px var(--sans); color: var(--qora); }
+.yozish-ichi { display: flex; flex-direction: column; gap: 8px; padding: 0 16px 14px 68px; }
+.lenta-varaq .iqtibos-joylash > .yozish-ichi { padding-right: 16px; }
+@media (min-width: 700px) { .lenta-varaq .iqtibos-joylash > .yozish-ichi { padding: 0 22px 16px 74px; } }
+.yozish-ichi .yozish-matn { width: 100%; min-height: 48px; padding: 0; border: 0 !important; background: none !important; box-shadow: none !important; resize: none;
+  font: 16px/1.45 var(--sans) !important; color: var(--qora); outline: none; overflow-y: auto; }
+.iqtibos-joylash[open] > .iqtibos-yozish { align-items: flex-start !important; }
+.yozish-ichi .yozish-matn { margin-top: -18px; }
+.yozish-qosh { width: 100%; height: 36px; padding: 0 12px !important; border: 0 !important; border-radius: 10px !important; background: var(--to-ldir) !important; font: 15px var(--sans) !important;
+  color: var(--qora); box-shadow: none !important; }
+.yozish-rasm { position: relative; align-self: flex-start; max-width: 100%; }
+.yozish-rasm .iqtibos-rasm-oldin { display: block; max-height: 260px; border-radius: 12px; border: .5px solid var(--chegara); box-shadow: none !important; }
+.yozish-rasm-tugma { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%;
+  background: rgba(0,0,0,.6); color: #fff; font-size: 13px; cursor: pointer; }
+.yozish-rasm-tugma:not(.ol) { right: 42px; }
+.yozish-asboblar { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-left: -8px; }
+.yozish-ik { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: none; color: var(--kulrang); cursor: pointer; }
+.yozish-ik:hover { background: var(--to-ldir); color: var(--qora); }
+.yozish-manba { max-width: min(100%, 260px); height: 30px; padding: 0 28px 0 12px !important; border: 0 !important; border-radius: 999px !important; appearance: none; -webkit-appearance: none;
+  background: var(--to-ldir) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2.2'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center / 14px !important;
+  font: 500 13px var(--sans) !important; color: var(--kulrang) !important; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; cursor: pointer; box-shadow: none !important; }
+.yozish-manba.tanlangan { color: var(--qora) !important; }
+.yozish-sahifa { width: 64px; height: 30px; padding: 0 10px !important; border: 0 !important; border-radius: 999px !important; background: var(--to-ldir) !important; font: 13px var(--sans) !important;
+  color: var(--qora); box-shadow: none !important; -moz-appearance: textfield; }
+.yozish-sahifa::-webkit-inner-spin-button, .yozish-sahifa::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.yozish-xabar { margin: 0; font: 13px var(--sans); color: #FF3B30; }
+.yozish-xabar:empty { display: none; }
+.yozish-pastki { display: flex; align-items: center; gap: 10px; padding-top: 4px; }
+.yozish-izoh { flex: 1; min-width: 0; font: 13px var(--sans); color: var(--kulrang); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.yozish-hisob { font: 13px var(--sans); color: var(--kulrang); font-variant-numeric: tabular-nums; }
+.yozish-bekor { border: 0; background: none; padding: 0 4px; font: 500 14px var(--sans); color: var(--kulrang); cursor: pointer; }
+.yozish-joylash { height: 36px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--qora); color: var(--qogoz); font: 600 15px var(--sans); cursor: pointer; transition: opacity .15s; }
+.yozish-joylash:disabled { opacity: .3; cursor: default; }
+.iqtibos-joylash > summary.iqtibos-yozish { border-bottom: 0 !important; }
+.lenta-varaq .iqtibos-joylash[open] > .iqtibos-yozish > b.yozish-ism, .iqtibos-joylash[open] > .iqtibos-yozish > b.yozish-ism {
+  display: block !important; flex: 1; height: auto; padding: 0 !important; border: 0 !important; background: none !important; font: 600 15px/1.3 var(--sans) !important; color: var(--qora) !important; margin-top: 1px; }
+.iqtibos-joylash[open] > .iqtibos-yozish { padding-bottom: 0 !important; }
+.yozish-ichi .yozish-matn { margin-top: -22px !important; }
+.yozish-manba { max-width: calc(100% - 150px) !important; }
+@media (max-width: 480px) { .yozish-izoh { visibility: hidden; } }
