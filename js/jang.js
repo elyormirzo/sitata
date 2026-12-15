@@ -573,7 +573,6 @@ async function jangChaqir() {
   const m = await profilniTekshir(s);
   if (!m) return;
   const dostlar = await kitobdoshlarRoyxati(m);
-  const dostId = new Set(dostlar.map((p) => p.id));
   s.appendChild(yarat("p", "kichik-matn markaz", t("⚡ Hozir — do'stingizga xabar boradi, 90 soniya ichida qabul qilsa, birga o'ynaysiz. ⏳ Keyinroq — siz hozir o'ynaysiz, u saytga kirganda xuddi shu savollarga javob beradi.")));
   const ballar = async (idlar) => {
     const { data } = await m.from("jang_reyting").select("profil_id,ball").in("profil_id", idlar);
@@ -583,8 +582,7 @@ async function jangChaqir() {
     const tugmalar = yarat("div", "jang-chaqir-tugmalar");
     const b = yarat("button", "jang-chaqir", "⚡ " + t("Hozir")); b.type = "button"; b.addEventListener("click", () => chaqirish(m, p, b));
     tugmalar.appendChild(b);
-    // Navbatli duel — faqat kitobdoshlar bilan (bazadagi qoida)
-    if (dostId.has(p.id)) tugmalar.appendChild(havola("#duellar/yangi/" + p.id, "jang-chaqir ikkinchi", "⏳ " + t("Keyinroq")));
+    tugmalar.appendChild(havola("#duellar/yangi/" + p.id, "jang-chaqir ikkinchi", "⏳ " + t("Keyinroq")));
     return oyinchiQatori({ ...p, ball: ball || 0 }, tugmalar);
   };
 
@@ -597,7 +595,6 @@ async function jangChaqir() {
     const b = await ballar([p.id]);
     tanlangan.innerHTML = "";
     tanlangan.appendChild(qatorChiz(p, b[p.id]));
-    if (!dostId.has(p.id)) tanlangan.appendChild(yarat("p", "kichik-matn", t("«⏳ Keyinroq» — faqat kitobdoshlar bilan. Hozir onlayn bo'lsa, «⚡ Hozir» bilan chaqiring.")));
   }) : yarat("div");
   qidiruv.append(yarat("p", "kichik-matn", t("Kimni chaqiramiz? Ism yoki taxallusning 2–3 harfini yozing:")), kirit, takliflar, tanlangan);
   s.appendChild(qidiruv);

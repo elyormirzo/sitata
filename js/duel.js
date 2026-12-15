@@ -66,7 +66,7 @@ async function navbatliDuel(raqibId) {
           raqib: r.id, mavzu: "aralash", savollar, chaqiruvchi_ball: Math.min(400, adab.ball), chaqiruvchi_togri: adab.togri,
         }).select("id").single();
         q2.lastChild.textContent = error
-          ? (/row-level/.test(error.message || "") ? t("Yuborilmadi: kutilayotgan chaqiruvlaringiz ko'p (10 ta) — avval ular o'ynasin.") : t("Yuborilmadi — internetni tekshiring."))
+          ? (/row-level/.test(error.message || "") ? t("Yuborilmadi: javob kutilayotgan chaqiruvlaringiz ko'p — avval ular o'ynasin.") : t("Yuborilmadi — internetni tekshiring."))
           : t("{n}ga chaqiruv yuborildi! U o'ynagach, natijani bildirishnoma orqali bilasiz.", { n: r.ism });
         q2.appendChild(havola("#jang/mening", "asosiy", t("Mening duellarim")));
         if (data) q2.appendChild(havola("#duel/" + data.id, "barchasi", t("Duel sahifasi →")));

@@ -1250,9 +1250,9 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Do'stlar": "Друзья",
   "Bunday kitobxon topilmadi.": "Такой читатель не найден.",
   "Ism yoki @taxallus…": "Имя или @никнейм…",
-  "«⏳ Keyinroq» — faqat kitobdoshlar bilan. Hozir onlayn bo'lsa, «⚡ Hozir» bilan chaqiring.": "«⏳ Позже» — только с книжными друзьями. Если человек сейчас онлайн, вызовите кнопкой «⚡ Сейчас».",
   "Kimni chaqiramiz? Ism yoki taxallusning 2–3 harfini yozing:": "Кого вызовем? Введите 2–3 буквы имени или никнейма:",
-  "Kitobdoshlarim": "Мои книжные друзья"
+  "Kitobdoshlarim": "Мои книжные друзья",
+  "Yuborilmadi: javob kutilayotgan chaqiruvlaringiz ko'p — avval ular o'ynasin.": "Не отправлено: слишком много вызовов ждут ответа — пусть сначала сыграют."
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2493,7 +2493,7 @@ Object.assign(TARJIMA.en, Object.assign({
   "Do'stlar": "Friends",
   "Bunday kitobxon topilmadi.": "No such reader found.",
   "Ism yoki @taxallus…": "Name or @username…",
-  "«⏳ Keyinroq» — faqat kitobdoshlar bilan. Hozir onlayn bo'lsa, «⚡ Hozir» bilan chaqiring.": "“⏳ Later” works only with book friends. If they're online now, challenge them with “⚡ Now”.",
   "Kimni chaqiramiz? Ism yoki taxallusning 2–3 harfini yozing:": "Who do you want to challenge? Type 2–3 letters of a name or username:",
-  "Kitobdoshlarim": "My book friends"
+  "Kitobdoshlarim": "My book friends",
+  "Yuborilmadi: javob kutilayotgan chaqiruvlaringiz ko'p — avval ular o'ynasin.": "Not sent: too many challenges are still waiting — let them play first."
 }, TARJIMA.en));
