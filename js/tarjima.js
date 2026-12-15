@@ -1244,7 +1244,10 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Ko'proq": "Ещё",
   "Yuqoriga": "Наверх",
   "Nusxalandi ✓": "Скопировано ✓",
-  "Nusxa olinmadi": "Не удалось скопировать"
+  "Nusxa olinmadi": "Не удалось скопировать",
+  "nishon": "наград",
+  "kun seriya": "дней подряд",
+  "sahifa": "страниц"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2481,5 +2484,8 @@ Object.assign(TARJIMA.en, Object.assign({
   "Ko'proq": "More",
   "Yuqoriga": "Back to top",
   "Nusxalandi ✓": "Copied ✓",
-  "Nusxa olinmadi": "Couldn't copy"
+  "Nusxa olinmadi": "Couldn't copy",
+  "nishon": "badges",
+  "kun seriya": "day streak",
+  "sahifa": "pages"
 }, TARJIMA.en));

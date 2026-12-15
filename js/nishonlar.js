@@ -23,6 +23,17 @@ const NISHONLAR = [
   { k: "jadid3", ik: "qalam", rang: "jigar", belgi: "🖋", nom: "Jadidlar izidan", olchov: "jadid_kitoblar", chegara: 3, tavsif: "Jadid adiblarining 3 ta asarini o'qing" },
 ];
 
+// Taraqqiyot halqasi: markazda chegara soni (1K = 1000)
+function nishonHalqa(f, chegara) {
+  const C = 2 * Math.PI * 23, d = Math.max(0, Math.min(1, f)) * C;
+  const yorliq = chegara >= 1000 ? chegara / 1000 + "K" : String(chegara);
+  const s = document.createElement("span"); s.className = "nishon-halqa";
+  s.innerHTML = `<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><circle cx="28" cy="28" r="23" class="iz"/>`
+    + (d > 0 ? `<circle cx="28" cy="28" r="23" class="yoy" stroke-dasharray="${d.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 28 28)"/>` : "")
+    + `</svg><em>${yorliq}</em>`;
+  return s;
+}
+
 async function oqishHolatiniOl(m, profilId) {
   const { data, error } = await m.rpc("oqish_holati", { p: profilId });
   if (error || !data || !data[0]) return null;
@@ -103,21 +114,18 @@ function nishonlarQismi(m, profil, ozimniki) {
     if (!h) { q.appendChild(yarat("p", "kichik-matn", "Nishonlarni yuklab bo'lmadi.")); return; }
     if (ozimniki) yangiNishonlarniAyt(h);
     const olingan = NISHONLAR.filter((n) => (h[n.olchov] || 0) >= n.chegara);
+    // Apple uslubi: yuqorida uchta katta raqam, pastda halqali taraqqiyot (bezak belgisiz)
     const xulosa = yarat("div", "nishon-xulosa");
-    const xq = (ik, rang, matn) => { const x = yarat("span", "nishon-xq"); x.append(yarat("span", "", matn)); return x; };
-    xulosa.append(
-      xq("medal", "sariq", `${olingan.length} / ${NISHONLAR.length} nishon`),
-      xq("olov", "olovrang", `${h.joriy_seriya} kun seriya`),
-      xq("ochiqKitob", "kok", `${h.jami_sahifa} sahifa`));
+    const xq = (son, matn) => { const x = yarat("div", "nishon-xq"); x.append(yarat("b", "", String(son)), yarat("span", "", t(matn))); return x; };
+    xulosa.append(xq(`${olingan.length}/${NISHONLAR.length}`, "nishon"), xq(h.joriy_seriya || 0, "kun seriya"), xq(h.jami_sahifa || 0, "sahifa"));
     q.appendChild(xulosa);
     const panjara = yarat("div", "nishon-panjara");
     NISHONLAR.forEach((n) => {
       const qiymat = h[n.olchov] || 0, bor = qiymat >= n.chegara;
       const k = yarat("div", "nishon-k" + (bor ? " olingan" : ""));
       k.title = n.tavsif;
-      k.append(nishonBelgisi(n.ik, n.rang, bor), yarat("b", "", n.nom),
+      k.append(nishonHalqa(bor ? 1 : qiymat / n.chegara, n.chegara), yarat("b", "", n.nom),
         yarat("small", "", bor ? n.tavsif : `${Math.min(qiymat, n.chegara)} / ${n.chegara}`));
-      if (!bor) { const bar = yarat("i", "nishon-bar"); bar.style.setProperty("--f", Math.round((qiymat / n.chegara) * 100) + "%"); k.appendChild(bar); }
       panjara.appendChild(k);
     });
     q.appendChild(panjara);
