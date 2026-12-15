@@ -1254,7 +1254,8 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Telegram orqali kirgansiz": "Вы вошли через Telegram",
   "Bog'langan": "Привязан",
   "Profil manzili": "Адрес профиля",
-  "Taxallusni o'zgartirish": "Изменить никнейм"
+  "Taxallusni o'zgartirish": "Изменить никнейм",
+  "O'qib tugatdi": "Дочитал(а)"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2501,5 +2502,6 @@ Object.assign(TARJIMA.en, Object.assign({
   "Telegram orqali kirgansiz": "Signed in with Telegram",
   "Bog'langan": "Linked",
   "Profil manzili": "Profile address",
-  "Taxallusni o'zgartirish": "Change username"
+  "Taxallusni o'zgartirish": "Change username",
+  "O'qib tugatdi": "Finished"
 }, TARJIMA.en));

@@ -642,3 +642,88 @@ html[data-mavzu="tun"] .profil-sozlamalar .hisob-quti .matn-tugma, html[data-mav
 .profil-sozlamalar > summary { margin-bottom: 0 !important; }
 .oyin-jonli { font: 500 13px var(--sans) !important; margin: 8px auto 0 !important; }
 #oyinSahifa > header > p { max-width: 40ch; margin-top: 12px !important; }
+
+/* ===================================================================
+   Kitob javoni — Apple Books ruhida (v142)
+   =================================================================== */
+.matn-tugma { font: 500 15px var(--sans); color: var(--teri); text-decoration: none; }
+.matn-tugma:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.xulosa-tugma { background: var(--qogoz) !important; color: var(--qora) !important; box-shadow: var(--karta-soya-k) !important; padding: 15px 18px !important; border-radius: 14px !important; }
+.xulosa-tugma b { font: 500 17px var(--sans) !important; color: var(--qora); }
+.xulosa-tugma > span:last-child { color: var(--kulrang); font-size: 17px; }
+
+.challenge-quti { gap: 18px !important; padding: 18px !important; border: 0 !important; border-radius: 18px !important; background: var(--qogoz) !important; box-shadow: var(--karta-soya-k) !important; }
+.challenge-matn { gap: 2px !important; }
+.challenge-matn small { font: 600 12px var(--sans) !important; letter-spacing: .04em; text-transform: uppercase; color: var(--kulrang) !important; }
+.challenge-matn b { font: 700 24px/1.15 var(--sans) !important; letter-spacing: -.02em; color: var(--qora); }
+.challenge-matn span { font: 400 15px/1.4 var(--sans) !important; color: var(--kulrang) !important; margin-top: 2px; }
+.challenge-matn .matn-tugma { font-size: 15px !important; margin-top: 6px; }
+
+.kitob-qoshish { border: 0 !important; border-radius: 14px !important; box-shadow: var(--karta-soya-k); padding: 0 18px !important; }
+.kitob-qoshish summary { list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 15px 0 !important; font: 500 17px var(--sans) !important; color: var(--teri) !important; }
+.kitob-qoshish summary::-webkit-details-marker { display: none; }
+.kitob-qoshish summary::after { content: ""; width: 8px; height: 8px; margin-right: 4px; border-right: 2px solid var(--kulrang); border-bottom: 2px solid var(--kulrang); transform: rotate(-45deg); transition: transform .2s; }
+.kitob-qoshish[open] summary::after { transform: rotate(45deg); }
+
+.javon-tablar .manba-tab { white-space: nowrap; font-size: 14px !important; padding-left: 6px !important; padding-right: 6px !important; }
+
+.kitob-karta { gap: 16px !important; padding: 18px 44px 16px 18px !important; border: 0 !important; border-radius: 18px !important; box-shadow: var(--karta-soya-k) !important; }
+.kitob-karta .muqova { border-radius: 4px 8px 8px 4px; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 6px 14px rgba(0,0,0,.14); }
+.kitob-nomi { font: 600 19px/1.25 var(--sans) !important; letter-spacing: -.015em; color: var(--qora); }
+.kitob-ong > .kichik-matn { font-size: 15px; }
+.muqova-qalam { background: var(--qogoz) !important; color: var(--kulrang) !important; border: 0 !important; box-shadow: 0 1px 4px rgba(0,0,0,.18) !important; font-size: 11px !important; }
+.kitob-ochir { top: 12px !important; right: 12px !important; width: 26px !important; height: 26px !important; border-radius: 50%; background: var(--to-ldir) !important;
+  color: var(--kulrang) !important; font-size: 17px !important; line-height: 1; display: flex; align-items: center; justify-content: center; }
+.surgich { accent-color: var(--teri) !important; }
+.progress-son { border: 0 !important; border-radius: 8px !important; background: var(--to-ldir) !important; font: 500 15px var(--sans) !important; padding: 5px 2px !important; }
+.progress-kirit { font-size: 15px !important; }
+.kitob-ong > .amal.tanlangan { align-self: flex-start; border: 0 !important; border-radius: 999px !important; padding: 8px 16px !important; background: color-mix(in srgb, var(--teri) 12%, transparent) !important;
+  color: var(--teri) !important; font: 600 15px var(--sans) !important; }
+.fayl-qator { border-top: 1px solid var(--chegara) !important; margin-top: 12px !important; padding-top: 12px !important; }
+.kitob-ong > .matn-tugma, .fayl-qator .matn-tugma { font-size: 15px; }
+.kitob-sharh { font: italic 400 16px/1.5 var(--serif); color: var(--qora); }
+.kichik-yulduzlar .tola { color: #FF9500; }
+
+/* ===================================================================
+   Kitobdoshlar — Apple «Kontaktlar» ruhidagi ro'yxat (v142)
+   =================================================================== */
+.profil-nom { display: inline-flex; align-items: center; gap: 12px; min-width: 0; text-decoration: none; color: var(--qora); }
+.profil-nom .avatar.kichik { margin: 0 !important; }
+.profil-nom-matn { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.profil-nom-matn b { font: 600 17px/1.25 var(--sans); letter-spacing: -.01em; color: var(--qora); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profil-nom-matn .profil-taxallus { font: 400 14px var(--sans); color: var(--kulrang); }
+.profil-nom.ixcham { gap: 8px; }
+.profil-nom.ixcham .profil-nom-matn b { font: 600 15px var(--sans); }
+
+.odam-qator { display: flex !important; align-items: center !important; justify-content: space-between; flex-wrap: nowrap !important; gap: 12px !important;
+  padding: 14px 16px !important; border: 0 !important; border-radius: 16px !important; background: var(--qogoz) !important; box-shadow: var(--karta-soya-k) !important; }
+.odam-qator > .profil-nom { flex: 1; }
+.odam-qator > .kichik-matn { flex: none; font-size: 14px; }
+.odam-qator .tugmalar { flex: none; display: flex; gap: 8px; }
+.odam-qator .amal, .jarayon-qator .amal { flex: none; height: 34px !important; padding: 0 14px !important; border: 0 !important; border-radius: 999px !important;
+  background: var(--to-ldir) !important; color: var(--qora) !important; font: 600 14px var(--sans) !important; display: inline-flex; align-items: center; text-decoration: none; }
+.odam-qator .amal.tanlangan { background: var(--teri) !important; color: #fff !important; }
+@media (max-width: 420px) {
+  .odam-qator { flex-wrap: wrap !important; }
+  .odam-qator .tugmalar { width: 100%; padding-left: 56px; }
+}
+
+.jarayon-qator { gap: 14px !important; padding: 16px !important; border: 0 !important; border-radius: 16px !important; box-shadow: var(--karta-soya-k); }
+.jarayon-kim small { font-size: 13px !important; }
+.jarayon-ong { gap: 6px !important; }
+.jarayon-ong > b { font: 600 16px/1.35 var(--sans) !important; }
+.jarayon-tugadi { color: #34C759 !important; font-weight: 600; }
+html[data-mavzu="tun"] .jarayon-tugadi { color: #30D158 !important; }
+.foiz-chiziq { height: 6px !important; background: var(--chegara) !important; }
+.foiz-chiziq span { background: var(--teri) !important; }
+
+#kitobdoshlarSahifa > .iqtibos-karta { padding: 20px !important; }
+#kitobdoshlarSahifa > .iqtibos-karta > .kichik-matn:first-child { margin-top: 0; color: var(--qora); font-weight: 500; }
+.profil-nom { flex-wrap: nowrap !important; }
+@media (max-width: 480px) {
+  .odam-qator { flex-wrap: wrap !important; }
+  .odam-qator > .profil-nom { flex: 1 1 100%; }
+  .odam-qator .tugmalar, .odam-qator > .amal { margin-left: 56px; }
+  .odam-qator > .kichik-matn { order: 3; }
+}

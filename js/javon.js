@@ -37,13 +37,21 @@ function yulduzlarEl(baho, ozgartir) {
 function challengeHalqa(soni, maqsad, olcham) {
   const r = 44, a = 2 * Math.PI * r, f = maqsad ? Math.min(1, soni / maqsad) : 0;
   const s = yarat("span", "halqa");
+  // Apple uslubi: tekis halqa (iz — chegara rangi, yoy — urg'u rangi), tizim shrifti
   s.innerHTML = `<svg viewBox="0 0 100 100" width="${olcham}" height="${olcham}" aria-hidden="true">
-    <circle cx="50" cy="50" r="${r}" fill="none" stroke="#E2D3B3" stroke-width="9"/>
-    <circle cx="50" cy="50" r="${r}" fill="none" stroke="${f >= 1 ? "#C08A2E" : "#4F5B3A"}" stroke-width="9" stroke-linecap="round"
+    <circle cx="50" cy="50" r="${r}" fill="none" style="stroke:var(--chegara)" stroke-width="8"/>
+    <circle cx="50" cy="50" r="${r}" fill="none" style="stroke:${f >= 1 ? "#34C759" : "var(--teri)"}" stroke-width="8" stroke-linecap="round"
       stroke-dasharray="${(a * f).toFixed(1)} ${a.toFixed(1)}" transform="rotate(-90 50 50)"/>
-    <text x="50" y="48" text-anchor="middle" font-family="Lora, Georgia, serif" font-size="22" font-weight="600" fill="#3B2A1A">${soni}</text>
-    <text x="50" y="66" text-anchor="middle" font-family="Lora, Georgia, serif" font-size="11" fill="#7A6448">/ ${maqsad || "?"}</text></svg>`;
+    <text x="50" y="50" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="26" font-weight="700" letter-spacing="-1" style="fill:var(--qora)">${soni}</text>
+    <text x="50" y="67" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-size="12" font-weight="500" style="fill:var(--kulrang)">/ ${maqsad || "?"}</text></svg>`;
   return s;
+}
+
+// «2026-11-02» → «2-noyabr, 2026» (ru/en — brauzer formati)
+function chiroyliSana(iso) {
+  const [y, o, k] = iso.slice(0, 10).split("-").map(Number);
+  if (typeof TIL !== "undefined" && TIL !== "uz") return new Date(Date.UTC(y, o - 1, k)).toLocaleDateString(TIL, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  return `${k}-${OYLAR[o - 1].toLowerCase()}, ${y}`;
 }
 
 function rejaMatni(soni, maqsad) {
@@ -329,7 +337,7 @@ function kitobKartasi(m, k) {
   } else {
     ong.appendChild(yulduzlarEl(k.baho, (n) => yangila({ baho: n })));
     if (k.tugatilgan || k.sahifalar) ong.appendChild(yarat("span", "kichik-matn",
-      [k.tugatilgan ? "O'qildi: " + new Date(k.tugatilgan).toLocaleDateString("uz") : "", k.sahifalar ? k.sahifalar + " sahifa" : ""].filter(Boolean).join(" · ")));
+      [k.tugatilgan ? "O'qildi: " + chiroyliSana(k.tugatilgan) : "", k.sahifalar ? k.sahifalar + " sahifa" : ""].filter(Boolean).join(" · ")));
     if (k.sharh) ong.appendChild(yarat("p", "kitob-sharh", "«" + k.sharh + "»"));
     const sharhTugma = yarat("button", "matn-tugma", k.sharh ? "sharhni tahrirlash" : "sharh yozish"); sharhTugma.type = "button";
     sharhTugma.addEventListener("click", () => {

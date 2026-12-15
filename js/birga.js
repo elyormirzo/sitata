@@ -36,11 +36,15 @@ async function profillarniOl(m, idlar) {
   return natija;
 }
 
-function profilHavola(p) {
-  const a = havola(profilIchkiHavola(p), "profil-nom", "");
-  if (typeof avatarEl === "function") a.appendChild(avatarEl(p, 26, "kichik"));
-  a.appendChild(document.createTextNode(p ? p.ism : "Noma'lum"));
-  if (p && p.taxallus) a.appendChild(yarat("small", "profil-taxallus", " @" + p.taxallus));
+// Ro'yxat qatori uchun: avatar + ism, ostida @taxallus (Apple «Kontaktlar» uslubi).
+// ixcham — bir qatorli kichik variant (masalan, «nima o'qiyapti» kartasida).
+function profilHavola(p, ixcham) {
+  const a = havola(profilIchkiHavola(p), "profil-nom" + (ixcham ? " ixcham" : ""), "");
+  if (typeof avatarEl === "function") a.appendChild(avatarEl(p, ixcham ? 22 : 44, "kichik"));
+  const m = yarat("span", "profil-nom-matn");
+  m.appendChild(yarat("b", "", p ? p.ism : "Noma'lum"));
+  if (p && p.taxallus && !ixcham) m.appendChild(yarat("small", "profil-taxallus", "@" + p.taxallus));
+  a.appendChild(m);
   return a;
 }
 function kichikTugma(matn, sinf) { const b = yarat("button", "amal " + (sinf || ""), matn); b.type = "button"; return b; }
@@ -201,10 +205,10 @@ async function kitobdoshlarOqiyapti(m, s, idlar, profillar) {
     qator.appendChild(muqovaEl(k.kitob, true, k.muqova));
     const ong = yarat("div", "jarayon-ong");
     const kim = yarat("div", "jarayon-kim");
-    kim.append(profilHavola(p), yarat("small", "", vaqtOldin(k.yangilangan)));
+    kim.append(profilHavola(p, true), yarat("small", "", vaqtOldin(k.yangilangan)));
     ong.append(kim, yarat("b", "", "«" + k.kitob + "»" + (k.muallif ? " — " + k.muallif : "")));
     if (k.holat === "oqidim") {
-      const t = yarat("span", "kichik-matn jarayon-tugadi", "✓ o'qib tugatdi" + (k.sahifalar ? ` · ${k.sahifalar} sahifa` : ""));
+      const t = yarat("span", "kichik-matn jarayon-tugadi", "O'qib tugatdi" + (k.sahifalar ? ` · ${k.sahifalar} sahifa` : ""));
       ong.appendChild(t);
       if (k.baho) ong.appendChild(yulduzlarEl(k.baho));
     } else {
