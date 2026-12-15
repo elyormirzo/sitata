@@ -8,14 +8,14 @@
 const B = {
   // — Navigatsiya —
   uy: '<path d="M4 10.2 12 4l8 6.2V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"/>',
-  pero: '<path d="M19.5 4.5c-6.5 0-11 4.6-12.5 11.2L6 20"/><path d="M19.5 4.5c.2 5.8-3.4 10-9.6 11.1"/><path d="M9.4 12.6h4.8"/>',
-  tirnoq: '<path d="M10 6.5C6.7 7.5 5 10 5 13.4V17h4.6v-4.6H7.2c.1-2 1.1-3.4 2.8-4.1zM19 6.5c-3.3 1-5 3.5-5 6.9V17h4.6v-4.6h-2.4c.1-2 1.1-3.4 2.8-4.1z"/>',
+  pero: '<path d="M12 21v-6.5"/><circle cx="12" cy="12.8" r="1.7"/><path d="M12 3 6.5 10.5 9 18h6l2.5-7.5z"/>',
+  tirnoq: '<path d="M12 4C7 4 3.5 7.1 3.5 11c0 2.1 1 4 2.7 5.3L5.5 20l4-1.9c.8.2 1.6.3 2.5.3 5 0 8.5-3.1 8.5-7S17 4 12 4z"/><path d="M9 12.5v-1.3c0-1 .5-1.7 1.4-2M13.2 12.5v-1.3c0-1 .5-1.7 1.4-2"/>',
   chiroq: '<path d="M9.5 17.5h5M10.3 20.5h3.4"/><path d="M12 3.5a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.1v.1h5v-.1c0-.8.4-1.5 1.1-2.1A6 6 0 0 0 12 3.5z"/>',
-  qilich: '<path d="M4 4h3l9.5 9.5M4 4v3l9.5 9.5"/><path d="m12.5 18 5.5-5.5M15.5 15.5 20 20"/><path d="M20 4h-3l-9.5 9.5M20 4v3l-9.5 9.5"/><path d="M11.5 18 6 12.5M8.5 15.5 4 20"/>',
+  qilich: '<path d="M14.5 14.5 4 4v3l8.5 8.5M9.5 14.5 20 4v3l-8.5 8.5"/><path d="M7 16l3 3M17 16l-3 3M5.5 20.5 7.5 18.5M18.5 20.5l-2-2"/>',
   kubok: '<path d="M8 20.5h8M12 16.5v4M7 3.5h10V9a5 5 0 0 1-10 0z"/><path d="M17 5h2.5v1.8A3.2 3.2 0 0 1 16.6 10M7 5H4.5v1.8A3.2 3.2 0 0 0 7.4 10"/>',
   kitob: '<path d="M5 18.5V5.5A2 2 0 0 1 7 3.5h12v14H7a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12v-4"/><path d="M9 7.5h6"/>',
   odamlar: '<circle cx="9" cy="8.2" r="3.3"/><path d="M3 19.5c.7-3.3 3-5.2 6-5.2s5.3 1.9 6 5.2"/><path d="M15.5 5.1a3.2 3.2 0 0 1 0 6.2M17.6 14.6c1.7.7 2.8 2.3 3.3 4.9"/>',
-  maktab: '<path d="M3 20.5h18M5 20.5v-9l7-4.5 7 4.5v9"/><path d="M12 7V3.5l3.5 1.4L12 6.3"/><path d="M10 20.5v-4h4v4"/><circle cx="12" cy="11.8" r="1.4"/>',
+  maktab: '<path d="M3.5 9 12 4l8.5 5z"/><path d="M5.5 9.5v8M9.8 9.5v8M14.2 9.5v8M18.5 9.5v8M3.5 20.5h17M4.5 17.5h15"/>',
   odam: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4.2 4-6.6 7.5-6.6s6.5 2.4 7.5 6.6"/>',
   nuqtalar: '<circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"/>',
   // — Panel —
@@ -95,7 +95,7 @@ const B = {
   kaptar: '<path d="M21 6.5c-2 0-3.3.9-4 2.2L14 14.5c-1.7 3-4.3 4.5-8 4.5 1.4-1.1 2.3-2.6 2.5-4.4L3 9.5c3.4 0 6.2.9 8.3 2.8L13 8.4a4.4 4.4 0 0 1 8-1.9z"/>',
 };
 
-const BELGI_SVG = (ichi, o = 24, qalin = 1.8) =>
+const BELGI_SVG = (ichi, o = 24, qalin = 1.65) =>
   `<svg viewBox="0 0 24 24" width="${o}" height="${o}" fill="none" stroke="currentColor" stroke-width="${qalin}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ichi}</svg>`;
 function ikonka(nom, o, qalin) { return BELGI_SVG(B[nom] || B.yulduz, o, qalin); }
 function belgiEl(nom, sinf, o, qalin) {

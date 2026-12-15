@@ -567,3 +567,7 @@ html[data-mavzu="tun"] .avatar.harfli, html[data-mavzu="tun"] .mini-portret.harf
 .avatar-katak { border: 0 !important; background: none !important; border-radius: 14px !important; }
 .avatar-katak.tanlangan { background: color-mix(in srgb, var(--teri) 10%, transparent) !important; box-shadow: none !important; }
 .avatar-katak.tanlangan .avatar { box-shadow: 0 0 0 2px var(--qogoz), 0 0 0 4px var(--teri); }
+
+/* ===== Ikonkalar — bir rangli (SF Symbols ruhida): rangli istisnolar olib tashlandi ===== */
+.yon-panel-tugma.uchqun, .yon-panel-tugma.telegram { color: inherit !important; }
+.panel-iq-amal svg { color: var(--qora) !important; }
