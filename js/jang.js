@@ -81,25 +81,27 @@ async function jangLobbi() {
   const stat = yarat("div", "jang-stat");
   const ustun = (a, b, sinf) => { const u = yarat("div", "jang-stat-ustun " + (sinf || "")); u.append(yarat("b", "", a), yarat("span", "", b)); return u; };
   q.appendChild(stat);
-  const tile = (href, sarlavha, izoh, sinf, belgiMatn) => {
-    const a = havola(href, "jang-tile " + (sinf || ""), "");
-    a.append(yarat("b", "", sarlavha)); if (izoh) a.appendChild(yarat("small", "", izoh));
-        return a;
-  };
-  const panjara = yarat("div", "jang-tilelar");
-  const onlayn = tile("#jang/onlayn", "Onlayn o'yinchilar", "", "", "📡");
-  const nishon = yarat("span", "jang-onlayn-son", "…"); onlayn.appendChild(nishon);
-  panjara.append(onlayn, tile("#jang/reyting", "Eng zo'rlari", "Reytingni ko'ring", "oltin", "🏆"),
-    tile("#jang/chaqir", "Do'stni duelga chaqirish", "", "", "👥"), tile("#jang/mening", "Mening duellarim", "", "", "📋"));
-  const meningTile = panjara.lastChild;
-  const qidiruvchi = havola("#jang/qidir", "jang-qidiruvchi yashirin", "");
-  q.append(qidiruvchi, panjara);
-  q.appendChild(yarat("p", "jang-mavzu-izoh", t("Savollar aralash: iqtiboslar va adabiyot. Raqib topilmasa — Kitobcha bot bilan o'ynaysiz. Javondagi kitob bo'yicha duel — Kitob javonim → kitob → «Duel».")));
+  // Boshqa sahifalar bilan bir xil: asosiy qora tugma, keyin guruhlangan ro'yxat (belgi · nom · izoh · strelka)
   const boshla = havola("#jang/qidir", "jang-katta-tugma", "");
   boshla.innerHTML = QILICH;
-  const boshlaYozuv = yarat("span", "", t("Raqib qidirish"));
-  boshla.appendChild(boshlaYozuv);
-  q.appendChild(yarat("div", "jang-pastki")).appendChild(boshla);
+  boshla.appendChild(yarat("span", "", t("Raqib qidirish")));
+  const qidiruvchi = havola("#jang/qidir", "jang-qidiruvchi yashirin", "");
+  q.append(boshla, qidiruvchi);
+  const tile = (href, sarlavha, izoh, belgi) => {
+    const a = havola(href, "jang-tile", "");
+    const ik = yarat("span", "jang-tile-ik"); ik.innerHTML = ikonka(belgi, 20);
+    const matn = yarat("span", "jang-tile-matn"); matn.appendChild(yarat("b", "", sarlavha)); if (izoh) matn.appendChild(yarat("small", "", izoh));
+    a.append(ik, matn);
+    return a;
+  };
+  const panjara = yarat("div", "jang-tilelar");
+  const onlayn = tile("#jang/onlayn", "Onlayn o'yinchilar", "", "odamlar");
+  const nishon = yarat("span", "jang-onlayn-son", "…"); onlayn.appendChild(nishon);
+  panjara.append(onlayn, tile("#jang/reyting", "Eng zo'rlari", "Reytingni ko'ring", "kubok"),
+    tile("#jang/chaqir", "Do'stni duelga chaqirish", "", "qilich"), tile("#jang/mening", "Mening duellarim", "", "royxat"));
+  const meningTile = panjara.lastChild;
+  q.appendChild(panjara);
+  q.appendChild(yarat("p", "jang-mavzu-izoh", t("Savollar aralash: iqtiboslar va adabiyot. Raqib topilmasa — Kitobcha bot bilan o'ynaysiz. Javondagi kitob bo'yicha duel — Kitob javonim → kitob → «Duel».")));
 
   const [{ data: r }, { data: on }, { count: chaqiruvlar }] = await Promise.all([
     m.from("jang_reyting").select("ball,janglar,yutuq").eq("profil_id", mening.id).maybeSingle(),
@@ -110,7 +112,7 @@ async function jangLobbi() {
   if (chaqiruvlar) meningTile.appendChild(yarat("span", "jang-onlayn-son", "" + chaqiruvlar));
   const ball = r ? r.ball : 0, d = jangDarajasi(ball);
   stat.append(ustun(t(d.nom), "daraja", "daraja"), ustun(String(ball), "ball", "ball"), ustun(String(r ? r.janglar : 0), "duellar"));
-  nishon.textContent = "● " + ((on && on.soni) || 1);
+  nishon.textContent = String((on && on.soni) || 1);
   if (on && on.qidiryapti > 0) {
     qidiruvchi.textContent = t("{n} kishi hozir raqib qidiryapti — bosing va darhol bellashing!", { n: on.qidiryapti });
     qidiruvchi.classList.remove("yashirin");
