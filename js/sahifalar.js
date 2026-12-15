@@ -412,6 +412,15 @@ function lentaPlyus() {
   return b;
 }
 
+// Threads'dagi «Nima yangilik?» qatori: bosilsa — kitobdoshlar bo'limida joylash formasi ochiladi
+function lentaYozishQatori() {
+  const b = yarat("button", "iqtibos-yozish lenta-yozish"); b.type = "button";
+  if (typeof avatarEl === "function") b.appendChild(avatarEl(mening, 40, "kichik"));
+  b.append(yarat("span", "", "Qaysi jumla yoqdi? Iqtibos joylang…"), yarat("b", "", "Joylash"));
+  b.addEventListener("click", () => { lentaFormaniOch = true; location.hash = "#lenta/kitobdoshlar"; });
+  return b;
+}
+
 // ---------- Iqtiboslar lentasi (asosiy sahifa) ----------
 const lentaKitobdoshlarmi = (param) => param === "kitobdoshlar" || (!param && !!mening && BAZA_YOQIQ);
 
@@ -444,16 +453,18 @@ function lentaniChiz(param) {
     tablar.appendChild(a);
   });
   s.appendChild(tablar);
-  s.appendChild(kunlikOyinQatori());
+  // Threads uslubi: hammasi bitta oq varaqda — yozish qatori, bugungi o'yin, filtrlar va postlar ingichka chiziqlar bilan
+  const varaq = yarat("div", "lenta-varaq");
+  s.appendChild(varaq);
   if (BAZA_YOQIQ) s.appendChild(lentaPlyus());
-  if (kitobdosh) { kitobdoshIqtiboslariniChiz(s); return; }
+  if (!kitobdosh && BAZA_YOQIQ) varaq.appendChild(lentaYozishQatori());
+  varaq.appendChild(kunlikOyinQatori());
+  if (kitobdosh) { kitobdoshIqtiboslariniChiz(varaq); return; }
 
-  const qidiruv = yarat("input", "qidiruv-maydon");
-  qidiruv.type = "search"; qidiruv.placeholder = "Iqtibos yoki muallifni qidiring…"; qidiruv.value = lentaFiltri.soz;
-  s.appendChild(qidiruv);
-
-  const filtrlar = yarat("div", "filtrlar");
-  [["", "Hammasi"], ["Shoir", "Shoirlar"], ["Yozuvchi", "Yozuvchilar"], ["Faylasuf", "Faylasuflar"], ["Olim", "Olimlar"], ["♥", "♥ Sevimlilar"]]
+  // Qidiruv — yuqori paneldagi umumiy qidiruvda; bu yerda faqat ixcham filtrlar
+  lentaFiltri.soz = "";
+  const filtrlar = yarat("div", "filtrlar lenta-filtrlar");
+  [["", "Hammasi"], ["Shoir", "Shoirlar"], ["Yozuvchi", "Yozuvchilar"], ["Faylasuf", "Faylasuflar"], ["Olim", "Olimlar"], ["♥", "Sevimlilar"]]
     .forEach(([qiymat, nom]) => {
       const b = yarat("button", "filtr", nom); b.type = "button";
       const faol = qiymat === "♥" ? lentaFiltri.sevimli : (!lentaFiltri.sevimli && lentaFiltri.kasb === qiymat);
@@ -465,10 +476,10 @@ function lentaniChiz(param) {
       });
       filtrlar.appendChild(b);
     });
-  s.appendChild(filtrlar);
+  varaq.appendChild(filtrlar);
 
   const royxat = yarat("div", "postlar");
-  s.appendChild(royxat);
+  varaq.appendChild(royxat);
   const royxatniChiz = () => {
     royxat.innerHTML = "";
     const soz = lentaFiltri.soz.trim().toLowerCase();
@@ -489,7 +500,6 @@ function lentaniChiz(param) {
     // Bugungi iqtibos tepada, keyin o'quvchilar takliflari va asosiy to'plam (yangilari birinchi)
     [...topilgan.filter((iq) => iq.id), ...topilgan.filter((iq) => !iq.id).reverse()].sort((a, b) => (b === bugungi) - (a === bugungi)).sort((a, b) => (b === bugungi) - (a === bugungi)).forEach((iq) => royxat.appendChild(iqtibosKartasi(iq, true)));
   };
-  qidiruv.addEventListener("input", () => { lentaFiltri.soz = qidiruv.value; royxatniChiz(); });
   royxatniChiz();
 }
 

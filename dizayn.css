@@ -882,3 +882,60 @@ html[data-mavzu="tun"] .onlayn-son { color: var(--qora) !important; }
   .ong-pastki a:hover { color: var(--qora); }
   body.ong-ustunli .yon-pastki { display: none !important; }   /* havolalar o'ng ustunda */
 }
+
+/* ---------- Lenta — Threads uslubida: bitta varaq, ingichka chiziqlar, ixcham postlar ---------- */
+.lenta-varaq { display: flex; flex-direction: column; margin: 0 -16px; }
+.lenta-varaq > * { margin-left: 0 !important; margin-right: 0 !important; }
+.lenta-varaq > .bosh-holat, .lenta-varaq > .vik-quti { margin: 16px !important; }
+/* Yozish qatori (ikkala bo'limda bir xil) */
+.lenta-varaq .iqtibos-yozish { width: 100%; padding: 14px 16px !important; border: 0; background: none; text-align: left; font: inherit; }
+.lenta-varaq .iqtibos-yozish > span:not(.avatar) { font: 15px var(--sans) !important; color: var(--kulrang) !important; }
+.lenta-varaq .iqtibos-yozish > b { padding: 0 16px !important; height: 34px; display: inline-flex; align-items: center; border-radius: 10px !important;
+  background: transparent !important; border: .5px solid var(--chegara); color: var(--qora) !important; font: 600 14px var(--sans) !important; }
+.lenta-varaq .iqtibos-yozish:hover > b { background: var(--to-ldir) !important; }
+.lenta-varaq .iqtibos-joylash { margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none !important;
+  border-bottom: .5px solid var(--chegara) !important; }
+.lenta-varaq .iqtibos-joylash[open] { padding-bottom: 14px !important; }
+.lenta-varaq .iqtibos-joylash > .karta-sozlama { padding: 0 16px; }
+.lenta-varaq > .lenta-yozish { border-bottom: .5px solid var(--chegara); }
+/* Bugungi o'yin — varaq ichidagi oddiy qator */
+.lenta-varaq .kunlik-qator { margin: 0 !important; padding: 12px 16px !important; border-radius: 0 !important; box-shadow: none !important; background: none !important;
+  border-bottom: .5px solid var(--chegara) !important; transition: background .15s; }
+.lenta-varaq .kunlik-qator:hover { background: var(--to-ldir) !important; }
+.lenta-varaq .kunlik-qator .kunlik-belgi { width: 40px; margin: 0 !important; display: flex; justify-content: center; align-items: center; height: 40px;
+  border-radius: 50%; background: var(--to-ldir); font: 700 26px/1 var(--serif) !important; color: var(--qora) !important; padding-top: 10px; }
+.lenta-varaq .kunlik-qator b { font: 600 15px var(--sans) !important; }
+.lenta-varaq .kunlik-qator span { font-size: 14px; }
+.lenta-varaq .kunlik-qator .kunlik-tugma { font: 600 14px var(--sans) !important; color: var(--qora) !important; height: 34px; display: inline-flex; align-items: center;
+  padding: 0 16px; border: .5px solid var(--chegara); border-radius: 10px; }
+/* Filtrlar — bir qatorda, suriladigan */
+.lenta-filtrlar { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; gap: 6px !important; margin: 0 !important; padding: 10px 16px !important;
+  border-bottom: .5px solid var(--chegara); }
+.lenta-filtrlar::-webkit-scrollbar { display: none; }
+.lenta-filtrlar .filtr { flex: none; height: 32px; padding: 0 14px !important; font: 500 14px var(--sans) !important; border-radius: 999px !important; }
+/* Postlar */
+.lenta-varaq .postlar { margin: 0 !important; padding-bottom: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; }
+.lenta-varaq .post { gap: 12px !important; padding: 14px 16px 8px !important; }
+.lenta-varaq .post.bugungi { background: none !important; }
+.lenta-varaq .post-rasm, .lenta-varaq .post-chap .mini-portret { width: 38px !important; height: 38px !important; }
+.lenta-varaq .post-bosh { flex-wrap: nowrap !important; min-width: 0; }
+.lenta-varaq .post-ism { flex: none; max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 15px var(--sans) !important; }
+.lenta-varaq .post-meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px !important; }
+.lenta-varaq .post-matn { margin: 3px 0 4px !important; font: 400 16px/1.45 var(--sans) !important; letter-spacing: -.005em; }
+.lenta-varaq .post-havola { font-size: 15px !important; }
+.lenta-varaq .post-amallar { justify-content: flex-start !important; gap: 6px; max-width: none !important; margin: 0 -8px !important; }
+.lenta-varaq .post-amal { min-height: 36px !important; padding: 0 8px !important; color: var(--qora) !important; font: 14px var(--sans) !important; }
+.lenta-varaq .post-amal svg { width: 19px; height: 19px; }
+.lenta-varaq .post-amal:hover { background: var(--to-ldir) !important; color: var(--qora) !important; }
+.lenta-varaq .post-amal.yurak.tanlangan { color: #FF3040 !important; }
+html[data-mavzu="tun"] .lenta-varaq .post-amal.yurak.tanlangan { color: #FF4458 !important; }
+.lenta-varaq .post:last-child { border-bottom: 0 !important; }
+@media (min-width: 700px) {
+  .lenta-varaq { margin: 0; background: var(--qogoz); border-radius: 22px; border: .5px solid var(--chegara); box-shadow: none; overflow: hidden; }
+  .lenta-varaq .post, .lenta-varaq .iqtibos-yozish, .lenta-varaq .kunlik-qator, .lenta-filtrlar { padding-left: 22px !important; padding-right: 22px !important; }
+  .lenta-varaq .iqtibos-joylash > .karta-sozlama { padding: 0 22px; }
+  .lenta-tablar { margin-bottom: 14px !important; }
+}
+@media (max-width: 699.98px) { .lenta-varaq { padding-bottom: 72px; } }
+@media (min-width: 1100px) { #lentaSahifa .lenta-plyus { display: none !important; } }   /* kompyuterda yozish qatori yetarli */
+.lenta-varaq .iqtibos-yozish > span:not(.avatar), .lenta-varaq .kunlik-qator > div > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

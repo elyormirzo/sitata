@@ -1274,7 +1274,8 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Umumiy kitoblar": "Общие книги",
   "O'qigan kitoblari": "Прочитано книг",
   "sitata.uz kitobxoni": "Читатель sitata.uz",
-  "Shartlar": "Условия"
+  "Shartlar": "Условия",
+  "Sevimlilar": "Избранное"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2541,5 +2542,6 @@ Object.assign(TARJIMA.en, Object.assign({
   "Umumiy kitoblar": "Books in common",
   "O'qigan kitoblari": "Books read",
   "sitata.uz kitobxoni": "sitata.uz reader",
-  "Shartlar": "Terms"
+  "Shartlar": "Terms",
+  "Sevimlilar": "Favorites"
 }, TARJIMA.en));

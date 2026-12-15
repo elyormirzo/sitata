@@ -6,7 +6,7 @@ async function kitobdoshIqtiboslariniChiz(s) {
   const m = await profilniTekshir(s);
   if (!m) return;
   const forma = iqtibosJoylashFormasi(m, s);
-  s.appendChild(forma);
+  s.prepend(forma);   // Threads kabi — yozish qatori varaqning eng tepasida
   if (typeof lentaFormaniOch !== "undefined" && lentaFormaniOch) {
     lentaFormaniOch = false; forma.open = true;
     setTimeout(() => { forma.scrollIntoView({ block: "start" }); const t = forma.querySelector("textarea"); if (t) t.focus({ preventScroll: true }); }, 50);
