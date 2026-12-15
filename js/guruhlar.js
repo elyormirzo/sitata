@@ -50,12 +50,13 @@ async function guruhlarniChiz() {
   const s = $("guruhlarSahifa");
   s.innerHTML = "";
   s.appendChild(yarat("h2", "sahifa-sarlavha", "Sinf va guruhlar"));
-  s.appendChild(telegramGuruhKartasi());
-  s.appendChild(yarat("p", "kichik-matn markaz", "Sinfdoshlaringiz yoki kursdoshlaringiz bilan kim ko'p o'qishini bellashing."));
+  s.appendChild(yarat("p", "sahifa-izoh", "Sinfdoshlaringiz yoki kursdoshlaringiz bilan kim ko'p o'qishini bellashing."));
   const m = await profilniTekshir(s);
-  if (!m) return;
+  if (!m) { s.appendChild(telegramGuruhKartasi()); return; }
 
   // Kod bilan qo'shilish
+  const qoshilKarta = yarat("div", "guruh-qoshil-karta");
+  qoshilKarta.appendChild(yarat("b", "soz-sarlavha", "Kod bilan qo'shilish"));
   const qoshil = yarat("div", "guruh-kod-qator");
   const kodMaydon = yarat("input", "matn-maydon bir-qator"); kodMaydon.placeholder = "Guruh kodi (masalan, k7m2xp)"; kodMaydon.maxLength = 40;
   kodMaydon.autocapitalize = "off"; kodMaydon.spellcheck = false;
@@ -94,18 +95,19 @@ async function guruhlarniChiz() {
     yarat("p", "kichik-matn", "Guruh ochgach, kodini yoki havolasini sinfdoshlaringizga yuborasiz. Siz guruhga kitob topshiriqlarini berasiz."));
   yangi.appendChild(ichi);
 
-  s.append(qoshil, kodXabar, yangi);
+  qoshilKarta.append(qoshil, kodXabar);
 
-  // Mening guruhlarim
+  // Avval — mening guruhlarim, keyin qo'shilish/ochish, bellashuv va Telegram
   s.appendChild(yarat("h3", "bolim-sarlavha", "Mening guruhlarim"));
   const royxat = yarat("div", "royxat");
   royxat.appendChild(yarat("p", "bosh-holat", "Yuklanmoqda…"));
-  s.appendChild(royxat);
+  s.append(royxat, qoshilKarta, yangi);
   // Bellashuv
   s.appendChild(yarat("h3", "bolim-sarlavha", "Guruhlar bellashuvi — shu hafta"));
   const bellashuv = yarat("ol", "reyting-royxat");
   s.appendChild(bellashuv);
   s.appendChild(yarat("p", "kichik-matn markaz", "Kamida 3 a'zoli guruhlar · o'qilgan sahifalar bo'yicha"));
+  s.appendChild(telegramGuruhKartasi());
 
   const [{ data: guruhlar, error }, { data: top }] = await Promise.all([m.rpc("guruhlarim"), m.rpc("guruhlar_bellashuvi", { davr: "hafta" })]);
   royxat.innerHTML = "";
@@ -115,7 +117,7 @@ async function guruhlarniChiz() {
   } else guruhlar.forEach((g) => {
     const a = havola("#guruh/" + g.id, "guruh-karta", "");
         const t = yarat("div", ""); t.append(yarat("b", "", g.nom), yarat("span", "kichik-matn", `${g.azolar} a'zo` + (g.egasi === mening.id ? " · siz ochgansiz" : "")));
-    a.append(t, yarat("span", "guruh-otish", "→"));
+    a.append(t, yarat("span", "guruh-otish", ""));
     royxat.appendChild(a);
   });
   const meniki = new Set((guruhlar || []).map((g) => g.id));
@@ -124,8 +126,9 @@ async function guruhlarniChiz() {
     const li = yarat("li", "reyting-qator" + (meniki.has(g.id) ? " meniki" : ""));
     li.appendChild(orinEl(i));
     const nomEl = yarat("div", "reyting-nom");
-    nomEl.append(meniki.has(g.id) ? havola("#guruh/" + g.id, "", g.nom) : yarat("b", "", g.nom), yarat("small", "", `${GURUH_TURLARI[g.tur] || ""} · ${g.azolar} a'zo`));
-    li.append(nomEl, yarat("b", "reyting-ball", `${g.sahifalar} sah.`));
+    nomEl.append(meniki.has(g.id) ? havola("#guruh/" + g.id, "", g.nom) : yarat("b", "", g.nom), yarat("small", "", [GURUH_TURLARI[g.tur], `${g.azolar} a'zo`].filter(Boolean).join(" · ")));
+    const ball = yarat("b", "reyting-ball"); ball.append(String(g.sahifalar), yarat("small", "", " sah."));
+    li.append(nomEl, ball);
     bellashuv.appendChild(li);
   });
 }

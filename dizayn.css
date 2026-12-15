@@ -727,3 +727,39 @@ html[data-mavzu="tun"] .jarayon-tugadi { color: #30D158 !important; }
   .odam-qator .tugmalar, .odam-qator > .amal { margin-left: 56px; }
   .odam-qator > .kichik-matn { order: 3; }
 }
+
+/* ===================================================================
+   Guruhlar — Apple uslubi (v143)
+   =================================================================== */
+.sahifa-izoh { margin: -4px 0 20px; font: 400 17px/1.45 var(--sans); color: var(--kulrang); max-width: 46ch; }
+.guruh-karta { padding: 16px 18px !important; border: 0 !important; border-radius: 16px !important; box-shadow: var(--karta-soya-k) !important; }
+.guruh-karta b { font: 600 17px/1.3 var(--sans) !important; letter-spacing: -.01em; }
+.guruh-karta .kichik-matn { font-size: 15px; margin-top: 1px; }
+.guruh-otish { width: 8px; height: 8px; margin-right: 4px; border-right: 2px solid var(--kulrang); border-top: 2px solid var(--kulrang); transform: rotate(45deg); font-size: 0 !important; }
+.guruh-qoshil-karta { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; padding: 16px 18px; background: var(--qogoz); border-radius: 16px; box-shadow: var(--karta-soya-k); }
+.guruh-qoshil-karta .guruh-kod-qator { margin: 0; }
+.guruh-qoshil-karta .kichik-matn:empty { display: none; }
+.guruh-kod-qator button { border-radius: 999px !important; padding: 0 18px !important; }
+#guruhlarSahifa .tg-guruh-karta { margin-top: 28px !important; }
+
+/* Reytinglarda o'z qatoringiz: urg'u chizig'i o'rniga yengil fon */
+.reyting-qator.meniki { box-shadow: var(--karta-soya-k) !important; background: color-mix(in srgb, var(--teri) 8%, var(--qogoz)) !important; border: 0 !important; }
+.reyting-ball { color: var(--qora) !important; font: 600 17px var(--sans) !important; }
+.reyting-ball small { font: 500 13px var(--sans); color: var(--kulrang); }
+/* Guruh ichki sahifasi */
+.guruh-bosh { margin: 4px 0 16px !important; }
+.guruh-bosh h2 { font: 700 34px/1.1 var(--sans) !important; letter-spacing: -.03em; }
+.guruh-bosh .kichik-matn { display: block; margin-top: 4px; font-size: 17px; }
+.guruh-taklif { padding: 14px 18px !important; border: 0 !important; border-radius: 16px !important; box-shadow: var(--karta-soya-k); gap: 4px 12px !important; }
+.guruh-taklif > .kichik-matn { flex-basis: 100%; font: 600 12px var(--sans) !important; letter-spacing: .04em; text-transform: uppercase; }
+.guruh-kod { font: 600 24px/1.2 ui-monospace, "SF Mono", Menlo, monospace !important; letter-spacing: .12em !important; color: var(--qora) !important; }
+.guruh-taklif .kichik { border-radius: 999px !important; padding: 0 18px !important; }
+.guruh-pastki { display: flex; flex-direction: column; margin-top: 24px; background: var(--qogoz); border-radius: 14px; box-shadow: var(--karta-soya-k); overflow: hidden; }
+.guruh-pastki .matn-tugma { display: block !important; width: 100%; margin: 0 !important; padding: 14px 18px !important; text-align: left; font: 400 17px var(--sans) !important; color: var(--teri); }
+.guruh-pastki .matn-tugma + .matn-tugma { border-top: 1px solid var(--chegara); }
+.guruh-pastki .matn-tugma.xavfli { color: #FF3B30 !important; }
+html[data-mavzu="tun"] .guruh-pastki .matn-tugma.xavfli { color: #FF453A !important; }
+.guruh-pastki .matn-tugma:hover { text-decoration: none; background: var(--to-ldir); }
+.odam-qator > .kichik-matn { color: var(--kulrang); }
+.guruh-pastki .matn-tugma { border-radius: 0 !important; }
+@media (max-width: 480px) { .odam-qator > .kichik-matn { margin-left: 56px; } }
