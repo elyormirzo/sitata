@@ -11,14 +11,12 @@ const LIGALAR = [
   { nom: "Xazina",    rang: "#F2D06B", toq: "#8A6A08" },
 ];
 
-// Liga nishoni: lenta osilgan qalqon, ichida liga raqami qadar varaqlar
+// Liga nishoni: bir rangli qalqon, ichida liga raqami qadar varaqlar (rang — currentColor)
 function ligaSVG(i, olcham, qulf) {
   const l = LIGALAR[i];
-  const varaqlar = Array.from({ length: i + 1 }, (_, k) => `<rect x="${38 - i * 2 + k * 4}" y="${40 - k * 1.5}" width="24" height="30" rx="2" fill="#FBF5E6" stroke="${l.toq}" stroke-width="1.2"/>`).join("");
+  const varaqlar = Array.from({ length: i + 1 }, (_, k) => `<rect x="${39 - i * 2 + k * 4}" y="${38 - k * 1.5}" width="22" height="28" rx="2.5" fill="var(--qogoz, #fff)" stroke="currentColor" stroke-width="3"/>`).join("");
   return `<svg viewBox="0 0 100 100" width="${olcham}" height="${olcham}" role="img" aria-label="${l.nom} ligasi"${qulf ? ' opacity=".35"' : ""}>
-    <path d="M30 6 L30 30 L22 22 L14 30 L14 6 Z" fill="${l.toq}"/><path d="M70 6 L70 30 L78 22 L86 30 L86 6 Z" fill="${l.toq}"/>
-    <path d="M50 12 L84 22 L84 50 Q84 78 50 94 Q16 78 16 50 L16 22 Z" fill="${l.rang}" stroke="${l.toq}" stroke-width="3"/>
-    <path d="M50 20 L76 28 L76 50 Q76 72 50 85 Q24 72 24 50 L24 28 Z" fill="none" stroke="#FBF5E6" stroke-width="1.5" opacity=".8"/>
+    <path d="M50 8 L84 19 L84 48 Q84 77 50 93 Q16 77 16 48 L16 19 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
     ${varaqlar}</svg>`;
 }
 
@@ -47,17 +45,20 @@ async function ligaChiz() {
   const liga = qatorlar.length ? qatorlar[0].liga : 0;
   const L = LIGALAR[liga];
 
-  // Ligalar zinapoyasi
-  const zina = yarat("div", "liga-zina");
-  LIGALAR.forEach((_, i) => {
-    const q = yarat("span", "liga-pog" + (i === liga ? " joriy" : ""));
-    q.innerHTML = ligaSVG(i, i === liga ? 76 : 40, i > liga);
-    q.title = LIGALAR[i].nom;
+  // Bosh qism: belgi + nom + vaqt, ostida ligalar shkalasi
+  const bosh = yarat("div", "liga-bosh");
+  const belgi = yarat("span", "liga-belgi"); belgi.innerHTML = ligaSVG(liga, 52);
+  const matn = yarat("div", "liga-bosh-matn");
+  matn.append(yarat("h3", "", L.nom + " ligasi"), yarat("p", "kichik-matn", `Hafta tugashiga: ${haftaOxirigacha()}`));
+  const yuqoriQism = yarat("div", "liga-bosh-yuqori"); yuqoriQism.append(belgi, matn);
+  const zina = yarat("ol", "liga-zina");
+  LIGALAR.forEach((x, i) => {
+    const q = yarat("li", "liga-pog" + (i < liga ? " otilgan" : i === liga ? " joriy" : ""));
+    q.append(yarat("span", "liga-chiziq"), yarat("span", "liga-pog-nom", x.nom));
+    if (i === liga) q.setAttribute("aria-current", "step");
     zina.appendChild(q);
   });
-  s.appendChild(zina);
-  const bosh = yarat("div", "liga-bosh");
-  bosh.append(yarat("h3", "", L.nom + " ligasi"), yarat("p", "kichik-matn", `Hafta tugashiga: ${haftaOxirigacha()}`));
+  bosh.append(yuqoriQism, zina);
   s.appendChild(bosh);
 
   // O'tgan hafta natijasi
@@ -75,22 +76,23 @@ async function ligaChiz() {
   const qoida = [];
   if (yuqori) qoida.push(`eng yaxshi ${yuqori} kishi «${LIGALAR[liga + 1].nom}» ligasiga ko'tariladi`);
   if (liga > 0) qoida.push(quyi ? `oxirgi ${quyi} kishi va hafta davomida ball to'plamaganlar tushadi` : "hafta davomida ball to'plamaganlar tushadi");
-  if (qoida.length) s.appendChild(yarat("p", "kichik-matn markaz", "Hafta oxirida " + qoida.join(", ") + "."));
+  if (qoida.length) s.appendChild(yarat("p", "kichik-matn liga-qoida", "Hafta oxirida " + qoida.join(", ") + "."));
 
   const rasmlar = await rasmlarniOl(m, qatorlar.map((r) => r.kod));
   const royxat = yarat("ol", "reyting-royxat liga-royxat");
   qatorlar.forEach((r, i) => {
     if (i === yuqori && yuqori > 0 && i < n) royxat.appendChild(yarat("li", "liga-chegara kotarilish", "Ko'tarilish chegarasi"));
-    if (quyi && i === n - quyi) royxat.appendChild(yarat("li", "liga-chegara tushish", "⬇ Tushish chegarasi"));
+    if (quyi && i === n - quyi) royxat.appendChild(yarat("li", "liga-chegara tushish", "Tushish chegarasi"));
     const li = yarat("li", "reyting-qator" + (r.meniki ? " meniki" : "") + (i < yuqori ? " zona-yuqori" : "") + ((quyi && i >= n - quyi) || (liga > 0 && r.xp === 0) ? " zona-quyi" : ""));
-    li.appendChild(orinEl(i, r.xp > 0, "orin", r.orin));
+    li.appendChild(orinEl(i, false, "orin", r.orin));
     li.appendChild(avatarEl({ ism: r.ism, rasm: rasmlar[r.kod] }, 38, "jadval"));
     const nom = yarat("div", "reyting-nom");
     nom.append(havola(profilIchkiHavola(r), "", r.ism + (r.meniki ? " (siz)" : "")), yarat("small", "", r.taxallus ? "@" + r.taxallus : ""));
-    li.append(nom, yarat("b", "reyting-ball", `${r.xp} ball`));
+    const ball = yarat("b", "reyting-ball", String(r.xp)); ball.append(" ", yarat("small", "", "ball"));
+    li.append(nom, ball);
     royxat.appendChild(li);
   });
   s.appendChild(royxat);
-  if (n === 1) s.appendChild(yarat("p", "kichik-matn markaz", "Hozircha ligada yolg'izsiz — do'stlaringizni taklif qiling, bellashuv qiziqroq bo'ladi!"));
+  if (n === 1) s.appendChild(yarat("p", "kichik-matn liga-qoida", "Hozircha ligada yolg'izsiz — do'stlaringizni taklif qiling, bellashuv qiziqroq bo'ladi!"));
   s.appendChild(havola("#qoidalar", "barchasi", "Ball qanday to'planadi?"));
 }

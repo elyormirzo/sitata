@@ -1293,3 +1293,53 @@ html[data-mavzu="tun"] #oyinSahifa .klaviatura .tugma { background: #3A3A3C !imp
 #reytingSahifa .reyting-nom small { font: 400 13px var(--sans) !important; color: var(--kulrang) !important; margin-top: 1px; }
 #reytingSahifa .reyting-ball { font: 600 16px var(--sans) !important; color: var(--qora) !important; }
 #reytingSahifa > a.barchasi { display: block; text-align: center; font: 500 15px var(--sans); color: var(--teri); }
+
+/* ===================================================================
+   Haftalik liga — minimal (v160)
+   =================================================================== */
+#ligaSahifa > .sahifa-sarlavha { display: none; }
+#ligaSahifa .liga-bosh { text-align: left !important; background: var(--qogoz) !important; border: .5px solid var(--chegara) !important;
+  border-radius: 16px !important; box-shadow: none !important; padding: 16px !important; margin: 4px 0 12px !important; }
+#ligaSahifa .liga-bosh-yuqori { display: flex; align-items: center; gap: 14px; }
+#ligaSahifa .liga-belgi { flex: none; line-height: 0; color: var(--qora); }
+#ligaSahifa .liga-bosh h3 { margin: 0 !important; font: 700 22px/1.2 var(--sans) !important; letter-spacing: -.02em; }
+#ligaSahifa .liga-bosh .kichik-matn { margin: 3px 0 0 !important; font: 400 14px var(--sans) !important; color: var(--kulrang) !important; }
+#ligaSahifa .liga-zina { list-style: none; display: grid !important; grid-template-columns: repeat(6, 1fr); gap: 4px !important; margin: 16px 0 0 !important; padding: 0; }
+#ligaSahifa .liga-pog { display: flex; flex-direction: column; gap: 6px; min-width: 0; line-height: 1.2 !important; }
+#ligaSahifa .liga-chiziq { height: 4px; border-radius: 99px; background: var(--to-ldir-2); }
+#ligaSahifa .liga-pog.otilgan .liga-chiziq { background: var(--kulrang); }
+#ligaSahifa .liga-pog.joriy .liga-chiziq { background: var(--qora); }
+#ligaSahifa .liga-pog-nom { font: 400 11px var(--sans); color: var(--kulrang); white-space: nowrap; letter-spacing: -.01em; }
+@media (max-width: 420px) { #ligaSahifa .liga-pog-nom { font-size: 10px; } }
+#ligaSahifa .liga-pog.joriy .liga-pog-nom { color: var(--qora); font-weight: 600; }
+
+#ligaSahifa .liga-tarix { text-align: left !important; margin: 0 0 12px !important; padding: 12px 16px !important; border: 0 !important;
+  border-radius: 12px !important; background: var(--to-ldir) !important; color: var(--qora) !important; font: 400 15px/1.4 var(--sans) !important; }
+#ligaSahifa .liga-qoida { text-align: left !important; margin: 0 4px 16px !important; font: 400 13px/1.5 var(--sans) !important; color: var(--kulrang) !important; max-width: none; }
+
+#ligaSahifa .liga-royxat { gap: 0 !important; margin: 0 0 16px !important; padding: 0 !important; background: var(--qogoz);
+  border: .5px solid var(--chegara); border-radius: 16px; overflow: hidden; }
+#ligaSahifa .liga-royxat > li { position: relative; }
+#ligaSahifa .liga-royxat > .reyting-qator + .reyting-qator::before { content: ""; position: absolute; top: 0; left: 100px; right: 0; border-top: .5px solid var(--chegara); }
+#ligaSahifa .reyting-qator { margin: 0 !important; padding: 11px 16px 11px 10px !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; background: none !important; gap: 12px !important; }
+#ligaSahifa .reyting-qator.meniki { background: var(--to-ldir) !important; }
+#ligaSahifa .orin { width: 28px; font: 500 15px var(--sans) !important; color: var(--kulrang) !important; }
+#ligaSahifa .reyting-qator.zona-yuqori .orin { color: #1F9D55 !important; font-weight: 700 !important; }
+#ligaSahifa .reyting-qator.zona-quyi .orin { color: #E5484D !important; }
+#ligaSahifa .reyting-nom a { font: 600 16px var(--sans) !important; color: var(--qora) !important; }
+#ligaSahifa .reyting-nom small { font: 400 13px var(--sans) !important; color: var(--kulrang) !important; }
+#ligaSahifa .reyting-nom small:empty { display: none; }
+#ligaSahifa .reyting-ball { font: 600 16px var(--sans) !important; color: var(--qora) !important; white-space: nowrap; }
+#ligaSahifa .reyting-ball small { font: 400 13px var(--sans) !important; color: var(--kulrang) !important; }
+#ligaSahifa .liga-chegara { display: flex; align-items: center; gap: 10px; padding: 7px 16px !important; border: 0 !important;
+  border-top: .5px solid var(--chegara) !important; border-bottom: .5px solid var(--chegara) !important; background: var(--fon);
+  font: 500 12px var(--sans) !important; letter-spacing: 0 !important; text-align: left !important; }
+#ligaSahifa .liga-chegara.kotarilish { color: #1F9D55 !important; }
+#ligaSahifa .liga-chegara.tushish { color: #E5484D !important; }
+#ligaSahifa .liga-chegara::before { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; }
+#ligaSahifa .liga-chegara.kotarilish::before { transform: translateY(2px) rotate(-135deg); }
+#ligaSahifa .liga-chegara.tushish::before { transform: translateY(-2px) rotate(45deg); }
+#ligaSahifa > a.barchasi { display: block; text-align: center; font: 500 15px var(--sans); color: var(--teri); }
+html[data-mavzu="tun"] #ligaSahifa .reyting-qator.zona-yuqori .orin, html[data-mavzu="tun"] #ligaSahifa .liga-chegara.kotarilish { color: #3DD68C !important; }
+html[data-mavzu="tun"] #ligaSahifa .reyting-qator.zona-quyi .orin, html[data-mavzu="tun"] #ligaSahifa .liga-chegara.tushish { color: #FF6369 !important; }
