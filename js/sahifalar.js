@@ -494,22 +494,67 @@ function lentaniChiz(param) {
 }
 
 // ---------- Mualliflar ----------
+// Mualliflar — ixcham ro'yxat (Apple «Kontaktlar» ruhida): qidiruv, soha filtri va davrlar bo'yicha bo'limlar
+const MUALLIF_FILTRLARI = [
+  ["hammasi", "Hammasi", () => true],
+  ["adib", "Adiblar", (m) => m.kasb === "Yozuvchi" || m.kasb === "Shoir"],
+  ["faylasuf", "Faylasuflar", (m) => m.kasb === "Faylasuf"],
+  ["olim", "Olimlar", (m) => m.kasb === "Olim"],
+  ["boshqa", "Boshqalar", (m) => !["Yozuvchi", "Shoir", "Faylasuf", "Olim"].includes(m.kasb)],
+];
+const MUALLIF_DAVRLARI = [
+  ["Qadimgi dunyo", (d) => d <= 4], ["O'rta asrlar", (d) => d >= 5 && d <= 15],
+  ["Yangi davr", (d) => d >= 16 && d <= 19], ["XX–XXI asrlar", (d) => d >= 20],
+];
+const muallifHolati = { filtr: "hammasi", qidiruv: "" };
+
 function mualliflarniChiz() {
   const s = $("mualliflarSahifa");
   s.innerHTML = "";
+  const hammasi = Object.keys(MUALLIFLAR);
   s.appendChild(yarat("h2", "sahifa-sarlavha", t("Mualliflar")));
-  s.appendChild(yarat("p", "kichik-matn markaz", t("Shoirlar, yozuvchilar, faylasuflar va olimlar — davrlar bo'yicha")));
-  const panjara = yarat("div", "mualliflar-panjara");
-  Object.keys(MUALLIFLAR).sort((a, b) => MUALLIFLAR[a].davr - MUALLIFLAR[b].davr || a.localeCompare(b)).forEach((ism) => {
-    const m = MUALLIFLAR[ism];
-    const a = havola("#muallif/" + muallifSlug(ism), "muallif-karta");
-    a.appendChild(portretEl(ism, "katta"));
-    const n = muallifIqtiboslari(ism).length;
-    a.append(yarat("b", "", muallifNomi(ism)), yarat("span", "", `${t(m.kasb)} · ${davrMatni(m.davr)}`),
-      yarat("span", "son", n ? t("{n} ta iqtibos", { n }) : t("iqtiboslar tez orada")));
-    panjara.appendChild(a);
-  });
-  s.appendChild(panjara);
+  s.appendChild(yarat("p", "sahifa-izoh", t("{n} ta shoir, yozuvchi, faylasuf va olim — davrlar bo'yicha", { n: hammasi.length })));
+
+  const qidiruv = yarat("input", "muallif-qidiruv"); qidiruv.type = "search";
+  qidiruv.placeholder = t("Muallifni qidirish"); qidiruv.value = muallifHolati.qidiruv; qidiruv.setAttribute("aria-label", t("Muallifni qidirish"));
+  const filtrlar = yarat("div", "manba-tablar muallif-filtr");
+  const royxat = yarat("div", "muallif-royxat");
+  s.append(qidiruv, filtrlar, royxat);
+
+  const chiz = () => {
+    const q = muallifHolati.qidiruv.trim().toLowerCase();
+    const filtr = MUALLIF_FILTRLARI.find((x) => x[0] === muallifHolati.filtr) || MUALLIF_FILTRLARI[0];
+    filtrlar.innerHTML = "";
+    MUALLIF_FILTRLARI.forEach(([k, nom, f]) => {
+      const n = hammasi.filter((i) => f(MUALLIFLAR[i])).length;
+      if (!n) return;
+      const b = yarat("button", "manba-tab" + (k === filtr[0] ? " faol" : ""), t(nom)); b.type = "button";
+      b.addEventListener("click", () => { muallifHolati.filtr = k; chiz(); });
+      filtrlar.appendChild(b);
+    });
+    royxat.innerHTML = "";
+    const mos = hammasi.filter((i) => filtr[2](MUALLIFLAR[i]) &&
+      (!q || i.toLowerCase().includes(q) || muallifNomi(i).toLowerCase().includes(q)))
+      .sort((a, b) => MUALLIFLAR[a].davr - MUALLIFLAR[b].davr || a.localeCompare(b));
+    if (!mos.length) { royxat.appendChild(yarat("p", "bosh-holat", t("Hech narsa topilmadi."))); return; }
+    MUALLIF_DAVRLARI.forEach(([davr, f]) => {
+      const bu = mos.filter((i) => f(MUALLIFLAR[i].davr));
+      if (!bu.length) return;
+      const sar = yarat("h3", "muallif-davr"); sar.append(t(davr), yarat("span", "", String(bu.length)));
+      const guruh = yarat("div", "muallif-guruh");
+      bu.forEach((ism) => {
+        const m = MUALLIFLAR[ism], n = muallifIqtiboslari(ism).length;
+        const a = havola("#muallif/" + muallifSlug(ism), "muallif-qator");
+        const matn = yarat("span", "muallif-qator-matn");
+        matn.append(yarat("b", "", muallifNomi(ism)), yarat("small", "", `${t(m.kasb)} · ${davrMatni(m.davr)}`));
+        a.append(portretEl(ism, "muallif-qator-rasm"), matn, yarat("span", "muallif-qator-son", n ? String(n) : ""));
+        guruh.appendChild(a);
+      });
+      royxat.append(sar, guruh);
+    });
+  };
+  qidiruv.addEventListener("input", () => { muallifHolati.qidiruv = qidiruv.value; chiz(); });
+  chiz();
 }
 
 function muallifniChiz(slug) {

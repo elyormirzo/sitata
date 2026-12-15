@@ -1255,7 +1255,17 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Bog'langan": "Привязан",
   "Profil manzili": "Адрес профиля",
   "Taxallusni o'zgartirish": "Изменить никнейм",
-  "O'qib tugatdi": "Дочитал(а)"
+  "O'qib tugatdi": "Дочитал(а)",
+  "{n} ta shoir, yozuvchi, faylasuf va olim — davrlar bo'yicha": "{n} поэтов, писателей, философов и учёных — по эпохам",
+  "Muallifni qidirish": "Поиск автора",
+  "Adiblar": "Писатели",
+  "Faylasuflar": "Философы",
+  "Olimlar": "Учёные",
+  "Boshqalar": "Другие",
+  "Qadimgi dunyo": "Древний мир",
+  "O'rta asrlar": "Средние века",
+  "Yangi davr": "Новое время",
+  "XX–XXI asrlar": "XX–XXI века"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2503,5 +2513,15 @@ Object.assign(TARJIMA.en, Object.assign({
   "Bog'langan": "Linked",
   "Profil manzili": "Profile address",
   "Taxallusni o'zgartirish": "Change username",
-  "O'qib tugatdi": "Finished"
+  "O'qib tugatdi": "Finished",
+  "{n} ta shoir, yozuvchi, faylasuf va olim — davrlar bo'yicha": "{n} poets, writers, philosophers and scientists — by era",
+  "Muallifni qidirish": "Search authors",
+  "Adiblar": "Writers",
+  "Faylasuflar": "Philosophers",
+  "Olimlar": "Scientists",
+  "Boshqalar": "Others",
+  "Qadimgi dunyo": "Ancient world",
+  "O'rta asrlar": "Middle Ages",
+  "Yangi davr": "Modern era",
+  "XX–XXI asrlar": "20th–21st centuries"
 }, TARJIMA.en));

@@ -763,3 +763,28 @@ html[data-mavzu="tun"] .guruh-pastki .matn-tugma.xavfli { color: #FF453A !import
 .odam-qator > .kichik-matn { color: var(--kulrang); }
 .guruh-pastki .matn-tugma { border-radius: 0 !important; }
 @media (max-width: 480px) { .odam-qator > .kichik-matn { margin-left: 56px; } }
+
+/* ===================================================================
+   Mualliflar — ixcham ro'yxat (v143)
+   =================================================================== */
+.muallif-qidiruv { width: 100%; height: 44px; margin: 0 0 12px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--to-ldir);
+  font: 400 17px var(--sans); color: var(--qora); outline: none; }
+.muallif-qidiruv:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--teri) 30%, transparent); }
+.muallif-filtr { margin-bottom: 8px !important; overflow-x: auto; scrollbar-width: none; }
+.muallif-filtr::-webkit-scrollbar { display: none; }
+.muallif-filtr .manba-tab { white-space: nowrap; font-size: 14px !important; }
+.muallif-davr { display: flex; align-items: baseline; gap: 8px; margin: 26px 4px 10px; font: 700 22px/1.2 var(--sans); letter-spacing: -.02em; color: var(--qora); }
+.muallif-davr span { font: 500 15px var(--sans); color: var(--kulrang); }
+.muallif-guruh { display: grid; grid-template-columns: 1fr; background: var(--qogoz); border-radius: 16px; box-shadow: var(--karta-soya-k); overflow: hidden; }
+.muallif-qator { position: relative; display: flex; align-items: center; gap: 14px; padding: 10px 16px; text-decoration: none; color: var(--qora); min-width: 0; }
+.muallif-qator:hover { background: var(--to-ldir); }
+.muallif-qator + .muallif-qator::before { content: ""; position: absolute; top: 0; left: 78px; right: 0; border-top: 1px solid var(--chegara); }
+.muallif-qator-rasm.mini-portret { flex: none; width: 48px !important; height: 48px !important; border-radius: 50% !important; overflow: hidden; margin: 0 !important; box-shadow: none !important; }
+.muallif-qator-rasm img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.muallif-qator-rasm.harfli { font-size: 17px !important; display: flex; align-items: center; justify-content: center; }
+.muallif-qator-matn { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.muallif-qator-matn b { font: 600 17px/1.25 var(--sans); letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.muallif-qator-matn small { font: 400 14px var(--sans); color: var(--kulrang); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.muallif-qator-son { flex: none; display: flex; align-items: center; gap: 10px; font: 400 15px var(--sans); color: var(--kulrang); font-variant-numeric: tabular-nums; }
+.muallif-qator-son::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--chegara); border-top: 2px solid var(--chegara); transform: rotate(45deg); margin-right: 2px; }
+html[data-mavzu="tun"] .muallif-qator-son::after { border-color: #5A5A5E; }
