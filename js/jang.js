@@ -573,16 +573,39 @@ async function jangChaqir() {
   const m = await profilniTekshir(s);
   if (!m) return;
   const dostlar = await kitobdoshlarRoyxati(m);
+  const dostId = new Set(dostlar.map((p) => p.id));
   s.appendChild(yarat("p", "kichik-matn markaz", t("⚡ Hozir — do'stingizga xabar boradi, 90 soniya ichida qabul qilsa, birga o'ynaysiz. ⏳ Keyinroq — siz hozir o'ynaysiz, u saytga kirganda xuddi shu savollarga javob beradi.")));
-  if (!dostlar.length) { s.appendChild(yarat("p", "bosh-holat", "Hali kitobdoshingiz yo'q.")); s.append(havola("#kitobdoshlar", "asosiy", "Kitobdosh qo'shish"), havola("#jang/onlayn", "barchasi", "Onlayn o'yinchilarni chaqirish →")); return; }
-  const { data: rey } = await m.from("jang_reyting").select("profil_id,ball").in("profil_id", dostlar.map((p) => p.id));
-  const ball = {}; (rey || []).forEach((r) => { ball[r.profil_id] = r.ball; });
-  const q = yarat("div", "jang-royxat");
-  dostlar.forEach((p) => {
+  const ballar = async (idlar) => {
+    const { data } = await m.from("jang_reyting").select("profil_id,ball").in("profil_id", idlar);
+    const r = {}; (data || []).forEach((x) => { r[x.profil_id] = x.ball; }); return r;
+  };
+  const qatorChiz = (p, ball) => {
     const tugmalar = yarat("div", "jang-chaqir-tugmalar");
     const b = yarat("button", "jang-chaqir", "⚡ " + t("Hozir")); b.type = "button"; b.addEventListener("click", () => chaqirish(m, p, b));
-    tugmalar.append(b, havola("#duellar/yangi/" + p.id, "jang-chaqir ikkinchi", "⏳ " + t("Keyinroq")));
-    q.appendChild(oyinchiQatori({ ...p, ball: ball[p.id] || 0 }, tugmalar));
-  });
+    tugmalar.appendChild(b);
+    // Navbatli duel — faqat kitobdoshlar bilan (bazadagi qoida)
+    if (dostId.has(p.id)) tugmalar.appendChild(havola("#duellar/yangi/" + p.id, "jang-chaqir ikkinchi", "⏳ " + t("Keyinroq")));
+    return oyinchiQatori({ ...p, ball: ball || 0 }, tugmalar);
+  };
+
+  // Ism yoki taxallus bo'yicha qidirish (2–3 harf — mos kitobxonlar ro'yxati)
+  const qidiruv = yarat("div", "iqtibos-karta");
+  const kirit = yarat("input", "qidiruv-maydon"); kirit.type = "search"; kirit.placeholder = t("Ism yoki @taxallus…"); kirit.autocapitalize = "off";
+  const tanlangan = yarat("div", "jang-royxat");
+  const takliflar = typeof kitobxonTanlagich === "function" ? kitobxonTanlagich(kirit, async (p) => {
+    kirit.value = "";
+    const b = await ballar([p.id]);
+    tanlangan.innerHTML = "";
+    tanlangan.appendChild(qatorChiz(p, b[p.id]));
+    if (!dostId.has(p.id)) tanlangan.appendChild(yarat("p", "kichik-matn", t("«⏳ Keyinroq» — faqat kitobdoshlar bilan. Hozir onlayn bo'lsa, «⚡ Hozir» bilan chaqiring.")));
+  }) : yarat("div");
+  qidiruv.append(yarat("p", "kichik-matn", t("Kimni chaqiramiz? Ism yoki taxallusning 2–3 harfini yozing:")), kirit, takliflar, tanlangan);
+  s.appendChild(qidiruv);
+
+  if (!dostlar.length) { s.appendChild(yarat("p", "bosh-holat", "Hali kitobdoshingiz yo'q.")); s.append(havola("#kitobdoshlar", "asosiy", "Kitobdosh qo'shish"), havola("#jang/onlayn", "barchasi", "Onlayn o'yinchilarni chaqirish →")); return; }
+  s.appendChild(yarat("h3", "bolim-sarlavha", t("Kitobdoshlarim")));
+  const ball = await ballar(dostlar.map((p) => p.id));
+  const q = yarat("div", "jang-royxat");
+  dostlar.forEach((p) => q.appendChild(qatorChiz(p, ball[p.id])));
   s.appendChild(q);
 }
