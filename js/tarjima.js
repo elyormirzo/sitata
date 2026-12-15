@@ -1278,7 +1278,9 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Sevimlilar": "Избранное",
   "Qaysi jumla yoqdi?": "Какая фраза понравилась?",
   "Havola nusxalandi": "Ссылка скопирована",
-  "Tahrirlash": "Редактировать"
+  "Tahrirlash": "Редактировать",
+  "Ism, @taxallus yoki havola": "Имя, @никнейм или ссылка",
+  "Tavsiya etiladi": "Рекомендуем"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2549,5 +2551,7 @@ Object.assign(TARJIMA.en, Object.assign({
   "Sevimlilar": "Favorites",
   "Qaysi jumla yoqdi?": "Which line did you love?",
   "Havola nusxalandi": "Link copied",
-  "Tahrirlash": "Edit"
+  "Tahrirlash": "Edit",
+  "Ism, @taxallus yoki havola": "Name, @username or link",
+  "Tavsiya etiladi": "Suggested for you"
 }, TARJIMA.en));

@@ -104,15 +104,19 @@ async function kitobdoshlarniChiz() {
   if (!m) return;
 
   // Kod bo'yicha qo'shish
-  const qosh = yarat("div", "iqtibos-karta");
-  qosh.appendChild(yarat("p", "kichik-matn", "Do'stingizning @taxallusini, profil kodini yoki havolasini kiriting:"));
-  const qator = yarat("div", "profil-forma");
-  const kirit = yarat("input"); kirit.placeholder = "masalan: @mirzo"; kirit.autocapitalize = "off";
-  const yubor = yarat("button", "kichik", "Taklif yuborish"); yubor.type = "button";
+  // Threads uslubidagi qidiruv: ism, @taxallus, kod yoki havola — ostida mos kitobxonlar chiqadi
+  const qosh = yarat("div", "kitobdosh-qidiruv");
+  const qator = yarat("div", "kitobdosh-qidiruv-qator");
+  const belgi = yarat("span", "kitobdosh-qidiruv-belgi"); belgi.innerHTML = ikonka("qidiruv", 18);
+  const kirit = yarat("input"); kirit.type = "search"; kirit.placeholder = t("Ism, @taxallus yoki havola"); kirit.autocapitalize = "off";
+  kirit.setAttribute("aria-label", t("Do'stingizning @taxallusini, profil kodini yoki havolasini kiriting:"));
+  kirit.addEventListener("keydown", (e) => { if (e.key === "Enter" && !kitobdoshTanlagichOchiqmi(qosh)) { e.preventDefault(); yubor.click(); } });
+  const yubor = yarat("button", "kitobdosh-yubor", "Yuborish"); yubor.type = "button";
+  qator.appendChild(belgi);
   qator.append(kirit, yubor);
   const takliflar = kitobxonTanlagich(kirit, (p) => { kirit.value = p.taxallus ? "@" + p.taxallus : p.kod; yubor.focus(); });
-  const xabar = yarat("p", "kichik-matn");
-  const meniki = yarat("p", "kichik-matn");
+  const xabar = yarat("p", "kichik-matn kitobdosh-xabar");
+  const meniki = yarat("p", "kichik-matn kitobdosh-meniki");
   meniki.append(document.createTextNode(mening.taxallus ? "Siz: " : "Sizning kodingiz: "), yarat("b", "", mening.taxallus ? "@" + mening.taxallus : mening.kod), document.createTextNode(" — "));
   const nusxa = yarat("button", "matn-tugma", "havolani nusxalash"); nusxa.type = "button";
   nusxa.addEventListener("click", async () => { nusxa.textContent = (await nusxaOl(profilManzili(mening))) ? "nusxalandi ✓" : "nusxa olinmadi"; });
@@ -146,7 +150,7 @@ async function kitobdoshlarniChiz() {
     kelgan.forEach((r) => {
       const k = yarat("div", "odam-qator");
       k.appendChild(profilHavola(profillar[r.kimdan]));
-      const ha = kichikTugma("Qabul qilish", "tanlangan"), yoq = kichikTugma("Rad etish");
+      const ha = kichikTugma("Qabul qilish", "tanlangan"), yoq = yopishTugmasi("Rad etish");
       ha.addEventListener("click", async () => { ha.disabled = yoq.disabled = true; await m.from("kitobdoshlar").update({ holat: "qabul" }).eq("id", r.id); kitobdoshlarniChiz(); });
       yoq.addEventListener("click", async () => { ha.disabled = yoq.disabled = true; await m.from("kitobdoshlar").delete().eq("id", r.id); kitobdoshlarniChiz(); });
       const t = yarat("div", "tugmalar"); t.append(ha, yoq); k.appendChild(t);
@@ -163,8 +167,8 @@ async function kitobdoshlarniChiz() {
     const k = yarat("div", "odam-qator");
     k.appendChild(profilHavola(p));
     const t = yarat("div", "tugmalar");
-    t.appendChild(havola("#birga/yangi/" + boshqa(r), "amal tanlangan", "Birga o'qish"));
-    const ochir = kichikTugma("Olib tashlash");
+    t.appendChild(havola("#birga/yangi/" + boshqa(r), "amal", "Birga o'qish"));
+    const ochir = yopishTugmasi("Olib tashlash");
     ochir.addEventListener("click", async () => {
       if (!confirm(`${p ? p.ism : "Bu odam"}ni kitobdoshlardan olib tashlaysizmi?`)) return;
       await m.from("kitobdoshlar").delete().eq("id", r.id); kitobdoshlarniChiz();
@@ -177,14 +181,45 @@ async function kitobdoshlarniChiz() {
     const q2 = bolim(s, "Yuborilgan takliflar");
     yuborilgan.forEach((r) => {
       const k = yarat("div", "odam-qator");
-      k.append(profilHavola(profillar[r.kimga]), yarat("span", "kichik-matn", "javob kutilmoqda"));
+      k.appendChild(profilHavola(profillar[r.kimga]));
       const bekor = kichikTugma("Bekor qilish");
       bekor.addEventListener("click", async () => { await m.from("kitobdoshlar").delete().eq("id", r.id); kitobdoshlarniChiz(); });
       k.appendChild(bekor);
       q2.appendChild(k);
     });
   }
+
+  // Tavsiyalar (kompyuterda o'ng ustunda ham bor — u yerda bu bo'lim yashiriladi)
+  try {
+    const { data: tavsiya } = await m.rpc("kitobdosh_tavsiyalari", { p_soni: 5 });
+    if (tavsiya && tavsiya.length) {
+      const q3 = bolim(s, "Tavsiya etiladi");
+      q3.parentElement && q3.previousElementSibling && q3.previousElementSibling.classList.add("tavsiya-sarlavha");
+      q3.classList.add("tavsiya-bolim");
+      tavsiya.forEach((p) => {
+        const k = yarat("div", "odam-qator");
+        k.appendChild(profilHavola(p));
+        const b = kichikTugma("Qo'shish");
+        b.addEventListener("click", async () => {
+          b.disabled = true;
+          const natija = await kitobdoshTaklifi(m, p.kod);
+          const ok = /^Taklif yuborildi|allaqachon/.test(natija);
+          b.textContent = t(ok ? "Yuborildi" : "Qo'shish"); b.disabled = ok; b.title = ok ? "" : natija;
+        });
+        k.appendChild(b);
+        q3.appendChild(k);
+      });
+    }
+  } catch (e) { /* tavsiyasiz */ }
 }
+
+// Ro'yxat qatoridagi «×» tugmasi (olib tashlash, rad etish)
+function yopishTugmasi(nom) {
+  const b = yarat("button", "amal yopish-amal"); b.type = "button";
+  b.innerHTML = ikonka("yopish", 16); b.title = t(nom); b.setAttribute("aria-label", t(nom));
+  return b;
+}
+const kitobdoshTanlagichOchiqmi = (quti) => { const r = quti.querySelector(".kitobxon-takliflar"); return r && !r.classList.contains("yashirin") && r.querySelector(".kitobxon-taklif.faol"); };
 
 // Kitobdoshlar nima o'qiyapti: hozir o'qiyotganlari va oxirgi 30 kunda tugatganlari (eng yangisi tepada)
 function jarayonMatni(k) {
