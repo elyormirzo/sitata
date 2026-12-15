@@ -1032,14 +1032,14 @@ async function reytingniChiz() {
   const s = $("reytingSahifa");
   s.innerHTML = "";
   s.appendChild(yarat("h2", "sahifa-sarlavha", "Reyting"));
-  const tablar = yarat("div", "filtrlar markaz-flex");
+  const tablar = yarat("div", "filtrlar lenta-filtrlar reyting-filtr");
   Object.keys(REYTING_TURLARI).forEach((k) => {
     const b = yarat("button", "filtr" + (k === reytingTuri ? " faol" : ""), REYTING_TURLARI[k].nom); b.type = "button";
     b.addEventListener("click", () => { reytingTuri = k; reytingniChiz(); });
     tablar.appendChild(b);
   });
   s.appendChild(tablar);
-  const royxat = yarat("ol", "reyting-royxat");
+  const royxat = yarat("ol", "reyting-royxat reyting-guruh");
   const holatMatni = yarat("p", "bosh-holat", "Yuklanmoqda…");
   s.append(holatMatni, royxat);
   if (!mening) s.appendChild(havola("#kim-aytgan", "barchasi", "Reytingga kirish uchun o'ynang va profil oching →"));
@@ -1063,12 +1063,12 @@ async function reytingniChiz() {
   holatMatni.textContent = qatorlar.length ? "" : "Hali hech kim yo'q — birinchi bo'ling!";
   qatorlar.forEach((r, i) => {
     const li = yarat("li", "reyting-qator" + (mening && r.kod === mening.kod ? " meniki" : ""));
-    li.appendChild(orinEl(i));
+    li.appendChild(orinEl(i, false));
     const nom = yarat("div", "reyting-nom");
     const izoh = yarat("small", "");
-    if (tur.nishon) izoh.appendChild(darajaChip(darajaIndeksi(r.ball)));
-    // Daraja yorlig'i bo'lsa, nomi matnda takrorlanmaydi
-    const matn = tur.nishon ? (r.taxallus ? "@" + r.taxallus : "") : (r.taxallus ? "@" + r.taxallus + " · " : "") + tur.izoh(r);
+    const matn = tur.nishon
+      ? [t(DARAJALAR[darajaIndeksi(r.ball)].nom), r.taxallus ? "@" + r.taxallus : ""].filter(Boolean).join(" · ")
+      : (r.taxallus ? "@" + r.taxallus + " · " : "") + tur.izoh(r);
     if (matn) izoh.appendChild(document.createTextNode(matn));
     nom.append(havola(profilIchkiHavola(r), "", r.ism), izoh);
     li.appendChild(avatarEl({ ism: r.ism, rasm: rasmlar[r.kod] }, 40, "jadval"));
