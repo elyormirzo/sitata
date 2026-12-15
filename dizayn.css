@@ -1123,3 +1123,14 @@ html .guruh-belgi.plyus, html[data-mavzu="tun"] .guruh-belgi.plyus { background:
 #javonSahifa .kitob-ong > .matn-tugma, #javonSahifa .fayl-qator .matn-tugma { font: 500 14px var(--sans) !important; color: var(--qora) !important; }
 #javonSahifa .kitob-ong > .matn-tugma:hover, #javonSahifa .fayl-qator .matn-tugma:hover { color: var(--kulrang) !important; text-decoration: none; }
 #javonSahifa .kitob-sharh { font: 15px/1.45 var(--sans) !important; font-style: normal !important; color: var(--qora); }
+
+/* ---------- Mualliflar — boshqa sahifalar bilan bir xil: qidiruv qatori, filtr tabletkalari, chegarali guruh ---------- */
+.muallif-qidiruv-qator { margin: 4px 0 4px; }
+#mualliflarSahifa .muallif-filtr.lenta-filtrlar { padding: 8px 0 !important; margin: 0 0 4px !important; border: 0 !important; }
+.muallif-davr { margin: 22px 4px 8px !important; font: 700 20px/1.2 var(--sans) !important; }
+.muallif-davr span { font: 500 15px var(--sans) !important; }
+.muallif-guruh { box-shadow: none !important; border: .5px solid var(--chegara); }
+.muallif-qator { padding: 10px 14px 10px 16px !important; gap: 12px !important; }
+.muallif-qator + .muallif-qator::before { left: 72px !important; border-top-width: .5px !important; }
+.muallif-qator-rasm.mini-portret { width: 44px !important; height: 44px !important; }
+.muallif-qator-matn b { font: 600 16px/1.3 var(--sans) !important; }

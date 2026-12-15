@@ -525,11 +525,15 @@ function mualliflarniChiz() {
   s.appendChild(yarat("h2", "sahifa-sarlavha", t("Mualliflar")));
   s.appendChild(yarat("p", "sahifa-izoh", t("{n} ta shoir, yozuvchi, faylasuf va olim — davrlar bo'yicha", { n: hammasi.length })));
 
-  const qidiruv = yarat("input", "muallif-qidiruv"); qidiruv.type = "search";
+  // Kitobdoshlar/Guruhlar sahifasidagi qidiruv qatori va lentadagi filtr «tabletkalari» bilan bir xil
+  const qidiruvQator = yarat("div", "kitobdosh-qidiruv-qator muallif-qidiruv-qator");
+  const qBelgi = yarat("span", "kitobdosh-qidiruv-belgi"); qBelgi.innerHTML = ikonka("qidiruv", 18);
+  const qidiruv = yarat("input"); qidiruv.type = "search";
   qidiruv.placeholder = t("Muallifni qidirish"); qidiruv.value = muallifHolati.qidiruv; qidiruv.setAttribute("aria-label", t("Muallifni qidirish"));
-  const filtrlar = yarat("div", "manba-tablar muallif-filtr");
+  qidiruvQator.append(qBelgi, qidiruv);
+  const filtrlar = yarat("div", "filtrlar lenta-filtrlar muallif-filtr");
   const royxat = yarat("div", "muallif-royxat");
-  s.append(qidiruv, filtrlar, royxat);
+  s.append(qidiruvQator, filtrlar, royxat);
 
   const chiz = () => {
     const q = muallifHolati.qidiruv.trim().toLowerCase();
@@ -538,7 +542,7 @@ function mualliflarniChiz() {
     MUALLIF_FILTRLARI.forEach(([k, nom, f]) => {
       const n = hammasi.filter((i) => f(MUALLIFLAR[i])).length;
       if (!n) return;
-      const b = yarat("button", "manba-tab" + (k === filtr[0] ? " faol" : ""), t(nom)); b.type = "button";
+      const b = yarat("button", "filtr" + (k === filtr[0] ? " faol" : ""), t(nom)); b.type = "button";
       b.addEventListener("click", () => { muallifHolati.filtr = k; chiz(); });
       filtrlar.appendChild(b);
     });
