@@ -36,7 +36,7 @@ async function oyinJonliQatori() {
     q.append(yarat("span", "jonli-ayir", "·"), yarat("span", "", t("Bugun {n} kishi o'ynadi", { n: sonniYoz(st.oynaganlar) })),
       yarat("span", "jonli-ayir", "·"), yarat("span", "", t("{n}% topdi", { n: foiz })));
   } else {
-    q.append(yarat("span", "jonli-ayir", "·"), yarat("span", "", t("Har kuni yangi iqtibos — bugungisi sizni kutmoqda")));
+    q.append(yarat("span", "jonli-ayir", "·"), yarat("span", "", t("Kunlik iqtibos")));
   }
 }
 

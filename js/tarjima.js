@@ -1293,7 +1293,8 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Kitobdoshlaringiz ko'radi": "Увидят ваши книголюбы",
   "Qayerda ko'rdingiz? (ixtiyoriy)": "Где вы это видели? (необязательно)",
   "Asarlar": "Произведения",
-  "Mavzular": "Темы"
+  "Mavzular": "Темы",
+  "Kunlik iqtibos": "Цитата дня"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2579,5 +2580,6 @@ Object.assign(TARJIMA.en, Object.assign({
   "Kitobdoshlaringiz ko'radi": "Your reading friends will see it",
   "Qayerda ko'rdingiz? (ixtiyoriy)": "Where did you see it? (optional)",
   "Asarlar": "Works",
-  "Mavzular": "Topics"
+  "Mavzular": "Topics",
+  "Kunlik iqtibos": "Daily quote"
 }, TARJIMA.en));
