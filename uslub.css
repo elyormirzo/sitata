@@ -1974,3 +1974,36 @@ html[data-mavzu="tun"] img:not([src$=".svg"]) { filter: brightness(.92); }
 .kitobxon-taklif:hover, .kitobxon-taklif.faol { background: rgba(140,74,47,.08); }
 .kitobxon-taklif span { display: flex; flex-direction: column; line-height: 1.25; }
 .kitobxon-taklif small { color: var(--kulrang); font-size: 12px; }
+
+/* ===== Admin: statistika paneli (js/statistika.js) ===== */
+.stat-panel { margin: 8px 0 28px; }
+.stat-plitalar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+.stat-plita { display: flex; flex-direction: column; gap: 2px; padding: 14px; background: var(--qogoz); border: 1px solid var(--chegara); border-radius: 12px; }
+.stat-plita b { font: 700 28px/1.1 Inter, system-ui, sans-serif; }
+.stat-plita span { font-size: 13px; color: var(--kulrang); }
+.stat-plita small { font-size: 11px; color: var(--kulrang); }
+.stat-sarlavha { margin: 20px 0 8px; font: 600 15px Inter, system-ui, sans-serif; }
+.stat-grafik { position: relative; background: var(--qogoz); border: 1px solid var(--chegara); border-radius: 12px; padding: 10px 10px 4px; }
+.stat-grafik svg { width: 100%; height: auto; display: block; }
+.stat-chiziq { stroke: var(--chegara); stroke-width: 1; }
+.stat-oq { font: 11px Inter, system-ui, sans-serif; fill: var(--kulrang); }
+.stat-ustun-asosiy { fill: var(--teri); opacity: .45; }
+.stat-ustun-ichki { fill: var(--teri); }
+.stat-ustun.faol .stat-ustun-asosiy { opacity: .7; }
+.stat-ustun { cursor: pointer; }
+.stat-izoh { position: absolute; top: 8px; right: 12px; padding: 4px 10px; border-radius: 8px; background: var(--qogoz); border: 1px solid var(--chegara); font-size: 13px; }
+.stat-legend { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 6px 0 4px; font-size: 12px; color: var(--kulrang); }
+.stat-belgi { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--teri); margin-left: 8px; }
+.stat-belgi.stat-belgi-hammasi { opacity: .45; margin-left: 0; }
+.stat-royxat { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 20px; }
+.stat-royxat > div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--chegara); font-size: 14px; }
+.stat-ikki { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 24px; }
+.stat-gq { display: grid; grid-template-columns: minmax(90px, 40%) 1fr auto; align-items: center; gap: 8px; padding: 5px 0; font-size: 13px; }
+.stat-gq-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stat-gq-yol { height: 10px; }
+.stat-gq-chiziq { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--teri); }
+.stat-jadval { margin-top: 18px; }
+.stat-jadval table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+.stat-jadval th, .stat-jadval td { padding: 5px 6px; border-bottom: 1px solid var(--chegara); text-align: right; }
+.stat-jadval th:first-child, .stat-jadval td:first-child { text-align: left; }
+.stat-jadval { overflow-x: auto; }

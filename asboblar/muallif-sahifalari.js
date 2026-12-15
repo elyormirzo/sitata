@@ -219,7 +219,8 @@ function royxatSahifasi(til) {
 <ul class="royxat">
 ${li}
 </ul>
-</main>`;
+</main>
+<script src="/muallif/kun.js" defer></script>`;
   const jsonld = { "@context": "https://schema.org", "@type": "CollectionPage", name: M.royxatSarlavha, url: MANZIL + sahifaManzili(til),
     mainEntity: { "@type": "ItemList", itemListElement: kalitlar.map((k, i) => ({ "@type": "ListItem", position: i + 1, url: MANZIL + sahifaManzili(til, muallifSlug(k)), name: ism(k, til) })) } };
   return { html: qolip({ til, slug: "", ichi, jsonld, sarlavha: M.royxatSarlavha, tavsif: q(M.royxatTavsif, { m: kalitlar.length }) }), kalitlar };
@@ -236,7 +237,31 @@ function kunSkripti() {
   r.forEach((iq) => { if (!guruh.has(iq.muallif)) guruh.set(iq.muallif, []); guruh.get(iq.muallif).push(iq); });
   const tartib = [];
   for (let qoldi = true; qoldi;) { qoldi = false; guruh.forEach((x) => { if (x.length) { tartib.push(IQTIBOSLAR.indexOf(x.shift())); qoldi = true; } }); }
-  return `// Avtomatik yasalgan (asboblar/muallif-sahifalari.js). Bugungi «Kim aytgan?» iqtibosini muallif sahifasida yashiradi.
+  const profil = oqi("js/profil.js");
+  const URL_ = (profil.match(/SUPABASE_URL = "([^"]+)"/) || [])[1], KALIT = (profil.match(/SUPABASE_KALIT = "([^"]+)"/) || [])[1];
+  if (!URL_ || !KALIT) throw new Error("js/profil.js dan Supabase manzili o'qilmadi");
+  return `// Avtomatik yasalgan (asboblar/muallif-sahifalari.js).
+// 1) Statistika: sahifa ochilganini yozadi (js/statistika.js bilan bir xil: brauzerdagi tasodifiy id, ism/email/IP yo'q).
+// 2) Bugungi «Kim aytgan?» iqtibosini muallif sahifasida yashiradi.
+(function () {
+  if (navigator.webdriver) return;
+  var id; try { id = localStorage.getItem("sitataMehmon"); if (!/^[a-z0-9]{12,32}$/.test(id || "")) { id = ""; for (var i = 0; i < 12; i++) id += Math.floor(Math.random() * 36).toString(36); id += Date.now().toString(36); localStorage.setItem("sitataMehmon", id); } } catch (e) { return; }
+  var til = document.documentElement.lang;
+  var yoz = function (bolim, manba) {
+    try { fetch(${JSON.stringify(URL_ + "/rest/v1/rpc/tashrif_yoz")}, { method: "POST", keepalive: true,
+      headers: { apikey: ${JSON.stringify(KALIT)}, Authorization: "Bearer " + ${JSON.stringify(KALIT)}, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_mehmon: id, p_bolim: bolim, p_til: til, p_manba: manba || null }) }).catch(function () {}); } catch (e) {}
+  };
+  var bugun = new Date(Date.now() + 5 * 3600 * 1000).toISOString().slice(0, 10), oldin = null;
+  try { oldin = sessionStorage.getItem("sitataKirishKuni"); sessionStorage.setItem("sitataKirishKuni", bugun); } catch (e) {}
+  if (oldin !== bugun) {
+    var h = ""; try { h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+    var m = !h || h === location.hostname ? null : /(^|\.)google\./.test(h) ? "google" : /(^|\.)yandex\./.test(h) || h === "ya.ru" ? "yandex"
+      : /(^|\.)(t\.me|telegram\.org|telegram\.me)$/.test(h) ? "telegram" : h.replace(/[^a-z0-9.-]/g, "").slice(0, 40);
+    yoz("_kirish", m);
+  }
+  yoz("muallif-sahifa");
+})();
 (function () {
   var T = ${JSON.stringify(tartib)}, A = ${ALMASHDI};
   var kun = Math.floor((Date.now() + 5 * 3600 * 1000) / 86400000);

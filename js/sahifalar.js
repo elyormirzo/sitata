@@ -195,6 +195,7 @@ function sahifaniKor() {
   const korinadigan = bt ? ["profiltab", bolim] : [bolim];
 
   clearInterval(viktorinaTaymeri);
+  if (typeof tashrifYoz === "function") tashrifYoz(bolim);   // statistika (js/statistika.js)
   document.querySelectorAll(".sahifa").forEach((s) => s.classList.toggle("yashirin", !korinadigan.includes(s.dataset.sahifa)));
   document.querySelectorAll("#menyu a, .yon-menyu a[data-yol]").forEach((a) => a.classList.toggle("faol", (bt ? a.dataset.yol === bt.band : a.dataset.yol === nom || a.dataset.yol === bolim)));
   menyuniYop();
@@ -1072,6 +1073,7 @@ async function adminniChiz() {
   chiq.addEventListener("click", async () => { await m.auth.signOut(); adminniChiz(); });
   yuqori.appendChild(chiq);
   s.appendChild(yuqori);
+  if (typeof statistikaPaneli === "function") s.appendChild(statistikaPaneli(m));
   // Yon paneldagi 💬 fikrlar va 👍/👎 baholar (oxirgilari)
   if (typeof adminSavolShikoyatlari === "function") s.appendChild(adminSavolShikoyatlari(m));
   const fikrQuti = yarat("details", "admin-fikrlar"); s.appendChild(fikrQuti);
