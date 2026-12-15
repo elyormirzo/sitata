@@ -16,6 +16,7 @@ const B = {
   kitob: '<path d="M5 18.5V5.5A2 2 0 0 1 7 3.5h12v14H7a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12v-4"/><path d="M9 7.5h6"/>',
   odamlar: '<circle cx="9" cy="8.2" r="3.3"/><path d="M3 19.5c.7-3.3 3-5.2 6-5.2s5.3 1.9 6 5.2"/><path d="M15.5 5.1a3.2 3.2 0 0 1 0 6.2M17.6 14.6c1.7.7 2.8 2.3 3.3 4.9"/>',
   maktab: '<path d="M3.5 9 12 4l8.5 5z"/><path d="M5.5 9.5v8M9.8 9.5v8M14.2 9.5v8M18.5 9.5v8M3.5 20.5h17M4.5 17.5h15"/>',
+  plyus: '<path d="M12 5v14M5 12h14"/>',
   odam: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4.2 4-6.6 7.5-6.6s6.5 2.4 7.5 6.6"/>',
   nuqtalar: '<circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"/>',
   // — Panel —

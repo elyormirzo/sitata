@@ -55,13 +55,15 @@ async function guruhlarniChiz() {
   if (!m) { s.appendChild(telegramGuruhKartasi()); return; }
 
   // Kod bilan qo'shilish
-  const qoshilKarta = yarat("div", "guruh-qoshil-karta");
-  qoshilKarta.appendChild(yarat("b", "soz-sarlavha", "Kod bilan qo'shilish"));
-  const qoshil = yarat("div", "guruh-kod-qator");
-  const kodMaydon = yarat("input", "matn-maydon bir-qator"); kodMaydon.placeholder = "Guruh kodi (masalan, k7m2xp)"; kodMaydon.maxLength = 40;
-  kodMaydon.autocapitalize = "off"; kodMaydon.spellcheck = false;
-  const qoshilTugma = yarat("button", "kichik", "Qo'shilish"); qoshilTugma.type = "button";
-  const kodXabar = yarat("p", "kichik-matn");
+  // Kitobdoshlar sahifasidagi qidiruv qatori kabi: kod yoki havola + «Qo'shilish»
+  const qoshilKarta = yarat("div", "kitobdosh-qidiruv guruh-qoshil");
+  const qoshil = yarat("div", "kitobdosh-qidiruv-qator");
+  const kodBelgi = yarat("span", "kitobdosh-qidiruv-belgi"); kodBelgi.innerHTML = ikonka("maktab", 18);
+  const kodMaydon = yarat("input"); kodMaydon.placeholder = t("Guruh kodi yoki havolasi"); kodMaydon.maxLength = 80;
+  kodMaydon.autocapitalize = "off"; kodMaydon.spellcheck = false; kodMaydon.setAttribute("aria-label", t("Kod bilan qo'shilish"));
+  const qoshilTugma = yarat("button", "kitobdosh-yubor", "Qo'shilish"); qoshilTugma.type = "button";
+  kodMaydon.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); qoshilTugma.click(); } });
+  const kodXabar = yarat("p", "kichik-matn kitobdosh-xabar");
   qoshilTugma.addEventListener("click", async () => {
     const kod = ((kodMaydon.value.match(/([a-z0-9]{6})\s*$/i) || [])[1] || "").toLowerCase();
     if (!kod) { kodXabar.textContent = "Kod 6 belgidan iborat bo'ladi."; kodMaydon.focus(); return; }
@@ -71,11 +73,14 @@ async function guruhlarniChiz() {
     if (error) { kodXabar.textContent = guruhXatosi(error); return; }
     location.hash = "#guruh/" + data;
   });
-  qoshil.append(kodMaydon, qoshilTugma);
+  qoshil.append(kodBelgi, kodMaydon, qoshilTugma);
 
   // Yangi guruh ochish
-  const yangi = yarat("details", "kitob-qoshish");
-  yangi.appendChild(yarat("summary", "", "+ Guruh ochish"));
+  const yangi = yarat("details", "guruh-yangi");
+  const yangiSar = yarat("summary", "guruh-qator");
+  const plyus = yarat("span", "guruh-belgi plyus"); plyus.innerHTML = ikonka("plyus", 20);
+  yangiSar.append(plyus, yarat("b", "", "Guruh ochish"));
+  yangi.appendChild(yangiSar);
   const ichi = yarat("div", "karta-sozlama");
   const nom = yarat("input", "matn-maydon bir-qator"); nom.placeholder = "Nomi: 11-B sinf, Filologiya 2-kurs, Kitobxonlar klubi…"; nom.maxLength = 60;
   const tur = yarat("select", "tanlash");
@@ -98,10 +103,11 @@ async function guruhlarniChiz() {
   qoshilKarta.append(qoshil, kodXabar);
 
   // Avval — mening guruhlarim, keyin qo'shilish/ochish, bellashuv va Telegram
+  s.appendChild(qoshilKarta);
   s.appendChild(yarat("h3", "bolim-sarlavha", "Mening guruhlarim"));
-  const royxat = yarat("div", "royxat");
+  const royxat = yarat("div", "royxat guruh-royxat");
   royxat.appendChild(yarat("p", "bosh-holat", "Yuklanmoqda…"));
-  s.append(royxat, qoshilKarta, yangi);
+  s.append(royxat);
   // Bellashuv
   s.appendChild(yarat("h3", "bolim-sarlavha", "Guruhlar bellashuvi — shu hafta"));
   const bellashuv = yarat("ol", "reyting-royxat");
@@ -115,11 +121,13 @@ async function guruhlarniChiz() {
   else if (!guruhlar.length) {
     royxat.appendChild(yarat("p", "bosh-holat", "Hali hech qaysi guruhda emassiz. Kod bilan qo'shiling yoki o'zingiz oching."));
   } else guruhlar.forEach((g) => {
-    const a = havola("#guruh/" + g.id, "guruh-karta", "");
-        const t = yarat("div", ""); t.append(yarat("b", "", g.nom), yarat("span", "kichik-matn", `${g.azolar} a'zo` + (g.egasi === mening.id ? " · siz ochgansiz" : "")));
-    a.append(t, yarat("span", "guruh-otish", ""));
+    const a = havola("#guruh/" + g.id, "guruh-qator", "");
+    const matn = yarat("div", "guruh-qator-matn");
+    matn.append(yarat("b", "", g.nom), yarat("small", "", [GURUH_TURLARI[g.tur], `${g.azolar} a'zo`, g.egasi === mening.id ? "siz ochgansiz" : ""].filter(Boolean).join(" · ")));
+    a.append(guruhBelgisi(g.nom), matn, yarat("span", "guruh-otish", ""));
     royxat.appendChild(a);
   });
+  royxat.appendChild(yangi);
   const meniki = new Set((guruhlar || []).map((g) => g.id));
   if (!top || !top.length) bellashuv.appendChild(yarat("p", "bosh-holat", "Hali bellashuvda guruh yo'q."));
   else top.forEach((g, i) => {
@@ -131,6 +139,12 @@ async function guruhlarniChiz() {
     li.append(nomEl, ball);
     bellashuv.appendChild(li);
   });
+}
+
+// Guruh uchun monogramma (avatar kabi): nomning birinchi ikki so'zidan
+function guruhBelgisi(nom) {
+  const harf = String(nom || "?").replace(/[^\p{L}\p{N}\s-]/gu, "").trim().split(/[\s-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
+  return yarat("span", "guruh-belgi", harf);
 }
 
 // ---------- #qoshil/<kod> ----------

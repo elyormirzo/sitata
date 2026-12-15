@@ -1280,7 +1280,10 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Havola nusxalandi": "Ссылка скопирована",
   "Tahrirlash": "Редактировать",
   "Ism, @taxallus yoki havola": "Имя, @никнейм или ссылка",
-  "Tavsiya etiladi": "Рекомендуем"
+  "Tavsiya etiladi": "Рекомендуем",
+  "Guruh kodi yoki havolasi": "Код или ссылка группы",
+  "Guruh ochish": "Создать группу",
+  "siz ochgansiz": "вы создали"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2553,5 +2556,8 @@ Object.assign(TARJIMA.en, Object.assign({
   "Havola nusxalandi": "Link copied",
   "Tahrirlash": "Edit",
   "Ism, @taxallus yoki havola": "Name, @username or link",
-  "Tavsiya etiladi": "Suggested for you"
+  "Tavsiya etiladi": "Suggested for you",
+  "Guruh kodi yoki havolasi": "Group code or link",
+  "Guruh ochish": "Create a group",
+  "siz ochgansiz": "created by you"
 }, TARJIMA.en));
