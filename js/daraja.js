@@ -20,7 +20,7 @@ const darajaIndeksi = (ball) => { let i = 0; DARAJALAR.forEach((d, j) => { if (b
 // Halqa daraja rangida; qulflangan daraja — kulrang iz.
 const DARAJA_RANGLARI = ["#8E8E93", "#B0652E", "#8A9099", "#C99A06", "#1C977F", "#1B9446", "#2C78DA", "#7342D0", "#CF3527", "#B8860B"];
 function nishonSVG(i, olcham, qulf) {
-  const d = DARAJALAR[i], rang = qulf ? "var(--chegara)" : DARAJA_RANGLARI[i] || DARAJA_RANGLARI[0];
+  const d = DARAJALAR[i], rang = qulf ? "var(--chegara)" : "currentColor";   // bir rangli: rang CSS'dan (color)
   const qalin = olcham >= 90 ? 6 : olcham >= 50 ? 7 : 9;
   return `<svg viewBox="0 0 100 100" width="${olcham}" height="${olcham}" role="img" aria-label="${d.nom}"${qulf ? ' class="qulf"' : ""}>
     ${qulf ? "" : `<circle cx="50" cy="50" r="${46 - qalin / 2}" fill="${rang}" fill-opacity=".1"/>`}
@@ -71,58 +71,58 @@ async function darajaChiz() {
   const joriyIndeks = darajaIndeksi(ball);
   if (darajaHolati.tanlangan == null) darajaHolati.tanlangan = joriyIndeks;
 
-  // Nishonlar karuseli
-  const karusel = yarat("div", "nishon-karusel");
-  DARAJALAR.forEach((d, i) => {
-    const b = yarat("button", "nishon-tugma" + (i === darajaHolati.tanlangan ? " tanlangan" : "")); b.type = "button";
-    b.setAttribute("aria-label", d.nom);
-    b.appendChild(nishonEl(i, i === darajaHolati.tanlangan ? 116 : 68, i > joriyIndeks));
-    b.addEventListener("click", () => { darajaHolati.tanlangan = i; darajaChiz(); });
-    karusel.appendChild(b);
-  });
-  s.appendChild(karusel);
-  requestAnimationFrame(() => {
-    const t = karusel.querySelector(".tanlangan");
-    if (t) karusel.scrollLeft = t.offsetLeft - (karusel.clientWidth - t.offsetWidth) / 2;
-  });
+  const tanl = darajaHolati.tanlangan, d = DARAJALAR[tanl], joriymi = tanl === joriyIndeks;
 
-  const d = DARAJALAR[darajaHolati.tanlangan];
-  const sarlavha = yarat("div", "daraja-sarlavha");
-  if (darajaHolati.tanlangan === joriyIndeks) sarlavha.appendChild(yarat("p", "kichik-matn", "Mening darajam"));
-  const nomQator = yarat("div", "daraja-nom");
-  nomQator.appendChild(yarat("h3", "", d.nom));
-  const info = yarat("button", "info-tugma", "i"); info.type = "button"; info.setAttribute("aria-label", "Ball qanday to'planadi");
-  nomQator.appendChild(info);
-  sarlavha.appendChild(nomQator);
-  s.appendChild(sarlavha);
+  // Bosh karta: belgi + nom + ball, chiziq, 10 daraja shkalasi
+  const bosh = yarat("div", "daraja-bosh");
+  const yuqori = yarat("div", "daraja-bosh-yuqori");
+  const matn = yarat("div", "daraja-bosh-matn");
+  matn.append(yarat("small", "", joriymi ? "Mening darajam" : `${tanl + 1}-daraja`), yarat("h3", "", d.nom),
+    yarat("p", "", joriymi ? `${ball} ball` : d.max == null ? `${d.min}+ ball` : `${d.min}–${d.max} ball`));
+  yuqori.append(nishonEl(tanl, 60, tanl > joriyIndeks), matn);
+  bosh.appendChild(yuqori);
 
-  const qoidalar = yarat("div", "ball-qoidalari yashirin");
-  qoidalar.innerHTML = `<b>Ball qanday to'planadi</b>
-    <ul><li>«Kim aytgan?»: topsangiz +50 (har xato −5, kamida +25), topa olmasangiz +10</li>
-    <li>Viktorina: kunlik birinchi natijaning o'ndan biri</li>
-    <li>Kitobdoshlar bilan birga o'qilgan kitobni tugatish: +150</li>
-    <li>Iqtibos taklifingiz tasdiqlansa: +30</li>
-    <li>Yangi kitobdosh: +10</li>
-    <li>Bir hafta umuman o'ynamasangiz: −50 (ball 0 dan pastga tushmaydi)</li></ul>`;
-  info.addEventListener("click", () => qoidalar.classList.toggle("yashirin"));
-  s.appendChild(qoidalar);
-
-  // Ball chizig'i
-  const chegaralar = yarat("div", "ball-chegaralar");
-  chegaralar.append(yarat("span", "", String(d.min)),
-    yarat("b", "", darajaHolati.tanlangan === joriyIndeks ? String(ball) : ""),
-    yarat("span", "", d.max == null ? "∞" : String(d.max)));
   const chiziq = yarat("div", "ball-chiziq"); const tol = yarat("span");
   let foiz = 0;
-  if (darajaHolati.tanlangan < joriyIndeks) foiz = 100;
-  else if (darajaHolati.tanlangan === joriyIndeks) foiz = d.max == null ? 100 : Math.max(3, Math.round(((ball - d.min) / (d.max - d.min + 1)) * 100));
+  if (tanl < joriyIndeks) foiz = 100;
+  else if (joriymi) foiz = d.max == null ? 100 : Math.max(3, Math.round(((ball - d.min) / (d.max - d.min + 1)) * 100));
   tol.style.width = foiz + "%"; chiziq.appendChild(tol);
-  s.append(chegaralar, chiziq);
-  if (darajaHolati.tanlangan === joriyIndeks && DARAJALAR[joriyIndeks + 1]) {
-    s.appendChild(yarat("p", "kichik-matn markaz", `«${DARAJALAR[joriyIndeks + 1].nom}» darajasigacha ${DARAJALAR[joriyIndeks + 1].min - ball} ball qoldi`));
+  const chegaralar = yarat("div", "ball-chegaralar");
+  chegaralar.append(yarat("span", "", String(d.min)), yarat("span", "", d.max == null ? "∞" : String(d.max)));
+  bosh.append(chiziq, chegaralar);
+  if (joriymi && DARAJALAR[joriyIndeks + 1]) {
+    bosh.appendChild(yarat("p", "daraja-qoldi", `«${DARAJALAR[joriyIndeks + 1].nom}» darajasigacha ${DARAJALAR[joriyIndeks + 1].min - ball} ball qoldi`));
+  } else if (tanl > joriyIndeks) {
+    bosh.appendChild(yarat("p", "daraja-qoldi", `Yana ${d.min - ball} ball kerak`));
   }
 
-  // Faol haftalar
+  const zina = yarat("ol", "daraja-zina");
+  DARAJALAR.forEach((x, i) => {
+    const li = yarat("li");
+    const b = yarat("button", "daraja-pog" + (i < joriyIndeks ? " otilgan" : i === joriyIndeks ? " joriy" : " qulf") + (i === tanl ? " tanlangan" : ""), String(i + 1));
+    b.type = "button"; b.setAttribute("aria-label", x.nom); b.title = x.nom;
+    if (i === tanl) b.setAttribute("aria-pressed", "true");
+    b.addEventListener("click", () => { darajaHolati.tanlangan = i; darajaChiz(); });
+    li.appendChild(b); zina.appendChild(li);
+  });
+  bosh.appendChild(zina);
+  s.appendChild(bosh);
+
+  // Ball qanday to'planadi — ochiladigan qator
+  const qoidalar = yarat("details", "ball-qoidalari");
+  const sum = yarat("summary", "");
+  sum.innerHTML = `${ikonka("royxat", 20)}<span>${t("Ball qanday to'planadi")}</span>`;
+  qoidalar.appendChild(sum);
+  const ul = yarat("ul");
+  [["«Kim aytgan?»: topsangiz", "+50"], ["Har bir xato uchun", "−5"], ["Topa olmasangiz ham", "+10"], ["Viktorina: kunlik birinchi natijaning o'ndan biri", ""],
+    ["Birga o'qilgan kitobni tugatish", "+150"], ["Iqtibos taklifingiz tasdiqlansa", "+30"], ["Yangi kitobdosh", "+10"],
+    ["Bir hafta umuman o'ynamasangiz", "−50"]].forEach(([nom, qiymat]) => {
+    const li = yarat("li"); li.append(yarat("span", "", nom)); if (qiymat) li.append(yarat("b", "", qiymat)); ul.appendChild(li);
+  });
+  qoidalar.append(ul, yarat("p", "kichik-matn", "Ball 0 dan pastga tushmaydi; topganda kamida +25 beriladi."));
+  s.appendChild(qoidalar);
+
+  // Faollik
   const faollar = haftalar.map((h) => h.faol);
   let joriySeriya = 0;
   for (let k = faollar.length - 1; k >= 0; k--) {
@@ -132,25 +132,25 @@ async function darajaChiz() {
   }
   let rekord = 0, hozir = 0;
   faollar.forEach((f) => { hozir = f ? hozir + 1 : 0; rekord = Math.max(rekord, hozir); });
-  const statlar = yarat("div", "hafta-statlar");
-  const stat = (belgi, son, nom) => { const q = yarat("div", "hafta-stat"); const sb = yarat("b"); sb.innerHTML = `${ikonka(belgi, 18)} ${son} ${t("hafta")}`; q.append(sb, yarat("span", "", nom)); return q; };
-  statlar.append(stat("olov", joriySeriya, "Faol rejim"), stat("toj", rekord, "Rekordingiz"));
-  s.appendChild(statlar);
-
-  // Kunlik seriya va muzlatishlar
   const sr = (seriyaQator && seriyaQator[0]) || { joriy: 0, eng_uzun: 0, muzlatish: 1, muzlatilgan: [] };
-  const seriyaQuti = yarat("div", "seriya-quti");
-  const chap = yarat("div", "seriya-chap");
-  chap.append(yarat("b", "", `${sr.joriy} kunlik seriya`), yarat("span", "", `Eng uzuni: ${sr.eng_uzun} kun`));
-  const ong = yarat("div", "muzlatish");
-  for (let k = 0; k < 2; k++) { const m = yarat("span", "muz" + (k < sr.muzlatish ? " bor" : "")); m.innerHTML = ikonka("muz", 20); ong.appendChild(m); }
-  ong.appendChild(yarat("small", "", `Muzlatish: ${sr.muzlatish}/2`));
-  seriyaQuti.append(chap, ong);
-  s.appendChild(seriyaQuti);
-  s.appendChild(yarat("p", "kichik-matn markaz",
-    "Bir kun o'tkazib yuborsangiz, muzlatish seriyangizni o'zi saqlab qoladi. Har 7 kunlik seriya uchun yangi muzlatish beriladi (ko'pi bilan 2 ta)."));
+
+  s.appendChild(yarat("h3", "bolim-sarlavha", "Faollik"));
+  const royxat = yarat("div", "daraja-royxat");
+  const qator = (belgi, nom, izoh, qiymat) => {
+    const q = yarat("div", "daraja-qator");
+    const ik = yarat("span", "daraja-qator-ik"); ik.innerHTML = ikonka(belgi, 20);
+    const m = yarat("div", "daraja-qator-matn"); m.appendChild(yarat("b", "", nom)); if (izoh) m.appendChild(yarat("small", "", izoh));
+    q.append(ik, m, yarat("span", "daraja-qator-son", qiymat)); royxat.appendChild(q);
+  };
+  qator("olov", "Kunlik seriya", `Eng uzuni: ${sr.eng_uzun} kun`, `${sr.joriy} kun`);
+  qator("kalendar", "Faol rejim", "Ketma-ket faol haftalar", `${joriySeriya} hafta`);
+  qator("toj", "Rekordingiz", "", `${rekord} hafta`);
+  qator("muz", "Muzlatish", "Har 7 kunlik seriya uchun +1", `${sr.muzlatish}/2`);
+  s.appendChild(royxat);
+  s.appendChild(yarat("p", "daraja-izoh", "Bir kun o'tkazib yuborsangiz, muzlatish seriyangizni o'zi saqlab qoladi. Har 7 kunlik seriya uchun yangi muzlatish beriladi (ko'pi bilan 2 ta)."));
   darajaHolati.muzlatilgan = new Set(sr.muzlatilgan || []);
 
+  s.appendChild(yarat("h3", "bolim-sarlavha", "Kalendar"));
   s.appendChild(kalendarChiz(haftalar, voqealar || []));
 }
 
@@ -205,7 +205,7 @@ function kalendarChiz(haftalar, voqealar) {
     hafta.setUTCDate(hafta.getUTCDate() + 7);
   }
   quti.appendChild(jadval);
-  quti.appendChild(yarat("p", "kichik-matn markaz", "Yashil — o'ynagan kunlar, havorang — muzlatish ishlatilgan kunlar. O'ngda — haftalik ball."));
+  quti.appendChild(yarat("p", "kichik-matn markaz", "To'ldirilgan — o'ynagan kunlar, punktir — muzlatish ishlatilgan kunlar. O'ngda — haftalik ball."));
   return quti;
 }
 

@@ -1343,3 +1343,63 @@ html[data-mavzu="tun"] #oyinSahifa .klaviatura .tugma { background: #3A3A3C !imp
 #ligaSahifa > a.barchasi { display: block; text-align: center; font: 500 15px var(--sans); color: var(--teri); }
 html[data-mavzu="tun"] #ligaSahifa .reyting-qator.zona-yuqori .orin, html[data-mavzu="tun"] #ligaSahifa .liga-chegara.kotarilish { color: #3DD68C !important; }
 html[data-mavzu="tun"] #ligaSahifa .reyting-qator.zona-quyi .orin, html[data-mavzu="tun"] #ligaSahifa .liga-chegara.tushish { color: #FF6369 !important; }
+
+/* ===================================================================
+   Darajam — minimal (v161)
+   =================================================================== */
+.nishon-svg { color: var(--qora); }
+#darajaSahifa .daraja-bosh { background: var(--qogoz); border: .5px solid var(--chegara); border-radius: 16px; padding: 18px 16px 16px; margin: 4px 0 12px; }
+#darajaSahifa .daraja-bosh-yuqori { display: flex; align-items: center; gap: 14px; }
+#darajaSahifa .daraja-bosh-matn small { display: block; font: 500 13px var(--sans); color: var(--kulrang); }
+#darajaSahifa .daraja-bosh-matn h3 { margin: 1px 0 0; font: 700 26px/1.15 var(--sans); letter-spacing: -.025em; }
+#darajaSahifa .daraja-bosh-matn p { margin: 2px 0 0; font: 500 15px var(--sans); color: var(--qora); font-variant-numeric: tabular-nums; }
+#darajaSahifa .ball-chiziq { height: 6px !important; border-radius: 99px !important; background: var(--to-ldir-2) !important; margin: 18px 0 6px !important; }
+#darajaSahifa .ball-chiziq span { background: var(--qora) !important; border-radius: 99px !important; }
+#darajaSahifa .ball-chegaralar { margin: 0 !important; font: 400 12px var(--sans) !important; color: var(--kulrang) !important; font-variant-numeric: tabular-nums; }
+#darajaSahifa .daraja-qoldi { margin: 8px 0 0; font: 400 14px var(--sans); color: var(--kulrang); }
+#darajaSahifa .daraja-zina { list-style: none; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; margin: 16px 0 0; padding: 14px 0 0; border-top: .5px solid var(--chegara); }
+#darajaSahifa .daraja-zina li { display: flex; justify-content: center; }
+#darajaSahifa .daraja-pog { width: 28px; height: 28px; flex: none; border-radius: 50%; padding: 0; cursor: pointer; font: 600 13px var(--sans); font-variant-numeric: tabular-nums;
+  border: 1px solid var(--chegara); background: none; color: var(--kulrang); transition: transform .1s; }
+#darajaSahifa .daraja-pog.otilgan { background: var(--to-ldir-2); border-color: transparent; color: var(--qora); }
+#darajaSahifa .daraja-pog.joriy { background: var(--qora); border-color: var(--qora); color: var(--qogoz); }
+#darajaSahifa .daraja-pog.tanlangan { box-shadow: 0 0 0 2px var(--qogoz), 0 0 0 3.5px var(--qora); }
+#darajaSahifa .daraja-pog:active { transform: scale(.92); }
+
+#darajaSahifa .ball-qoidalari { margin: 0 0 8px !important; padding: 0 !important; background: var(--qogoz) !important; border: .5px solid var(--chegara) !important; border-radius: 16px !important; overflow: hidden; }
+#darajaSahifa .ball-qoidalari > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 13px 16px; cursor: pointer; font: 500 16px var(--sans); color: var(--qora); }
+#darajaSahifa .ball-qoidalari > summary::-webkit-details-marker { display: none; }
+#darajaSahifa .ball-qoidalari > summary svg { color: var(--kulrang); flex: none; }
+#darajaSahifa .ball-qoidalari > summary span { flex: 1; }
+#darajaSahifa .ball-qoidalari > summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid var(--kulrang); border-bottom: 1.5px solid var(--kulrang); transform: rotate(45deg); transition: transform .2s; margin-right: 4px; }
+#darajaSahifa .ball-qoidalari[open] > summary::after { transform: rotate(-135deg); }
+#darajaSahifa .ball-qoidalari ul { list-style: none; margin: 0 !important; padding: 0 0 0 48px !important; border-top: .5px solid var(--chegara); }
+#darajaSahifa .ball-qoidalari li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px 10px 0; font: 400 15px/1.35 var(--sans); color: var(--qora); }
+#darajaSahifa .ball-qoidalari li + li { border-top: .5px solid var(--chegara); }
+#darajaSahifa .ball-qoidalari li b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#darajaSahifa .ball-qoidalari .kichik-matn { margin: 0; padding: 10px 16px 14px 48px; font: 400 13px/1.45 var(--sans) !important; color: var(--kulrang); border-top: .5px solid var(--chegara); }
+
+#darajaSahifa .bolim-sarlavha { margin: 26px 4px 8px !important; font: 700 20px/1.2 var(--sans) !important; letter-spacing: -.02em; }
+#darajaSahifa .daraja-royxat { background: var(--qogoz); border: .5px solid var(--chegara); border-radius: 16px; overflow: hidden; }
+#darajaSahifa .daraja-qator { position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 16px; min-height: 52px; box-sizing: border-box; }
+#darajaSahifa .daraja-qator + .daraja-qator::before { content: ""; position: absolute; top: 0; left: 48px; right: 0; border-top: .5px solid var(--chegara); }
+#darajaSahifa .daraja-qator-ik { flex: none; width: 20px; display: inline-flex; color: var(--kulrang); }
+#darajaSahifa .daraja-qator-matn { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#darajaSahifa .daraja-qator-matn b { font: 500 16px var(--sans); color: var(--qora); }
+#darajaSahifa .daraja-qator-matn small { font: 400 13px var(--sans); color: var(--kulrang); margin-top: 1px; }
+#darajaSahifa .daraja-qator-son { font: 600 16px var(--sans); color: var(--qora); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#darajaSahifa .daraja-izoh { margin: 8px 4px 0; font: 400 13px/1.5 var(--sans); color: var(--kulrang); }
+
+#darajaSahifa .kalendar { background: var(--qogoz) !important; border: .5px solid var(--chegara) !important; border-radius: 16px !important; box-shadow: none !important; padding: 12px 12px 14px !important; }
+#darajaSahifa .kalendar-yuqori { font: 600 17px var(--sans) !important; }
+#darajaSahifa .kalendar-tugma { color: var(--qora) !important; }
+#darajaSahifa .kalendar-kun { font: 400 15px var(--sans); color: var(--qora); background: none !important; box-shadow: none !important; }
+#darajaSahifa .kalendar-kun.boshqa-oy { color: var(--kulrang) !important; opacity: .45; }
+#darajaSahifa .kalendar-kun.faol-kun { background: var(--qora) !important; color: var(--qogoz) !important; font-weight: 600 !important; }
+#darajaSahifa .kalendar-kun.muzlatilgan-kun { color: var(--qora) !important; box-shadow: inset 0 0 0 1.5px var(--kulrang) !important; outline: 0; background-image: none !important; border: 1.5px dashed var(--kulrang); box-shadow: none !important; box-sizing: border-box; }
+#darajaSahifa .kalendar-kun.bugun:not(.faol-kun) { box-shadow: inset 0 0 0 1.5px var(--qora) !important; color: var(--qora) !important; font-weight: 600; }
+#darajaSahifa .kalendar-kun.bugun.faol-kun { box-shadow: 0 0 0 2px var(--qogoz), 0 0 0 3.5px var(--qora) !important; }
+#darajaSahifa .hafta-delta { font: 500 13px var(--sans) !important; color: var(--kulrang) !important; border-left: .5px solid var(--chegara) !important; }
+#darajaSahifa .hafta-delta.musbat { color: var(--qora) !important; }
+#darajaSahifa .hafta-delta.manfiy { color: #E5484D !important; }
+#darajaSahifa .kalendar > .kichik-matn { margin: 12px 4px 0 !important; text-align: left !important; font: 400 12px/1.45 var(--sans) !important; color: var(--kulrang) !important; max-width: none; }
