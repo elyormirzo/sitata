@@ -1,6 +1,6 @@
 // sitata.uz xizmat ishchisi (service worker): oflayn ishlash va push-eslatmalar.
 // Sayt fayllari o'zgarganda VERSIYA ni oshiring — eski kesh tozalanadi.
-const VERSIYA = "sitata-v123";
+const VERSIYA = "sitata-v124";
 const ASOSIY = [
   "./", "index.html", "uslub.css", "manifest.webmanifest",
   "js/mavzu.js", "js/til.js", "js/tarjima.js", "js/malumotlar.js", "js/oyin.js", "js/oyinjon.js", "js/profil.js", "js/yonmenyu.js", "js/sahifalar.js", "js/birga.js", "js/daraja.js", "js/kitobcha.js", "js/liga.js", "js/javon.js", "js/fayllar.js", "js/oquvchi.js", "js/rasm-tahrir.js", "js/avatar.js", "js/iqtiboslar.js", "js/guruhlar.js", "js/tayyorgarlik.js", "js/nishonlar.js", "js/adabiyot.js", "js/duel.js", "js/jang.js", "js/kitobduel.js", "js/xulosa.js", "js/telegram.js", "js/tgkirish.js", "js/kutibol.js", "js/pwa.js", "js/panel.js", "js/qidiruv.js", "js/yuqori.js", "js/boshlash.js",
@@ -28,7 +28,7 @@ self.addEventListener("fetch", (e) => {
   const tashqiKesh = /fonts\.(googleapis|gstatic)\.com|cdn\.jsdelivr\.net/.test(url.host);
   if (!ozimiz && !tashqiKesh) return;
   // Profil manzili sitata.uz/mirzo — serverda bunday fayl yo'q; saytning o'zini (index.html) beramiz, u manzilni o'qiydi
-  if (ozimiz && req.mode === "navigate" && /^\/@?[A-Za-z0-9_]{3,20}$/.test(url.pathname) && !/^\/(index|sw)$/i.test(url.pathname)) {
+  if (ozimiz && req.mode === "navigate" && /^\/@?[A-Za-z0-9_]{3,20}$/.test(url.pathname) && !/^\/(index|sw|muallif|ru|en)$/i.test(url.pathname)) {
     e.respondWith(fetch(new URL("./", self.registration.scope)).then((j) => (j.ok ? saqla(new Request("index.html"), j) : j))
       .catch(() => caches.match("index.html")));
     return;

@@ -19,3 +19,6 @@ sahifaniTarjimaQil(document.body);
     if (joriyYol().nom === "bosh") boshniChiz();
   });
 })();
+
+// Pastki paneldagi «Mualliflar iqtiboslari» — statik muallif sahifalari (asboblar/muallif-sahifalari.js) tanlangan tilda
+document.querySelectorAll('a[href="muallif/"]').forEach((a) => { if (TIL !== "uz") a.setAttribute("href", TIL + "/muallif/"); });
