@@ -1,4 +1,5 @@
-// sitata belgisi: terrakota yumaloq kvadrat ichida oq qo'shtirnoq «“».
+// sitata belgisi: tekis grafit (#1D1D1F) yumaloq kvadrat ichida oq qo'shtirnoq «“» — gradient va soyasiz.
+// Sayt sarlavhasidagi logotip — faqat qo'shtirnoq (ikonkalar/tirnoq.svg, CSS mask orqali matn rangida).
 // Ishlatish: node asboblar/ikonkalar.js  → ikonkalar/belgi.svg + PNG ikonkalar (Playwright bilan chiziladi)
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
@@ -7,15 +8,17 @@ const { chromium } = require("playwright");
 const TIRNOQ = '<circle cx="0" cy="0" r="100"/><path d="M-100 0C-100-128-42-214 54-248C70-254 84-236 72-224C32-184 10-146 12-99Z"/>';
 const juft = (s = 1.27, dx = 0, dy = 0) =>
   `<g fill="#fff"><g transform="translate(${388 + dx} ${592 + dy}) scale(${s})">${TIRNOQ}</g><g transform="translate(${672 + dx} ${592 + dy}) scale(${s})">${TIRNOQ}</g></g>`;
-const GRAD = '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D0713F"/><stop offset="1" stop-color="#97401C"/></linearGradient></defs>';
+const GRAD = "";
+const FON = "#1D1D1F";
 
 const svg = (ichi) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">${GRAD}${ichi}</svg>`;
-const yumaloq = svg(`<rect width="1024" height="1024" rx="230" fill="url(#g)"/>${juft()}`);
-const toliq = svg(`<rect width="1024" height="1024" fill="url(#g)"/>${juft()}`);                      // iOS o'zi yumaloqlaydi
-const maskali = svg(`<rect width="1024" height="1024" fill="url(#g)"/><g transform="translate(512 512) scale(.78) translate(-512 -512)">${juft()}</g>`); // Android xavfsiz zona
+const yumaloq = svg(`<rect width="1024" height="1024" rx="230" fill="${FON}"/>${juft()}`);
+const toliq = svg(`<rect width="1024" height="1024" fill="${FON}"/>${juft()}`);                      // iOS o'zi yumaloqlaydi
+const maskali = svg(`<rect width="1024" height="1024" fill="${FON}"/><g transform="translate(512 512) scale(.78) translate(-512 -512)">${juft()}</g>`); // Android xavfsiz zona
 
 const papka = path.join(__dirname, "..", "ikonkalar");
 fs.writeFileSync(path.join(papka, "belgi.svg"), yumaloq);
+fs.writeFileSync(path.join(papka, "tirnoq.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="250 262 560 470">${juft().replace('fill="#fff"', 'fill="#000"')}</svg>`);
 
 (async () => {
   const b = await chromium.launch();

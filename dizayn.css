@@ -571,3 +571,13 @@ html[data-mavzu="tun"] .avatar.harfli, html[data-mavzu="tun"] .mini-portret.harf
 /* ===== Ikonkalar — bir rangli (SF Symbols ruhida): rangli istisnolar olib tashlandi ===== */
 .yon-panel-tugma.uchqun, .yon-panel-tugma.telegram { color: inherit !important; }
 .panel-iq-amal svg { color: var(--qora) !important; }
+
+/* ===== Logotip — bir rangli qo'shtirnoq + so'z belgisi (tile, gradient va soyasiz) ===== */
+.logo-belgi { display: inline-block; flex: none; background: currentColor !important; box-shadow: none !important; border-radius: 0 !important;
+  -webkit-mask: url(ikonkalar/tirnoq.svg) center / contain no-repeat; mask: url(ikonkalar/tirnoq.svg) center / contain no-repeat; }
+.logo .logo-belgi { width: 24px; height: 20px; }
+.yon-logo .logo-belgi { width: 27px; height: 23px; }
+.logo, .yon-logo { color: var(--qora) !important; gap: 7px !important; }
+.logo { font-weight: 700 !important; letter-spacing: -.03em !important; }
+.yon-logo { font-weight: 700 !important; letter-spacing: -.035em !important; }
+.logo .logo-belgi, .yon-logo .logo-belgi { color: var(--qora) !important; }

@@ -102,7 +102,7 @@ a{color:var(--urgu)}
 .tepa{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;margin:0 -16px;background:rgba(245,245,247,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid rgba(0,0,0,.08)}
 @media (prefers-color-scheme:dark){.tepa{background:rgba(22,22,24,.72);border-bottom-color:rgba(255,255,255,.1)}}
 .logo{font:800 22px/1 var(--sans);letter-spacing:-.035em;color:var(--matn);text-decoration:none}
-.logo{display:inline-flex;align-items:center;gap:8px}.logo img{border-radius:7px;box-shadow:0 1px 3px rgba(0,0,0,.15)}.logo span{color:var(--xira);font-weight:600}
+.logo{display:inline-flex;align-items:center;gap:8px}.logo .belgi{width:24px;height:20px;background:currentColor;-webkit-mask:url(/ikonkalar/tirnoq.svg) center/contain no-repeat;mask:url(/ikonkalar/tirnoq.svg) center/contain no-repeat}.logo span{color:var(--xira);font-weight:600;margin-left:-8px}
 .tillar a{margin-left:6px;font-size:13px;font-weight:600;text-decoration:none;color:var(--xira);padding:5px 10px;border-radius:999px}
 .tillar a[aria-current]{color:var(--matn);background:rgba(118,118,128,.14)}
 .yol{font-size:14px;color:var(--xira);margin:16px 0 8px}
@@ -153,7 +153,7 @@ ${SHRIFT}
 </head>
 <body>
 <div class="ich">
-<header class="tepa"><a class="logo" href="/?til=${til}"><img src="/ikonkalar/belgi.svg" alt="" width="26" height="26">sitata<span>.uz</span></a><nav class="tillar" aria-label="Til">${tillar}</nav></header>
+<header class="tepa"><a class="logo" href="/?til=${til}"><i class="belgi" aria-hidden="true"></i>sitata<span>.uz</span></a><nav class="tillar" aria-label="Til">${tillar}</nav></header>
 ${ichi}
 <footer class="past"><a href="/?til=${til}">sitata.uz</a> · <a href="${sahifaManzili(til)}">${MATN[til].mualliflar}</a> · <a href="/rasmlar/manbalar.txt">${MATN[til].manba}</a></footer>
 </div>

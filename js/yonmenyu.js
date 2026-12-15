@@ -49,7 +49,7 @@ function yonMenyuniQur() {
   const nav = document.createElement("nav");
   nav.className = "yon-menyu"; nav.setAttribute("aria-label", t("Bo'limlar"));
   const logo = document.createElement("a"); logo.className = "yon-logo"; logo.href = "#lenta";
-  logo.innerHTML = '<img class="logo-belgi" src="ikonkalar/belgi.svg" alt="" width="32" height="32">sitata<span class="logo-uz">.uz</span>';
+  logo.innerHTML = '<span class="logo-belgi" aria-hidden="true"></span>sitata<span class="logo-uz">.uz</span>';
   nav.appendChild(logo);
   MENYU_GURUHLAR.forEach(([sarlavha, bandlar]) => {
     const g = document.createElement("div"); g.className = "yon-guruh" + (sarlavha ? "" : " yon-guruh-yakka");
