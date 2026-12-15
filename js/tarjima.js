@@ -1247,7 +1247,8 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Nusxa olinmadi": "Не удалось скопировать",
   "nishon": "наград",
   "kun seriya": "дней подряд",
-  "sahifa": "страниц"
+  "sahifa": "страниц",
+  "Liga": "Лига"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -1345,7 +1346,7 @@ Object.assign(TARJIMA.en, Object.assign({
   "Profillar hali sozlanmagan.": "Profiles aren't set up yet.",
   "Profil oching — natijalaringiz saqlanadi, reytingga kirasiz, kitobdoshlar orttirasiz va guruhlarga qo'shilasiz.": "Create a profile — your results are saved, you join the ranking, make reading friends and can join groups.",
   "Profil Google'dagi ismingiz bilan ochiladi; ism va taxallusni keyin o'zgartirishingiz mumkin. Email boshqalarga ko'rinmaydi. Avval Google bilan kirgan bo'lsangiz — o'sha profilingiz ochiladi.": "Your profile uses your Google name; you can change the name and username later. Your email is never shown. If you've signed in with Google before, your existing profile opens.",
-  "Reyting": "Leaderboard",
+  "Reyting": "Ranking",
   "Daraja": "Level",
   "Iqtiboslarni yuklab bo'lmadi.": "Couldn't load quotes.",
   "Hali iqtibos yo'q. O'qiyotgan kitobingizdan birinchi iqtibosni siz joylang!": "No quotes yet. Post the first one from the book you're reading!",
@@ -2487,5 +2488,6 @@ Object.assign(TARJIMA.en, Object.assign({
   "Nusxa olinmadi": "Couldn't copy",
   "nishon": "badges",
   "kun seriya": "day streak",
-  "sahifa": "pages"
+  "sahifa": "pages",
+  "Liga": "League"
 }, TARJIMA.en));

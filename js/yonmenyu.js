@@ -3,11 +3,12 @@
 
 // Menyu bo'limlari — kompyuterdagi chap menyu ham, telefondagi «Menyu» ham shu ro'yxatdan quriladi.
 // Yaqin sahifalar bitta band ostida, ichida tablar bilan (js/sahifalar.js — BOLIM_TABLARI):
-//   Reyting = haftalik liga · umumiy · duel reytingi;  Do'stlar = kitobdoshlar · birga o'qish.
+//   Profil = profil · haftalik liga · umumiy reyting · daraja (asosiy menyuni soddalashtirish uchun);
+//   Do'stlar = kitobdoshlar · birga o'qish. Duel reytingi — Duel sahifasida («Eng zo'rlari»).
 //   Karta yaratish — har bir iqtibosdagi tugma va bosh sahifadan.
 const MENYU_GURUHLAR = [   // [yo'l, nom, belgi (js/belgilar.js)]
   ["Iqtiboslar", [["lenta", "Lenta", "uy"], ["mualliflar", "Mualliflar", "pero"]]],
-  ["O'yinlar", [["kim-aytgan", "Kim aytgan?", "tirnoq"], ["viktorina", "Viktorina", "chiroq"], ["duellar", "Duel", "qilich"], ["reyting", "Reyting", "kubok"]]],
+  ["O'yinlar", [["kim-aytgan", "Kim aytgan?", "tirnoq"], ["viktorina", "Viktorina", "chiroq"], ["duellar", "Duel", "qilich"]]],
   ["Kitobxonlik", [["javon", "Kitob javonim", "kitob"], ["kitobdoshlar", "Do'stlar", "odamlar"], ["guruhlar", "Guruhlar", "maktab"]]],
   ["", [["profilim", "Profil", "odam"]]],
 ];

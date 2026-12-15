@@ -126,9 +126,9 @@ let viktorinaTaymeri = null;
 // Bo'lim tablari: bir-biriga yaqin sahifalar bitta bo'lim ostida, tepasida tablar bilan.
 // [menyudagi band, [[manzil, nom], ...]] — manzil joriy yo'lga mos kelsa, shu tablar chiqadi va menyuda shu band belgilanadi.
 const BOLIM_TABLARI = [
-  ["reyting", [["liga", "Haftalik liga"], ["reyting", "Umumiy"], ["jang/reyting", "Duel"]]],
   ["kitobdoshlar", [["kitobdoshlar", "Kitobdoshlar"], ["birga", "Birga o'qish"]]],   // ularning iqtiboslari — Lenta → «Kitobdoshlar» tabi
-  ["profilim", [["profilim", "Profil"], ["profilim/daraja", "Daraja"]]],
+  // Reyting profil ichida: alohida menyu bandi yo'q
+  ["profilim", [["profilim", "Profil"], ["liga", "Liga"], ["reyting", "Reyting"], ["profilim/daraja", "Daraja"]]],
 ];
 // Joriy yo'l qaysi bo'lim tablariga tegishli: { band, tablar, faol } yoki null
 function bolimTablari(nom, param) {
@@ -1000,7 +1000,9 @@ async function reytingniChiz() {
     const nom = yarat("div", "reyting-nom");
     const izoh = yarat("small", "");
     if (tur.nishon) izoh.appendChild(darajaChip(darajaIndeksi(r.ball)));
-    izoh.appendChild(document.createTextNode((r.taxallus ? "@" + r.taxallus + " · " : "") + tur.izoh(r)));
+    // Daraja yorlig'i bo'lsa, nomi matnda takrorlanmaydi
+    const matn = tur.nishon ? (r.taxallus ? "@" + r.taxallus : "") : (r.taxallus ? "@" + r.taxallus + " · " : "") + tur.izoh(r);
+    if (matn) izoh.appendChild(document.createTextNode(matn));
     nom.append(havola(profilIchkiHavola(r), "", r.ism), izoh);
     li.appendChild(avatarEl({ ism: r.ism, rasm: rasmlar[r.kod] }, 40, "jadval"));
     li.append(nom, yarat("b", "reyting-ball", tur.asosiy(r)));
