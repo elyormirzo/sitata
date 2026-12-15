@@ -256,10 +256,12 @@ function avatarEl(p, olcham, sinf) {
   q.style.width = q.style.height = olcham + "px";
   const m = p && profilRasmiManbasi(p.rasm);
   if (m && m.img) { const i = yarat("img"); i.src = m.img; i.alt = ""; i.loading = "lazy"; i.decoding = "async"; q.appendChild(i); }
-  else if (m && m.svg) q.innerHTML = m.svg;
   else {
-    q.classList.add("harfli"); q.style.fontSize = Math.round(olcham * 0.42) + "px";
-    q.textContent = ((p && p.ism) || "?").trim().charAt(0).toUpperCase();
+    // Apple «Kontaktlar» uslubi: kulrang doira, ism va familiyaning bosh harflari.
+    // Chizilgan multfilm qahramonlari endi ko'rsatilmaydi — ular ham bosh harflar bilan chiqadi.
+    q.classList.add("harfli"); q.style.fontSize = Math.round(olcham * 0.4) + "px";
+    const sozlar = ((p && (p.ism || p.taxallus)) || "?").trim().split(/\s+/).filter(Boolean);
+    q.textContent = (sozlar[0].charAt(0) + (sozlar[1] ? sozlar[1].charAt(0) : "")).toUpperCase();
   }
   q.setAttribute("aria-hidden", "true");
   return q;
@@ -355,8 +357,8 @@ function avatarTanlash(profil, saqlandi) {
     return true;
   };
 
-  const TABLAR = [["telefon", "Telefondan"], ["mualliflar", "Mualliflar"], ["asar", "Asar qahramonlari"], ["futbol", "Futbolchilar"], ["kino", "Kino qahramonlari"], ["tarix", "Tarixiy qahramonlar"], ["jadidlar", "Jadidlar"], ["super", "Superqahramonlar"]];
-  let joriy = "asar";
+  const TABLAR = [["telefon", "Telefondan"], ["mualliflar", "Mualliflar"], ["jadidlar", "Jadidlar"]];
+  let joriy = "mualliflar";
   const katak = (kalit, nom, izoh, el) => {
     const b = yarat("button", "avatar-katak" + (profil.rasm === "q:" + kalit ? " tanlangan" : "")); b.type = "button";
     b.append(el, yarat("b", "", nom), yarat("small", "", izoh));

@@ -557,3 +557,13 @@ body.panel-mobil.panel-ochiq .yon-panel:not(.pastda) .yon-panel-tugma.yuqoriga {
 html[data-mavzu="tun"] .medal-1 { --md: #E3B32A; }
 html[data-mavzu="tun"] .medal-2 { --md: #AEB4BD; }
 html[data-mavzu="tun"] .medal-3 { --md: #D9834A; }
+
+/* ===== Avatarlar — Apple «Kontaktlar» uslubi: kulrang monogramma, bezaksiz ===== */
+.avatar.harfli, .mini-portret.harfli, .bosh-avatar.harfli { background: linear-gradient(180deg, #A5ABB6, #858A94) !important; color: #fff !important;
+  font-family: var(--sans); font-weight: 600 !important; letter-spacing: .01em; }
+html[data-mavzu="tun"] .avatar.harfli, html[data-mavzu="tun"] .mini-portret.harfli, html[data-mavzu="tun"] .bosh-avatar.harfli { background: linear-gradient(180deg, #8E939D, #6C7079) !important; }
+.avatar { background: var(--to-ldir); }
+.avatar.katta, .profil-bosh .avatar.katta, .reyting-qator .avatar.jadval, .yuqori-avatar .avatar { box-shadow: none !important; }
+.avatar-katak { border: 0 !important; background: none !important; border-radius: 14px !important; }
+.avatar-katak.tanlangan { background: color-mix(in srgb, var(--teri) 10%, transparent) !important; box-shadow: none !important; }
+.avatar-katak.tanlangan .avatar { box-shadow: 0 0 0 2px var(--qogoz), 0 0 0 4px var(--teri); }
