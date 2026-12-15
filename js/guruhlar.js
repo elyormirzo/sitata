@@ -3,7 +3,7 @@
 // Manzillar: #guruhlar, #guruh/<id>, #qoshil/<kod>. Baza: supabase/guruhlar.sql
 // (guruhlar, guruh_azolari, guruh_topshiriqlari, oqish_jurnali; guruh_yarat, guruhga_qoshil, guruhlarim, guruh_reytingi…)
 
-const GURUH_TURLARI = { sinf: "🏫 Sinf", guruh: "👥 Guruh" };
+const GURUH_TURLARI = { sinf: "Sinf", guruh: "Guruh" };
 const guruhHolati = { davr: "hafta", olchov: "sahifalar", tab: "reyting" };
 const guruhTaklifHavolasi = (kod) => SAYT_MANZILI + "#qoshil/" + kod;
 
@@ -19,9 +19,9 @@ function guruhXatosi(e) {
 // Telegram guruhlari: «Kunning savoli» boti (har kuni 10:00) — qo'shish tugmasi va haftalik reyting
 function telegramGuruhKartasi() {
   const k = yarat("section", "tg-guruh-karta");
-  k.append(yarat("p", "tg-guruh-belgi", "📣"), yarat("h3", "", t("Telegram guruhingizga «Kunning savoli»")),
+  k.append(emojiPlitka("📣", "tg-guruh-belgi katta"), yarat("h3", "", t("Telegram guruhingizga «Kunning savoli»")),
     yarat("p", "", t("Botni sinf, oila yoki do'stlar guruhiga qo'shing — har kuni soat 10:00 da mashhur iqtibos tashlaydi. Kim birinchi bo'lib muallifni topadi? Har dushanba — haftaning chempionlari.")));
-  const tugma = yarat("a", "tg-guruh-tugma", t("➕ Botni guruhga qo'shish")); tugma.target = "_blank"; tugma.rel = "noopener";
+  const tugma = yarat("a", "tg-guruh-tugma", t("Botni guruhga qo'shish")); tugma.target = "_blank"; tugma.rel = "noopener";
   tugma.href = "https://t.me/";
   k.appendChild(tugma);
   if (typeof telegramBotNomi === "function") telegramBotNomi().then((bot) => { if (bot) tugma.href = `https://t.me/${bot}?startgroup=sitata`; else tugma.remove(); });
@@ -36,7 +36,7 @@ function telegramGuruhKartasi() {
     const ol = yarat("ol", "tg-guruh-royxat");
     r.forEach((g) => {
       const li = yarat("li");
-      const nom = g.username ? havola("https://t.me/" + g.username, "", g.nom || "@" + g.username) : yarat("span", "", t("🔒 Yopiq guruh"));
+      const nom = g.username ? havola("https://t.me/" + g.username, "", g.nom || "@" + g.username) : yarat("span", "", t("Yopiq guruh"));
       if (g.username) { nom.target = "_blank"; nom.rel = "noopener"; }
       li.append(nom, yarat("small", "", t("{a} ishtirokchi · {b} to'g'ri javob", { a: g.ishtirokchi, b: g.togri })));
       ol.appendChild(li);
@@ -102,7 +102,7 @@ async function guruhlarniChiz() {
   royxat.appendChild(yarat("p", "bosh-holat", "Yuklanmoqda…"));
   s.appendChild(royxat);
   // Bellashuv
-  s.appendChild(yarat("h3", "bolim-sarlavha", "🏆 Guruhlar bellashuvi — shu hafta"));
+  s.appendChild(yarat("h3", "bolim-sarlavha", "Guruhlar bellashuvi — shu hafta"));
   const bellashuv = yarat("ol", "reyting-royxat");
   s.appendChild(bellashuv);
   s.appendChild(yarat("p", "kichik-matn markaz", "Kamida 3 a'zoli guruhlar · o'qilgan sahifalar bo'yicha"));
@@ -114,7 +114,7 @@ async function guruhlarniChiz() {
     royxat.appendChild(yarat("p", "bosh-holat", "Hali hech qaysi guruhda emassiz. Kod bilan qo'shiling yoki o'zingiz oching."));
   } else guruhlar.forEach((g) => {
     const a = havola("#guruh/" + g.id, "guruh-karta", "");
-    a.append(yarat("span", "guruh-belgi", g.tur === "sinf" ? "🏫" : "👥"));
+    a.append(emojiPlitka(g.tur === "sinf" ? "🏫" : "👥", "guruh-belgi"));
     const t = yarat("div", ""); t.append(yarat("b", "", g.nom), yarat("span", "kichik-matn", `${g.azolar} a'zo` + (g.egasi === mening.id ? " · siz ochgansiz" : "")));
     a.append(t, yarat("span", "guruh-otish", "→"));
     royxat.appendChild(a);
@@ -145,7 +145,7 @@ async function qoshilishniChiz(kod) {
   const g = data && data[0];
   const q = yarat("div", "vik-quti markaz");
   if (!g) { q.appendChild(yarat("p", "", "Bunday guruh topilmadi — havola eskirgan bo'lishi mumkin.")); s.appendChild(q); return; }
-  q.append(yarat("p", "katta-belgi", g.tur === "sinf" ? "🏫" : "👥"), yarat("h3", "", g.nom), yarat("p", "kichik-matn", `${g.azolar} a'zo · sizni taklif qilishdi`));
+  q.append(kattaBelgi(g.tur === "sinf" ? "🏫" : "👥"), yarat("h3", "", g.nom), yarat("p", "kichik-matn", `${g.azolar} a'zo · sizni taklif qilishdi`));
   const x = yarat("p", "kichik-matn", kirishXatosi || "");
   kirishXatosi = null;
   const qoshil = async () => {
@@ -196,7 +196,7 @@ async function guruhniChiz(param) {
   document.title = g.nom + " — sitata.uz";
 
   const bosh = yarat("div", "guruh-bosh");
-  bosh.append(yarat("span", "guruh-belgi katta", g.tur === "sinf" ? "🏫" : "👥"));
+  bosh.append(emojiPlitka(g.tur === "sinf" ? "🏫" : "👥", "guruh-belgi katta"));
   const t = yarat("div", "");
   t.append(yarat("h2", "", g.nom), yarat("span", "kichik-matn", `${GURUH_TURLARI[g.tur]} · ${g.azolar} a'zo`));
   bosh.appendChild(t);
@@ -212,7 +212,7 @@ async function guruhniChiz(param) {
       const gb = yarat("button", "google-tugma"); gb.type = "button";
       gb.innerHTML = '<span class="g-belgi" aria-hidden="true">G</span> Google bilan bog\'lash';
       gb.addEventListener("click", () => { gb.disabled = true; googleBilanBogla(gx, "#guruh/" + g.id).finally(() => { gb.disabled = false; }); });
-      e.append(yarat("p", "", "⚠️ Profilingiz faqat shu brauzerda saqlanmoqda. Brauzer tozalansa yoki telefon almashsa, natijalaringiz yo'qolishi mumkin."), gb, gx);
+      e.append(yarat("p", "", "Profilingiz faqat shu brauzerda saqlanmoqda. Brauzer tozalansa yoki telefon almashsa, natijalaringiz yo'qolishi mumkin."), gb, gx);
       s.appendChild(e);
     }
   } catch (e) { /* jim */ }
@@ -261,7 +261,7 @@ async function guruhniChiz(param) {
   tabniOch(guruhHolati.tab);
 }
 
-const OLCHOVLAR = { sahifalar: ["📖 Sahifa", "sah."], kitoblar: ["📚 Kitob", "kitob"], topilgan: ["🎯 O'yin", "topdi"] };
+const OLCHOVLAR = { sahifalar: ["Sahifa", "sah."], kitoblar: ["Kitob", "kitob"], topilgan: ["O'yin", "topdi"] };
 const DAVRLAR = { hafta: "Shu hafta", oy: "Shu oy", hammasi: "Hammasi" };
 
 async function guruhReytingi(m, g, tana) {
@@ -379,7 +379,7 @@ async function topshiriqJarayoni(m, t, quti) {
   const xulosa = yarat("p", "kichik-matn", `✓ ${tugatgan} tugatdi · 📖 ${boshlagan} o'qiyapti · ${data.length - tugatgan - boshlagan} boshlamagan`);
   quti.appendChild(xulosa);
   if (!men || !men.holat) {
-    const b = yarat("button", "kichik", "📚 Javonimga qo'shish"); b.type = "button";
+    const b = yarat("button", "kichik", "Javonimga qo'shish"); b.type = "button";
     b.addEventListener("click", async () => {
       b.disabled = true;
       const { error: e } = await m.from("kitob_javoni").insert({ profil_id: mening.id, kitob: t.kitob, muallif: t.muallif, holat: "oqiyapman", foiz: 0, boshlangan: toshkentSana() });

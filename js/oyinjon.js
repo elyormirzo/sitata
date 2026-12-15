@@ -33,8 +33,8 @@ async function oyinJonliQatori() {
   const st = await kunlikStatistikaOl();
   if (st && st.oynaganlar >= 5) {
     const foiz = Math.round((st.topganlar / st.oynaganlar) * 100);
-    q.append(yarat("span", "jonli-ayir", "·"), yarat("span", "", t("👥 Bugun {n} kishi o'ynadi", { n: sonniYoz(st.oynaganlar) })),
-      yarat("span", "jonli-ayir", "·"), yarat("span", "", t("🎯 {n}% topdi", { n: foiz })));
+    q.append(yarat("span", "jonli-ayir", "·"), yarat("span", "", t("Bugun {n} kishi o'ynadi", { n: sonniYoz(st.oynaganlar) })),
+      yarat("span", "jonli-ayir", "·"), yarat("span", "", t("{n}% topdi", { n: foiz })));
   } else {
     q.append(yarat("span", "jonli-ayir", "·"), yarat("span", "", t("Har kuni yangi iqtibos — bugungisi sizni kutmoqda")));
   }
@@ -59,8 +59,8 @@ async function natijaJonliQismi() {
       const yaxshiroq = Object.entries(xatolar).filter(([k]) => Number(k) < xato).reduce((s, [, v]) => s + v, 0);
       const yomonroq = st.oynaganlar - yaxshiroq - (xatolar[xato] || 0);
       const foiz = Math.round((yomonroq / st.oynaganlar) * 100);
-      matn = xato === 0 ? t("🎯 Xatosiz! Bugun faqat {n}% o'yinchi bunga erishdi.", { n: Math.max(1, Math.round((st.xatosiz / st.oynaganlar) * 100)) })
-        : foiz > 0 ? t("📊 Siz bugungi o'yinchilarning {n} foizidan yaxshiroq natija ko'rsatdingiz!", { n: foiz }) : t("📊 Bugun {n} kishi o'ynadi.", { n: sonniYoz(st.oynaganlar) });
+      matn = xato === 0 ? t("Xatosiz! Bugun faqat {n}% o'yinchi bunga erishdi.", { n: Math.max(1, Math.round((st.xatosiz / st.oynaganlar) * 100)) })
+        : foiz > 0 ? t("Siz bugungi o'yinchilarning {n} foizidan yaxshiroq natija ko'rsatdingiz!", { n: foiz }) : t("Bugun {n} kishi o'ynadi.", { n: sonniYoz(st.oynaganlar) });
     }
     const joy = $("natijaSolishtir") || q;
     joy.innerHTML = ""; joy.appendChild(yarat("p", "jonli-solishtir", matn));
@@ -68,7 +68,7 @@ async function natijaJonliQismi() {
   // Keyingi iqtibosgacha sanoq
   const sanoq = yarat("div", "jonli-sanoq");
   const vaqt = yarat("b", "", keyingiIqtibosgacha());
-  sanoq.append(yarat("span", "", t("⏳ Keyingi iqtibos")), vaqt);
+  sanoq.append(yarat("span", "", t("Keyingi iqtibos")), vaqt);
   q.appendChild(sanoq);
   clearInterval(sanoqTaymeri);
   sanoqTaymeri = setInterval(() => {
@@ -77,17 +77,17 @@ async function natijaJonliQismi() {
   }, 1000);
   // Yana nima qilish mumkin
   const kartalar = yarat("div", "jonli-kartalar");
-  [["#viktorina", "❓", "Viktorina", "10 ta iqtibos — 10 ta muallif"],
-   ...(TIL === "uz" ? [["#viktorina", "📚", "Maktab testlari", "O'tkan kunlar, Alpomish, Navoiy…"]] : [["#mualliflar", "🏛", "Buyuk siymolar", "Navoiy, Shekspir, Tolstoy…"]]),
-   ["#lenta/hammasi", "❝", "Iqtiboslar", "Buyuk adiblarning hikmatlari"],
-   ["#duellar", "✒️", "Onlayn duel", "Saytdagi o'yinchi bilan bellashing"]].forEach(([h, belgi, nom, izoh]) => {
+  [["#viktorina", "tirnoq", "Viktorina", "10 ta iqtibos — 10 ta muallif"],
+   ...(TIL === "uz" ? [["#viktorina", "maktab", "Maktab testlari", "O'tkan kunlar, Alpomish, Navoiy…"]] : [["#mualliflar", "gumbaz", "Buyuk siymolar", "Navoiy, Shekspir, Tolstoy…"]]),
+   ["#lenta/hammasi", "kitob", "Iqtiboslar", "Buyuk adiblarning hikmatlari"],
+   ["#duellar", "qilich", "Onlayn duel", "Saytdagi o'yinchi bilan bellashing"]].forEach(([h, belgi, nom, izoh]) => {
     const a = havola(h, "jonli-karta", "");
-    a.append(yarat("span", "", belgi), yarat("b", "", t(nom)), yarat("small", "", t(izoh)));
+    const ib = yarat("span", "jonli-ik"); ib.innerHTML = ikonka(belgi, 20); a.append(ib, yarat("b", "", t(nom)), yarat("small", "", t(izoh)));
     kartalar.appendChild(a);
   });
   q.append(yarat("p", "jonli-sarlavha", t("Kutish zerikarli bo'lmasin:")), kartalar);
   // Telegram guruhiga «Kunning savoli»
   const tgk = havola("#guruhlar", "jonli-tg", "");
-  tgk.append(yarat("b", "", t("📣 Guruhingizda ham o'ynang!")), yarat("small", "", t("Botni Telegram guruhiga qo'shing — har kuni 10:00 da yangi savol, kim birinchi topadi?")));
+  tgk.append(yarat("b", "", t("Guruhingizda ham o'ynang!")), yarat("small", "", t("Botni Telegram guruhiga qo'shing — har kuni 10:00 da yangi savol, kim birinchi topadi?")));
   q.appendChild(tgk);
 }

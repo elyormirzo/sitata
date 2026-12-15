@@ -136,17 +136,17 @@ async function darajaChiz() {
   let rekord = 0, hozir = 0;
   faollar.forEach((f) => { hozir = f ? hozir + 1 : 0; rekord = Math.max(rekord, hozir); });
   const statlar = yarat("div", "hafta-statlar");
-  const stat = (belgi, son, nom) => { const q = yarat("div", "hafta-stat"); q.append(yarat("b", "", `${belgi} ${son} hafta`), yarat("span", "", nom)); return q; };
-  statlar.append(stat("🔥", joriySeriya, "Faol rejim"), stat("👑", rekord, "Rekordingiz"));
+  const stat = (belgi, son, nom) => { const q = yarat("div", "hafta-stat"); const sb = yarat("b"); sb.innerHTML = `${ikonka(belgi, 18)} ${son} ${t("hafta")}`; q.append(sb, yarat("span", "", nom)); return q; };
+  statlar.append(stat("olov", joriySeriya, "Faol rejim"), stat("toj", rekord, "Rekordingiz"));
   s.appendChild(statlar);
 
   // Kunlik seriya va muzlatishlar
   const sr = (seriyaQator && seriyaQator[0]) || { joriy: 0, eng_uzun: 0, muzlatish: 1, muzlatilgan: [] };
   const seriyaQuti = yarat("div", "seriya-quti");
   const chap = yarat("div", "seriya-chap");
-  chap.append(yarat("b", "", `🔥 ${sr.joriy} kunlik seriya`), yarat("span", "", `Eng uzuni: ${sr.eng_uzun} kun`));
+  chap.append(yarat("b", "", `${sr.joriy} kunlik seriya`), yarat("span", "", `Eng uzuni: ${sr.eng_uzun} kun`));
   const ong = yarat("div", "muzlatish");
-  for (let k = 0; k < 2; k++) ong.appendChild(yarat("span", "muz" + (k < sr.muzlatish ? " bor" : ""), "🧊"));
+  for (let k = 0; k < 2; k++) { const m = yarat("span", "muz" + (k < sr.muzlatish ? " bor" : "")); m.innerHTML = ikonka("muz", 20); ong.appendChild(m); }
   ong.appendChild(yarat("small", "", `Muzlatish: ${sr.muzlatish}/2`));
   seriyaQuti.append(chap, ong);
   s.appendChild(seriyaQuti);

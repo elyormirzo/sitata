@@ -485,3 +485,35 @@ html.matn-olchamli .sahifa { zoom: var(--matn-olcham, 1); }
 body.ovoz-faol .lenta-plyus { bottom: calc(96px + env(safe-area-inset-bottom)) !important; }
 @media (max-width: 1099.98px) { body.ovoz-faol .lenta-plyus { bottom: calc(150px + env(safe-area-inset-bottom)) !important; } }
 body.panel-mobil.panel-ochiq .yon-panel:not(.pastda) .yon-panel-tugma.yuqoriga { display: none !important; }
+
+/* ===== Emojisiz belgilar (v132) ===== */
+.katta-belgi { display: flex; justify-content: center; font-size: 0; margin: 0 auto 10px; }
+.plitka.katta-xl { width: 72px; height: 72px; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.plitka.katta-xl svg { width: 38px; height: 38px; }
+.plitka.guruh-belgi, .plitka.tg-guruh-belgi { background: linear-gradient(180deg, var(--p1), var(--p2)); color: #fff; font-size: 0; border: 0; }
+.plitka.guruh-belgi { width: 44px; height: 44px; border-radius: 12px; }
+.plitka.guruh-belgi svg { width: 24px; height: 24px; }
+.plitka.guruh-belgi.katta, .plitka.tg-guruh-belgi.katta { width: 60px; height: 60px; border-radius: 16px; }
+.plitka.guruh-belgi.katta svg, .plitka.tg-guruh-belgi.katta svg { width: 32px; height: 32px; }
+.plitka.tg-guruh-belgi { margin: 0 0 12px !important; }
+.jang-natija-belgi:has(.plitka) { width: auto; height: auto; background: none; border: 0; box-shadow: none; font-size: 0; }
+
+.oq-tingla svg, .oq-tts button svg { display: block; }
+.oq-tts button { display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+.oq-tts button small { font: 600 12px var(--sans); }
+.qidiruv-q-belgi { background: var(--fon); color: var(--kulrang); }
+.kirish-afzal-b { display: inline-flex; width: 30px; height: 30px; flex: none; align-items: center; justify-content: center; border-radius: 50%; background: var(--qogoz); color: var(--qora); }
+.kirish-afzal li.yashil .kirish-afzal-b { color: #24A852; }
+.kirish-afzal li.kok .kirish-afzal-b { color: #1A73E8; }
+.kirish-afzal li.sariq .kirish-afzal-b { color: #C98A09; }
+.hafta-stat b { display: inline-flex; align-items: center; gap: 6px; }
+.hafta-statlar .hafta-stat:first-child b svg { color: #F08316; }
+.hafta-statlar .hafta-stat + .hafta-stat b svg { color: #F2AE0B; }
+.muzlatish .muz { display: inline-flex; color: #4BA3FF; filter: none; opacity: .3; }
+.muzlatish .muz.bor { opacity: 1; }
+.duel-toj { top: -22px; color: #F2AE0B; line-height: 0; }
+.jonli-ik, .tanishuv-ik, .rejim-ik, .material-ik, .xulosa-tugma-ik { display: inline-flex; align-items: center; color: var(--teri); line-height: 0; }
+.jonli-karta .jonli-ik { width: 34px; height: 34px; justify-content: center; border-radius: 10px; background: color-mix(in srgb, var(--teri) 12%, transparent); margin-bottom: 4px; }
+.mashq-rejim > .rejim-ik { width: 38px; height: 38px; justify-content: center; border-radius: 11px; background: color-mix(in srgb, var(--teri) 12%, transparent); margin-bottom: 6px; }
+.himoya-belgi { display: inline-flex; align-items: center; }
+.xulosa-belgi { display: inline-flex; width: 72px; height: 72px; align-items: center; justify-content: center; border-radius: 22px; background: rgba(255,255,255,.18); color: #fff; font-size: 0; }

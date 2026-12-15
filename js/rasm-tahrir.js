@@ -289,8 +289,8 @@ function rasmTahrirchisi(fayl, opts = {}) {
       } else if (h.qadam === 1) {
         sarlavha.textContent = "2/3 · Belgilash";
         qator(
-          tugmaYarat("🖍 Marker", h.asbob === "marker", () => { h.asbob = "marker"; h.rang = TAHRIR_RANGLAR.marker[0][0]; asboblarniChiz(); }),
-          tugmaYarat("✒ Ruchka", h.asbob === "ruchka", () => { h.asbob = "ruchka"; h.rang = TAHRIR_RANGLAR.ruchka[0][0]; asboblarniChiz(); }),
+          tugmaYarat("Marker", h.asbob === "marker", () => { h.asbob = "marker"; h.rang = TAHRIR_RANGLAR.marker[0][0]; asboblarniChiz(); }),
+          tugmaYarat("Ruchka", h.asbob === "ruchka", () => { h.asbob = "ruchka"; h.rang = TAHRIR_RANGLAR.ruchka[0][0]; asboblarniChiz(); }),
           tugmaYarat("↶", false, () => { h.chiziqlar.pop(); chiz(); }, "kvadrat"),
           tugmaYarat("Tozalash", false, () => { h.chiziqlar = []; chiz(); }));
         if (h.asbob === "marker") {

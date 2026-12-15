@@ -3,10 +3,10 @@
 // Bosh sahifada, brauzer yorlig'i belgisida (favicon) va kechki push-eslatmada ko'rinadi.
 
 const KAYFIYATLAR = {
-  xursand:  { kun: 0,  muqova: "#4F5B3A", muqova2: "#6E7D4E", gap: (k) => "Barakalla! Bugun ham o'ynadingiz. Ertaga yana kutaman! ✨" },
+  xursand:  { kun: 0,  muqova: "#4F5B3A", muqova2: "#6E7D4E", gap: (k) => "Barakalla! Bugun ham o'ynadingiz. Ertaga yana kutaman!" },
   kutmoqda: { kun: 1,  muqova: "#6B7A4A", muqova2: "#8A9A62", gap: (k) => "Bugungi iqtibos sizni kutmoqda. Bir daqiqa vaqt ajratasizmi?" },
   xafa:     { kun: 2,  muqova: "#6F7F8F", muqova2: "#91A0AE", gap: (k) => `Sizni sog'indim… ${k} kundan beri ko'rinmaysiz.` },
-  jahldor:  { kun: 4,  muqova: "#A33A2A", muqova2: "#C8553D", gap: (k) => `${k} kundan beri yo'qsiz! Seriyangiz kuyib ketyapti! 😤` },
+  jahldor:  { kun: 4,  muqova: "#A33A2A", muqova2: "#C8553D", gap: (k) => `${k} kundan beri yo'qsiz! Seriyangiz kuyib ketyapti!` },
   chang:    { kun: 7,  muqova: "#8D877C", muqova2: "#A9A396", gap: (k) => `Ustimni chang bosdi… ${k} kun o'tdi. Bir varaqlab qo'ying.` },
   skelet:   { kun: 14, muqova: "#E8E2D4", muqova2: "#F4EFE3", gap: (k) => `Meni unutdingiz… ${k} kun. Bitta o'yin — va men yana jonlanaman!` },
 };

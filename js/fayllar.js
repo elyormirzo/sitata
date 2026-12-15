@@ -115,8 +115,8 @@ function faylQatori(m, k, yangila) {
   const xabar = yarat("span", "kichik-matn");
   if (k.fayl_yoli) {
     const tur = faylTuri(k.fayl_nomi || k.fayl_yoli);
-    q.appendChild(yarat("span", "fayl-belgi", `📄 ${(kengaytma(k.fayl_nomi || k.fayl_yoli) || "fayl").toUpperCase()} · ${hajmMatni(k.fayl_hajmi)}`));
-    const och = yarat("button", "amal tanlangan", tur === "audio" ? "▶ Tinglash" : tur === "yuklab" ? "⬇ Yuklab olish" : "📖 O'qish"); och.type = "button";
+    q.appendChild(yarat("span", "fayl-belgi", `${(kengaytma(k.fayl_nomi || k.fayl_yoli) || "fayl").toUpperCase()} · ${hajmMatni(k.fayl_hajmi)}`));
+    const och = yarat("button", "amal tanlangan", tur === "audio" ? "▶ Tinglash" : tur === "yuklab" ? "⬇ Yuklab olish" : "O'qish"); och.type = "button";
     och.addEventListener("click", () => oquvchiniOch(m, k, { joy: oqishJoyiniYozgich(m, k), yopilganda: yangila }));
     // Sayt yangilanganda ochiq turgan kitob qayta ochiladi
     try {
@@ -128,10 +128,10 @@ function faylQatori(m, k, yangila) {
       await faylniOlibTashla(m, k); yangila();
     });
     q.append(och, ol);
-    if (["pdf", "epub", "fb2", "txt", "docx"].includes(tur) && mening && k.profil_id === mening.id) q.appendChild(havola("#jang/kitob/" + k.id, "amal kitob-duel", t("⚔ Duel")));
+    if (["pdf", "epub", "fb2", "txt", "docx"].includes(tur) && mening && k.profil_id === mening.id) q.appendChild(havola("#jang/kitob/" + k.id, "amal kitob-duel", t("Duel")));
     if (tur === "pdf" && mening && k.profil_id === mening.id && typeof ishlovBelgisi === "function") q.appendChild(ishlovBelgisi(m, k));
     if (!k.muqova && /^(epub|fb2|pdf|mobi|azw3?|prc|docx|mp3)$/.test(kengaytma(k.fayl_nomi || k.fayl_yoli))) {
-      const mt = yarat("button", "matn-tugma", "🖼 muqovani fayldan olish"); mt.type = "button";
+      const mt = yarat("button", "matn-tugma", "muqovani fayldan olish"); mt.type = "button";
       mt.addEventListener("click", async () => {
         mt.disabled = true; xabar.textContent = "Muqova qidirilmoqda…";
         const blob = await kitobFayliniOl(m, k).catch(() => null);
@@ -144,7 +144,7 @@ function faylQatori(m, k, yangila) {
     }
   } else {
     const kirit = yarat("input"); kirit.type = "file"; kirit.className = "yashirin"; kirit.multiple = true;
-    const tanla = yarat("button", "matn-tugma", "📎 Kitob faylini biriktirish"); tanla.type = "button";
+    const tanla = yarat("button", "matn-tugma", "Kitob faylini biriktirish"); tanla.type = "button";
     tanla.addEventListener("click", () => kirit.click());
     kirit.addEventListener("change", async () => {
       if (!kirit.files.length) return;
@@ -237,7 +237,7 @@ async function oquvchiniOch(m, k, opts = {}) {
   };
   const jaminiBelgila = (n) => { if (!jamiSahifa) jamiSahifa = n; };
   const aa = tur === "audio" || tur === "yuklab" ? null : oqAaTugmasi(o);
-  bosh.append(yarat("b", "", k.kitob), holatMatn, ...(himoya ? [yarat("span", "himoya-belgi", "🔒")] : [yuklab]), ...(aa ? [aa] : []), yop);
+  bosh.append(yarat("b", "", k.kitob), holatMatn, ...(himoya ? [(() => { const h = yarat("span", "himoya-belgi"); h.innerHTML = ikonka("qulf", 14); h.title = t("Himoyalangan"); return h; })()] : [yuklab]), ...(aa ? [aa] : []), yop);
   oqSozQoll(o);
   const tana = yarat("div", "oquvchi-tana");
   tana.appendChild(yarat("p", "bosh-holat", "Yuklanmoqda…"));
@@ -304,7 +304,7 @@ async function oquvchiniOch(m, k, opts = {}) {
       await epubniChiz(tana, korish.signedUrl, k.id, himoya, joyYoz);
     } else {
       const q = yarat("div", "vik-quti markaz");
-      q.append(yarat("p", "katta-belgi", "📄"),
+      q.append(kattaBelgi("📄"),
         yarat("p", "", `«${(kengaytma(k.fayl_nomi) || "bu").toUpperCase()}» formatini brauzer ochib bera olmaydi.`),
         yarat("p", "kichik-matn", "Yuklab oling va telefoningiz yoki kompyuteringizdagi o'qish ilovasida oching."));
       if (!himoya) q.appendChild(havola(yuklab.href, "asosiy", "⬇ Yuklab olish"));

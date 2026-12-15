@@ -158,5 +158,10 @@ const EMOJI_PLITKA = {
   "✍️": ["qalam", "indigo"], "📍": ["xarita", "pushti"], "🎭": ["niqob", "binafsha"], "🌍": ["globus", "kok"], "📜": ["tirnoq", "terrakota"],
   "🧑‍🎓": ["diplom", "indigo"], "🎂": ["kalendar", "pushti"], "🕰": ["soat", "olovrang"], "🧩": ["shakllar", "yashil"], "📖": ["ochiqKitob", "zumrad"],
   "🗣": ["gap", "kok"], "❝": ["tirnoq", "terrakota"], "📡": ["signal", "yashil"], "🏆": ["kubok", "olovrang"], "👥": ["odamlar", "kok"], "📋": ["royxat", "indigo"],
+  "🎉": ["yulduz", "sariq"], "👍": ["yoqdi", "yashil"], "⏳": ["soat", "olovrang"], "⚔️": ["qilich", "qizil"], "📄": ["sahifa", "kok"],
+  "🏫": ["maktab", "indigo"], "🕊": ["kaptar", "kulrang"], "📣": ["karnay", "kok"], "😞": ["yoqmadi", "kulrang"], "🤝": ["odamlar", "zumrad"],
 };
-const emojiPlitka = (e, sinf) => { const [ik, rang] = EMOJI_PLITKA[e] || ["yulduz", "kulrang"]; return plitka(ik, rang, sinf); };
+const emojiPlitka = (e, sinf) => { const [ik, rang] = EMOJI_PLITKA[e] || (B[e] ? [e, "terrakota"] : ["yulduz", "kulrang"]); return plitka(ik, rang, sinf); };
+
+// Natija va holat ekranlari uchun katta belgi (emoji o'rniga): <div class="katta-belgi"><span class="plitka katta-xl">…</span></div>
+function kattaBelgi(e) { const d = document.createElement("div"); d.className = "katta-belgi"; d.appendChild(emojiPlitka(e, "katta-xl")); return d; }

@@ -38,17 +38,17 @@ function qidir(soz) {
       nom: muallifNomi(k), izoh: [t(v.kasb || ""), v.yillar].filter(Boolean).join(" · "), href: "#muallif/" + muallifSlug(k), rasm: v.rasm };
   }), 5);
   // Bo'limlar
-  ol("Bo'limlar", QIDIRUV_BOLIMLARI.map(([href, nom]) => ({ baho: Math.max(qBaho(nom, q), qBaho(t(nom), q)), nom: t(nom), href, belgi: "↪" })), 3);
+  ol("Bo'limlar", QIDIRUV_BOLIMLARI.map(([href, nom]) => ({ baho: Math.max(qBaho(nom, q), qBaho(t(nom), q)), nom: t(nom), href, belgi: "havola" })), 3);
   // Iqtiboslar (bugungi o'yin javobi oshkor bo'lmasin)
   const iqlar = typeof ochiqIqtiboslar === "function" ? ochiqIqtiboslar() : [];
   ol("Iqtiboslar", iqlar.map((iq) => ({
     baho: Math.max(qBaho(iqtibosMatni(iq), q), qBaho(iq.matn, q) ? 1 : 0),
-    nom: "«" + iqtibosMatni(iq) + "»", izoh: muallifNomi(iq.muallif), href: "#muallif/" + muallifSlug(iq.muallif), belgi: "❝",
+    nom: "«" + iqtibosMatni(iq) + "»", izoh: muallifNomi(iq.muallif), href: "#muallif/" + muallifSlug(iq.muallif), belgi: "tirnoq",
   })), 6);
   // Kitoblar
   ol("Kitoblar", (typeof KITOBLAR !== "undefined" ? KITOBLAR : []).map((k) => ({
     baho: Math.max(qBaho(k.nom, q), qBaho(k.muallif, q) ? 1 : 0), nom: k.nom, izoh: muallifNomi(k.muallif),
-    href: MUALLIFLAR[k.muallif] ? "#muallif/" + muallifSlug(k.muallif) : "#javon", belgi: "📖",
+    href: MUALLIFLAR[k.muallif] ? "#muallif/" + muallifSlug(k.muallif) : "#javon", belgi: "kitob",
   })), 4);
   return guruhlar;
 }
@@ -62,7 +62,7 @@ async function kitobxonQidir(soz) {
     const m = await mijozOl();
     const { data } = await m.from("profillar").select("id,kod,ism,taxallus,rasm")
       .or(`taxallus.ilike.${q}%,ism.ilike.%${q}%`).limit(5);
-    return (data || []).map((p) => ({ nom: p.ism || "@" + p.taxallus, izoh: p.taxallus ? "@" + p.taxallus : "", href: profilIchkiHavola(p), belgi: "👤" }));
+    return (data || []).map((p) => ({ nom: p.ism || "@" + p.taxallus, izoh: p.taxallus ? "@" + p.taxallus : "", href: profilIchkiHavola(p), belgi: "odam" }));
   } catch (e) { return []; }
 }
 
@@ -91,7 +91,7 @@ function qidiruvPaneli() {
       g.r.forEach((x) => {
         const a = havola(x.href, "qidiruv-qator"); a.id = "qn" + elementlar.length; a.setAttribute("role", "option");
         const b = yarat("span", "qidiruv-q-belgi");
-        if (x.rasm) { const img = yarat("img"); img.src = x.rasm; img.alt = ""; img.loading = "lazy"; b.appendChild(img); } else b.textContent = x.belgi || "•";
+        if (x.rasm) { const img = yarat("img"); img.src = x.rasm; img.alt = ""; img.loading = "lazy"; b.appendChild(img); } else b.innerHTML = ikonka(x.belgi || "nuqtalar", 17);
         const m = yarat("span", "qidiruv-q-matn");
         m.appendChild(yarat("span", "qidiruv-q-nom", x.nom));
         if (x.izoh) m.appendChild(yarat("span", "qidiruv-q-izoh", x.izoh));

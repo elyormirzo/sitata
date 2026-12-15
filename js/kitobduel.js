@@ -245,7 +245,7 @@ async function kitobxonSavollari(m, k) {
 
 function savolQoshishFormasi(m, k, tayyor) {
   const d = yarat("details", "kitob-savol-forma");
-  d.appendChild(yarat("summary", "", t("✍️ O'zingiz savol yozing")));
+  d.appendChild(yarat("summary", "", t("O'zingiz savol yozing")));
   const savol = yarat("textarea", "matn-maydon"); savol.rows = 2; savol.maxLength = 300; savol.placeholder = t("Savol, masalan: Otabek Marg'ilonga nima uchun bordi?");
   const togri = yarat("input", "matn-maydon bir-qator"); togri.maxLength = 120; togri.placeholder = t("To'g'ri javob");
   const xatolar = [1, 2, 3].map((n) => { const x = yarat("input", "matn-maydon bir-qator"); x.maxLength = 120; x.placeholder = t("Noto'g'ri javob {n}", { n }); return x; });
@@ -324,7 +324,7 @@ function adminSavolShikoyatlari(m) {
       const q = yarat("div", "admin-shikoyat");
       const sabablar = (shikoyatlar || []).filter((y) => y.savol_id === x.id);
       q.append(
-        yarat("p", "admin-shikoyat-bosh", `📖 «${x.kitob}» · ⚑ ${x.shikoyatlar}` + (x.holat === "yashirin" ? " · 🙈 yashirilgan" : "")),
+        yarat("p", "admin-shikoyat-bosh", `«${x.kitob}» · ⚑ ${x.shikoyatlar}` + (x.holat === "yashirin" ? " · 🙈 yashirilgan" : "")),
         yarat("b", "", x.savol),
         yarat("p", "kichik-matn", `✓ ${x.togri}   ✗ ${(x.xatolar || []).join(" · ")}`),
       );
@@ -339,8 +339,8 @@ function adminSavolShikoyatlari(m) {
         await m.from("savol_shikoyatlari").delete().eq("savol_id", x.id);
         await m.from("kitob_savollari").update({ holat: "faol", shikoyatlar: 0 }).eq("id", x.id);
       });
-      if (x.holat !== "yashirin") amal("🙈 Yashirish", () => m.from("kitob_savollari").update({ holat: "yashirin" }).eq("id", x.id));
-      amal("🗑 O'chirish", async () => { if (confirm("Savol butunlay o'chirilsinmi?")) await m.from("kitob_savollari").delete().eq("id", x.id); });
+      if (x.holat !== "yashirin") amal("Yashirish", () => m.from("kitob_savollari").update({ holat: "yashirin" }).eq("id", x.id));
+      amal("O'chirish", async () => { if (confirm("Savol butunlay o'chirilsinmi?")) await m.from("kitob_savollari").delete().eq("id", x.id); });
       q.appendChild(tugmalar);
       ichi.appendChild(q);
     });
@@ -391,7 +391,7 @@ async function kitobDueli(id) {
   jangKitob = { mavzu, savollar };
   // Namuna savol
   const namuna = yarat("div", "jang-namuna");
-  const sanoq = [[(x) => x.k, "📝 kitobdagi jumladan so'z topish"], [(x) => x.tur === "m", "✍️ muallif"], [(x) => x.tur === "q", "🎭 qahramonlar"], [(x) => x.tur === "j", "📍 joylar"], [(x) => x.tur === "y", "📅 yillar"], [(x) => x.tur === "d", "✂️ gapni davom ettirish"], [(x) => x.tur === "u", "👥 kitobxonlar savollari"]]
+  const sanoq = [[(x) => x.k, "kitobdagi jumladan so'z topish"], [(x) => x.tur === "m", "muallif"], [(x) => x.tur === "q", "qahramonlar"], [(x) => x.tur === "j", "joylar"], [(x) => x.tur === "y", "yillar"], [(x) => x.tur === "d", "gapni davom ettirish"], [(x) => x.tur === "u", "kitobxonlar savollari"]]
     .map(([f, nom]) => [savollar.filter(f).length, nom]).filter(([n]) => n > 0).map(([n, nom]) => `${t(nom)}: ${n}`);
   namuna.append(yarat("p", "jang-mavzu-sarlavha", t("Savollar shunday bo'ladi:")),
     yarat("blockquote", "jang-iqtibos jang-kitob-gap", (savollar.find((x) => x.k) || savollar[0]).s),
@@ -410,17 +410,17 @@ async function kitobDueli(id) {
   });
   ozBolim.appendChild(savolQoshishFormasi(m, k, () => setTimeout(() => kitobDueli(id), 900)));
   s.appendChild(ozBolim);
-  const yangiSavollar = yarat("button", "jang-ikkinchi", t("🔄 Boshqa savollar")); yangiSavollar.type = "button";
+  const yangiSavollar = yarat("button", "jang-ikkinchi", t("Boshqa savollar")); yangiSavollar.type = "button";
   yangiSavollar.addEventListener("click", () => kitobDueli(id));
   s.appendChild(yangiSavollar);
   // Kimni chaqiramiz: kitobdoshlar va hozir onlayn o'yinchilar
   const [dostlar, { data: on }] = await Promise.all([kitobdoshlarRoyxati(m), m.rpc("onlayn_oyinchilar")]);
-  const qator = (p) => { const b = yarat("button", "jang-chaqir", "✒️ " + t("Chaqirish")); b.type = "button"; b.addEventListener("click", () => chaqirish(m, p, b, mavzu)); return oyinchiQatori(p, b); };
-  s.appendChild(yarat("h3", "jang-royxat-sarlavha", t("👥 Kitobdoshlar")));
+  const qator = (p) => { const b = yarat("button", "jang-chaqir", "" + t("Chaqirish")); b.type = "button"; b.addEventListener("click", () => chaqirish(m, p, b, mavzu)); return oyinchiQatori(p, b); };
+  s.appendChild(yarat("h3", "jang-royxat-sarlavha", t("Kitobdoshlar")));
   if (dostlar.length) { const r = yarat("div", "jang-royxat"); dostlar.forEach((p) => r.appendChild(qator(p))); s.appendChild(r); }
   else s.appendChild(yarat("p", "kichik-matn", t("Hali kitobdoshingiz yo'q.")));
   const onlayn = ((on && on.royxat) || []).filter((p) => !dostlar.some((d) => d.id === p.id)).slice(0, 15);
-  s.appendChild(yarat("h3", "jang-royxat-sarlavha", t("📡 Hozir onlayn")));
+  s.appendChild(yarat("h3", "jang-royxat-sarlavha", t("Hozir onlayn")));
   if (onlayn.length) { const r = yarat("div", "jang-royxat"); onlayn.forEach((p) => r.appendChild(qator(p))); s.appendChild(r); }
   else s.appendChild(yarat("p", "kichik-matn", t("Hozir saytda boshqa o'yinchi yo'q.")));
 }

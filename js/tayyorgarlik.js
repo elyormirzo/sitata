@@ -133,11 +133,11 @@ async function guruhMashqi(m, g, tana, egasi) {
 
   // Materiallar
   if ((materiallar && materiallar.length) || egasi) {
-    tana.appendChild(yarat("h3", "bolim-sarlavha", "📁 Materiallar"));
+    tana.appendChild(yarat("h3", "bolim-sarlavha", "Materiallar"));
     (materiallar || []).forEach((mt) => {
       const q = yarat("div", "material-qator");
       const och = yarat("button", "material-och"); och.type = "button";
-      och.append(yarat("span", "", "📄"), yarat("b", "", mt.nom), yarat("small", "", `${(kengaytma(mt.fayl_nomi) || "").toUpperCase()} · ${hajmMatni(mt.fayl_hajmi || 0)}`));
+      const ib = yarat("span", "material-ik"); ib.innerHTML = ikonka("sahifa", 20); och.append(ib, yarat("b", "", mt.nom), yarat("small", "", `${(kengaytma(mt.fayl_nomi) || "").toUpperCase()} · ${hajmMatni(mt.fayl_hajmi || 0)}`));
       och.addEventListener("click", () => oquvchiniOch(m, { id: "g" + mt.id, kitob: mt.nom, fayl_yoli: mt.fayl_yoli, fayl_nomi: mt.fayl_nomi }, { bucket: "guruh-fayllar" }));
       q.appendChild(och);
       if (egasi) {
@@ -156,7 +156,7 @@ async function guruhMashqi(m, g, tana, egasi) {
   }
 
   // Savollar va mashq
-  tana.appendChild(yarat("h3", "bolim-sarlavha", "📝 Savollar"));
+  tana.appendChild(yarat("h3", "bolim-sarlavha", "Savollar"));
   if (!S.length) {
     tana.appendChild(yarat("p", "bosh-holat", egasi ? "Hali savol yo'q — fayldan yuklang yoki matnni joylang." : "Guruh egasi hali savollar qo'shmagan."));
   } else {
@@ -172,14 +172,14 @@ async function guruhMashqi(m, g, tana, egasi) {
     const rejimlar = yarat("div", "mashq-rejimlar");
     const rejim = (belgi, nom, izoh, fn, faol = true) => {
       const b = yarat("button", "mashq-rejim"); b.type = "button"; b.disabled = !faol;
-      b.append(yarat("span", "", belgi), yarat("b", "", nom), yarat("small", "", izoh));
+      const ib = yarat("span", "rejim-ik"); ib.innerHTML = ikonka(belgi, 22); b.append(ib, yarat("b", "", nom), yarat("small", "", izoh));
       b.addEventListener("click", fn); rejimlar.appendChild(b);
     };
     const xatolar = S.filter((s) => { const n = N.get(s.id); return n && n.quti < 2 && n.xato > 0; });
     rejim("🃏", "Kartochkalar", "Savol → o'ylang → javobni ko'ring", () => kartochkalar(m, g, S, N, tana, egasi));
-    rejim("✅", "Test", "20 ta aralash savol, variantlar bilan", () => mashqTesti(m, g, S, N, tana, egasi, 20), testUchunSavollar(S).length >= 4);
-    rejim("🔁", "Xatolarim", xatolar.length ? `${xatolar.length} ta bilmagan savolingiz` : "Hozircha xato yo'q", () => kartochkalar(m, g, xatolar, N, tana, egasi), xatolar.length > 0);
-    rejim("📝", "Sinov imtihoni", "50 ta savol, har biriga 45 soniya", () => mashqTesti(m, g, S, N, tana, egasi, 50, 45), testUchunSavollar(S).length >= 10);
+    rejim("royxat", "Test", "20 ta aralash savol, variantlar bilan", () => mashqTesti(m, g, S, N, tana, egasi, 20), testUchunSavollar(S).length >= 4);
+    rejim("orqaga", "Xatolarim", xatolar.length ? `${xatolar.length} ta bilmagan savolingiz` : "Hozircha xato yo'q", () => kartochkalar(m, g, xatolar, N, tana, egasi), xatolar.length > 0);
+    rejim("soat", "Sinov imtihoni", "50 ta savol, har biriga 45 soniya", () => mashqTesti(m, g, S, N, tana, egasi, 50, 45), testUchunSavollar(S).length >= 10);
     tana.appendChild(rejimlar);
   }
 
@@ -187,7 +187,7 @@ async function guruhMashqi(m, g, tana, egasi) {
 
   if (S.length) {
     // Guruh tayyorgarligi
-    tana.appendChild(yarat("h3", "bolim-sarlavha", "📊 Guruh tayyorgarligi"));
+    tana.appendChild(yarat("h3", "bolim-sarlavha", "Guruh tayyorgarligi"));
     const royxat = yarat("ol", "reyting-royxat");
     tana.appendChild(royxat);
     const { data: hisobot } = await m.rpc("guruh_tayyorgarligi", { g: g.id });
@@ -205,7 +205,7 @@ async function guruhMashqi(m, g, tana, egasi) {
       const { data: qiyin } = await m.rpc("qiyin_savollar", { g: g.id });
       if (qiyin && qiyin.length) {
         const det = yarat("details", "qiyin-savollar");
-        det.appendChild(yarat("summary", "", `⚠️ Eng ko'p xato qilinayotgan savollar (${qiyin.length})`));
+        det.appendChild(yarat("summary", "", `Eng ko'p xato qilinayotgan savollar (${qiyin.length})`));
         qiyin.forEach((q) => {
           const p = yarat("p", "");
           const f = Math.round((q.xato / Math.max(1, q.togri + q.xato)) * 100);
@@ -248,7 +248,7 @@ function savolQoshish(m, g, borSoni, tayyor) {
   const ichi = yarat("div", "karta-sozlama");
   const faylLabel = yarat("label", "kichik");
   const fayl = yarat("input", "yashirin"); fayl.type = "file"; fayl.accept = ".docx,.pdf,.txt,.xlsx,.xls,.csv";
-  faylLabel.append("📎 Fayldan (Word, PDF, Excel, TXT)", fayl);
+  faylLabel.append("Fayldan (Word, PDF, Excel, TXT)", fayl);
   const matn = yarat("textarea", "matn-maydon"); matn.rows = 6;
   matn.placeholder = "Yoki matnni shu yerga joylang:\n\n1. Savol matni?\nA) variant\nB) variant\nC) variant\nJavob: B\n\n2. Ochiq savol?\nJavob: javob matni";
   const ajrat = yarat("button", "ikkilamchi", "Savollarni ajratish"); ajrat.type = "button";
@@ -325,7 +325,7 @@ function kartochkalar(m, g, savollar, N, tana, egasi) {
     tana.innerHTML = "";
     if (!navbat.length) {
       const q = yarat("div", "vik-quti markaz");
-      q.append(yarat("p", "katta-belgi", "🎉"), yarat("p", "katta-son", `${bildi} / ${bildi + bilmadi}`), yarat("p", "", "Mashg'ulot tugadi"));
+      q.append(kattaBelgi("🎉"), yarat("p", "katta-son", `${bildi} / ${bildi + bilmadi}`), yarat("p", "", "Mashg'ulot tugadi"));
       const yana = yarat("button", "asosiy", "Yana 20 ta"); yana.type = "button";
       yana.addEventListener("click", () => kartochkalar(m, g, savollar, N, tana, egasi));
       const orqa = yarat("button", "ikkilamchi", "Mashq bo'limiga"); orqa.type = "button";
@@ -345,8 +345,8 @@ function kartochkalar(m, g, savollar, N, tana, egasi) {
     tana.appendChild(k);
     const tugmalar = yarat("div", "kartochka-tugmalar");
     const kor = yarat("button", "asosiy", "Javobni ko'rish"); kor.type = "button";
-    const yoq = yarat("button", "kartochka-yoq yashirin", "❌ Bilmadim"); yoq.type = "button";
-    const ha = yarat("button", "kartochka-ha yashirin", "✅ Bildim"); ha.type = "button";
+    const yoq = yarat("button", "kartochka-yoq yashirin", "Bilmadim"); yoq.type = "button";
+    const ha = yarat("button", "kartochka-ha yashirin", "Bildim"); ha.type = "button";
     kor.addEventListener("click", () => { javob.classList.remove("yashirin"); kor.classList.add("yashirin"); yoq.classList.remove("yashirin"); ha.classList.remove("yashirin"); });
     ha.addEventListener("click", () => { savolNatijasiniYoz(m, g, N, s, true); bildi++; navbat.shift(); chiz(); });
     yoq.addEventListener("click", () => {
@@ -388,7 +388,7 @@ function mashqTesti(m, g, S, N, tana, egasi, soni, soniya = 30) {
       s.appendChild(havola("#guruh/" + g.id, "orqaga", "← " + g.nom));
       const n = adab.savollar.length, f = Math.round((adab.togri / n) * 100);
       const q = yarat("div", "vik-quti markaz");
-      q.append(yarat("p", "katta-belgi", f >= 90 ? "🏆" : f >= 70 ? "🎉" : f >= 50 ? "👍" : "📖"),
+      q.append(kattaBelgi(f >= 90 ? "🏆" : f >= 70 ? "🎉" : f >= 50 ? "👍" : "📖"),
         yarat("p", "katta-son", `${adab.togri} / ${n}`), yarat("p", "", `${f}% to'g'ri`));
       const yana = yarat("button", "asosiy", "Yana test"); yana.type = "button";
       yana.addEventListener("click", () => mashqTesti(m, g, S, N, tana, egasi, soni, soniya));

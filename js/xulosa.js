@@ -1,3 +1,4 @@
+const XULOSA_IK = { "🎁": "kalendar", "📚": "kitoblar", "📖": "ochiqKitob", "📄": "sahifa", "🔥": "olov", "✍️": "pero", "❝": "tirnoq", "🏆": "kubok", "✨": "uchqun" };
 // ===== YILLIK O'QISH XULOSASI =====
 // Story kabi varaqlanadigan slaydlar: kitoblar, sahifalar, seriya, sevimli muallif, iqtiboslar, o'yinlar.
 // Oxirida — ulashish uchun 1080×1920 rasm. Manzil: #xulosa yoki #xulosa/2026. Baza: yillik_xulosa(yil)
@@ -25,8 +26,8 @@ function xulosaSlaydlari(x) {
   if (x.sevimli_muallif) sl.push({ belgi: "✍️", katta: x.sevimli_muallif, kattaKichik: true, matn: "— yilning sevimli muallifingiz", portret: x.sevimli_muallif });
   if (x.iqtiboslar) sl.push({ belgi: "❝", katta: String(x.iqtiboslar), matn: "ta iqtibos joyladingiz",
     kichik: x.yoqtirmalar ? `Ular ${x.yoqtirmalar} ta yoqtirma oldi` : "", iqtibos: x.eng_yaxshi_iqtibos && x.eng_yaxshi_iqtibos.yoqtirishlar ? x.eng_yaxshi_iqtibos : null });
-  const qoshimcha = [x.topilgan ? `🎯 «Kim aytgan?»da ${x.topilgan} marta topdingiz` : "", x.duel_galaba ? `⚔️ ${x.duel_galaba} ta duelda g'alaba qozondingiz` : "",
-    x.yangi_kitobdoshlar ? `👥 ${x.yangi_kitobdoshlar} ta yangi kitobdosh orttirdingiz` : ""].filter(Boolean);
+  const qoshimcha = [x.topilgan ? `«Kim aytgan?»da ${x.topilgan} marta topdingiz` : "", x.duel_galaba ? `${x.duel_galaba} ta duelda g'alaba qozondingiz` : "",
+    x.yangi_kitobdoshlar ? `${x.yangi_kitobdoshlar} ta yangi kitobdosh orttirdingiz` : ""].filter(Boolean);
   if (qoshimcha.length) sl.push({ belgi: "🏆", katta: "Yana", matn: "nimalar qildingiz:", royxat: qoshimcha });
   sl.push({ belgi: "✨", katta: "Rahmat!", matn: `${x.yil}-yil uchun`, kichik: "Xulosangizni do'stlaringiz bilan ulashing", yakun: true });
   return sl;
@@ -62,7 +63,7 @@ async function xulosaniChiz(param) {
     [...chiziqlar.children].forEach((c, j) => c.classList.toggle("toldi", j <= i));
     tana.innerHTML = "";
     tana.classList.remove("kir"); void tana.offsetWidth; tana.classList.add("kir");
-    tana.appendChild(yarat("div", "xulosa-belgi", sl.belgi));
+    { const xb = yarat("div", "xulosa-belgi"); xb.innerHTML = ikonka(XULOSA_IK[sl.belgi] || "uchqun", 34); tana.appendChild(xb); }
     if (sl.portret && typeof portretEl === "function" && MUALLIFLAR[sl.portret]) tana.appendChild(portretEl(sl.portret, "xulosa-portret"));
     tana.appendChild(yarat("div", "xulosa-katta" + (sl.kattaKichik ? " ism" : ""), sl.katta));
     tana.appendChild(yarat("p", "xulosa-matn", sl.matn));
@@ -85,7 +86,7 @@ async function xulosaniChiz(param) {
     if (sl.kichik) tana.appendChild(yarat("p", "xulosa-kichik", sl.kichik));
     if (sl.yakun) {
       const tugmalar = yarat("div", "xulosa-tugmalar");
-      const ulash = yarat("button", "asosiy", "📤 Ulashish"); ulash.type = "button";
+      const ulash = yarat("button", "asosiy", "Ulashish"); ulash.type = "button";
       const yuklab = yarat("button", "ikkilamchi", "Rasmni yuklab olish"); yuklab.type = "button";
       const xabar = yarat("p", "xulosa-kichik");
       let blob = null;
@@ -122,7 +123,7 @@ async function xulosaRasmi(x) {
     const cx = j % 2 ? W * 0.72 : W * 0.28, cy = 520 + Math.floor(j / 2) * 380;
     ctx.fillStyle = "rgba(255,255,255,.12)";
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(cx - 220, cy - 150, 440, 320, 40) : ctx.rect(cx - 220, cy - 150, 440, 320); ctx.fill();
-    ctx.fillStyle = "#FFFFFF"; ctx.font = `64px ${shrift}`; ctx.fillText(belgi, cx, cy - 50);
+    ctx.fillStyle = "#FFFFFF";
     ctx.font = `700 110px ${shrift}`; ctx.fillText(xulosaSon(son), cx, cy + 70);
     ctx.font = `500 38px ${shrift}`; ctx.fillStyle = "#FFE4EA"; ctx.fillText(nom, cx, cy + 130);
   });
@@ -146,6 +147,6 @@ async function xulosaRasmi(x) {
 function xulosaTugmasi() {
   const yil = new Date().getFullYear();
   const a = havola("#xulosa/" + yil, "xulosa-tugma", "");
-  a.append(yarat("span", "", "🎁"), yarat("b", "", `${yil}-yil o'qish xulosangiz`), yarat("span", "", "→"));
+  const ib = yarat("span", "xulosa-tugma-ik"); ib.innerHTML = ikonka("kalendar", 20); a.append(ib, yarat("b", "", `${yil}-yil o'qish xulosangiz`), yarat("span", "", "→"));
   return a;
 }

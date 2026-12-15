@@ -114,8 +114,8 @@ function kirishOynasi() {
   quti.append(yop, belgi, yarat("h3", "", "Telegram orqali kiring"),
     yarat("p", "kichik-matn", "Natijalaringiz saqlanadi, onlayn duelda qatnashasiz va istalgan qurilmadan kira olasiz."));
   const afzal = yarat("ul", "kirish-afzal");
-  [["☁️", "Natijalaringiz bulutda saqlanadi", "yashil"], ["⚔️", "Onlayn duelda qatnashing", "kok"], ["📱", "Barcha qurilmalarda bir profil", "sariq"]].forEach(([b, m, r]) => {
-    const li = yarat("li", r); li.append(yarat("span", "", b), yarat("b", "", m)); afzal.appendChild(li);
+  [["bulut", "Natijalaringiz bulutda saqlanadi", "yashil"], ["qilich", "Onlayn duelda qatnashing", "kok"], ["odam", "Barcha qurilmalarda bir profil", "sariq"]].forEach(([b, m, r]) => {
+    const li = yarat("li", r); const s = yarat("span", "kirish-afzal-b"); s.innerHTML = ikonka(b, 18); li.append(s, yarat("b", "", m)); afzal.appendChild(li);
   });
   quti.append(afzal, telegramKirishTugmasi());
   const yoki = yarat("p", "kirish-yoki", "yoki");

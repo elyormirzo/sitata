@@ -393,7 +393,7 @@ async function profilSahifasiniKor(kod) {
 
   // Amallar: kitobdosh + ulashish
   const amallar = el("div", "profil-amallar");
-  if (ozimniki) amallar.appendChild(havola("#kitobdoshlar", "amal-asosiy", "👥 Kitobdosh qo'shish"));
+  if (ozimniki) amallar.appendChild(havola("#kitobdoshlar", "amal-asosiy", "Kitobdosh qo'shish"));
   else if (typeof kitobdoshTugmasi === "function") amallar.appendChild(kitobdoshTugmasi(profil));
   const ulash = el("button", "amal-doira", "↗"); ulash.type = "button";
   ulash.title = "Profilni ulashish"; ulash.setAttribute("aria-label", "Profilni ulashish");
@@ -494,13 +494,13 @@ async function profilSahifasiniKor(kod) {
     b.addEventListener("click", () => { [...tablar.children].forEach((x) => x.classList.toggle("faol", x === b)); tana.innerHTML = ""; chiz(); });
     tablar.appendChild(b); return b;
   };
-  const javonTab = tabTugma("📚 Javon", () => {
+  const javonTab = tabTugma("Javon", () => {
     if (typeof javonQismi === "function") tana.appendChild(javonQismi(profil, ozimniki));
   });
-  tabTugma("🏅 Nishonlar", async () => {
+  tabTugma("Nishonlar", async () => {
     if (typeof nishonlarQismi === "function") tana.appendChild(nishonlarQismi(await mijozOl(), profil, ozimniki));
   });
-  tabTugma("🎮 O'yin", () => {
+  tabTugma("O'yin", () => {
     const statlar = el("div", "statlar");
     [[jami, "o'yin"], [foiz + "%", "topgan"], [ortachaXato, "o'rtacha xato"],
      [joriy, "joriy seriya"], [eng, "eng uzun seriya"], [yutganlar.length, "topilgan"]].forEach(([son, nom]) => {
@@ -527,7 +527,7 @@ async function profilSahifasiniKor(kod) {
   // ---- Sozlamalar (faqat o'zi) ----
   if (ozimniki) {
     const soz = el("details", "profil-sozlamalar");
-    soz.appendChild(el("summary", "", "⚙ Sozlamalar"));
+    soz.appendChild(el("summary", "", "Sozlamalar"));
     soz.appendChild(taxallusQutisi(profil));
     soz.appendChild(hisobQutisi());
     if (typeof telegramQutisi === "function") soz.appendChild(telegramQutisi());

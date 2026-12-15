@@ -131,8 +131,8 @@ function iqtibosJoylashFormasi(m, s) {
       rasmQuti.append(img, t);
       matnYozuvi();
     } else {
-      const b1 = yarat("button", "amal", "📷 Suratga olish"); b1.type = "button"; b1.addEventListener("click", () => kamera.click());
-      const b2 = yarat("button", "amal", "🖼 Galereyadan"); b2.type = "button"; b2.addEventListener("click", () => galereya.click());
+      const b1 = yarat("button", "amal", "Suratga olish"); b1.type = "button"; b1.addEventListener("click", () => kamera.click());
+      const b2 = yarat("button", "amal", "Galereyadan"); b2.type = "button"; b2.addEventListener("click", () => galereya.click());
       const t = yarat("div", "tugmalar"); t.append(b1, b2);
       rasmQuti.append(yarat("small", "kichik-matn", "Kitob sahifasi yoki ko'chadagi yozuvni rasmga tushirib, kerakli qismini qirqing va belgilang:"), t);
       matnYozuvi();
@@ -207,7 +207,7 @@ function iqtibosJoylashFormasi(m, s) {
 
   turgaQarab();
   ichi.append(turlar, tanlov, kitob, muallif, rasmQuti, matn, hisob, sahifa, tugma, xabar,
-    yarat("p", "kichik-matn", "🔒 Iqtibosingizni kitobdoshlaringiz ko'radi. Ulardan biri qayta ulashsa — uning kitobdoshlari ham ko'radi."));
+    yarat("p", "kichik-matn", "Iqtibosingizni kitobdoshlaringiz ko'radi. Ulardan biri qayta ulashsa — uning kitobdoshlari ham ko'radi."));
   quti.appendChild(ichi);
   return quti;
 }
@@ -326,7 +326,7 @@ function kitobdoshIqtibosKartasi(m, iq, p, yoqtirdimmi, rasmUrl, q = {}) {
   return k;
 }
 
-const IQTIBOS_TURLARI = [["kitob", "📖 Kitobdan"], ["kocha", "📍 Ko'chada ko'rdim"], ["ozim", "✍ O'zim yozdim"], ["boshqa", "🎬 Boshqa"]];
+const IQTIBOS_TURLARI = [["kitob", "Kitobdan"], ["kocha", "Ko'chada ko'rdim"], ["ozim", "O'zim yozdim"], ["boshqa", "Boshqa"]];
 
 // Iqtibos manbasi matni (kartada, nusxada va rasm ramkasida)
 function manbaMatni(iq, ism, rasmUchun) {
@@ -336,7 +336,7 @@ function manbaMatni(iq, ism, rasmUchun) {
     return (rasmUchun ? "" : "— ") + "«" + iq.kitob + "»" + (iq.muallif ? (rasmUchun ? " — " : ", ") + iq.muallif : "")
       + (iq.sahifa != null && iq.sahifa !== "" ? (rasmUchun ? `, ${iq.sahifa}-bet` : ` · ${iq.sahifa}-sahifa`) : "");
   }
-  if (tur === "kocha") return "📍 Ko'chadagi yozuv" + (iq.kitob ? " · " + iq.kitob : "");
+  if (tur === "kocha") return "Ko'chadagi yozuv" + (iq.kitob ? " · " + iq.kitob : "");
   if (tur === "ozim") return "© " + (ism || "Muallif");   // o'z fikri — mualliflik belgisi bilan: «© Mirzo»
   return (iq.kitob || iq.muallif) ? "— " + [iq.muallif, iq.kitob].filter(Boolean).join(", ") : "";
 }

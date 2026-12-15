@@ -48,7 +48,7 @@ function yangiNishonlarniAyt(h) {
   try { localStorage.setItem(kalit, JSON.stringify(olingan)); } catch (e) {}
   if (!Array.isArray(eski)) return;   // birinchi marta — eskilarini e'lon qilmaymiz
   const yangi = NISHONLAR.filter((n) => olingan.includes(n.k) && !eski.includes(n.k));
-  yangi.forEach((n, i) => setTimeout(() => qisqaXabar(`🏅 Yangi nishon: ${n.belgi} ${n.nom}`), i * 1200));
+  yangi.forEach((n, i) => setTimeout(() => qisqaXabar(`${t("Yangi nishon")}: ${n.nom}`), i * 1200));
 }
 
 // ---------- Javon tepasidagi seriya kartasi ----------

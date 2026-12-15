@@ -15,7 +15,7 @@ async function telegramBotNomi() {
 
 function telegramQutisi() {
   const quti = yarat("div", "eslatma-quti telegram-quti");
-  quti.appendChild(yarat("b", "", "📨 Telegram"));
+  quti.appendChild(yarat("b", "", "Telegram"));
   const ichi = yarat("div", "eslatma-ichi");
   quti.appendChild(ichi);
   const chiz = async () => {

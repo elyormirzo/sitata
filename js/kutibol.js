@@ -24,8 +24,8 @@ function tanishtiruvniChiz() {
   yop.addEventListener("click", () => { tanishYoz(); b.remove(); sahifa.classList.remove("tanishuvli"); });
   const mSoni = Object.keys(MUALLIFLAR).length, iSoni = IQTIBOSLAR.length;
   const qadamlar = yarat("ol", "tanishuv-qadamlar");
-  [["🔤", "Harfni bosing"], ["🖼", "Portret ochiladi"], ["❤️", "5 ta xatogacha imkon"]].forEach(([belgi, matn]) => {
-    const li = yarat("li"); li.append(yarat("span", "", belgi), yarat("b", "", t(matn))); qadamlar.appendChild(li);
+  [["belgi", "Harfni bosing"], ["rasm", "Portret ochiladi"], ["yurak", "5 ta xatogacha imkon"]].forEach(([belgi, matn]) => {
+    const li = yarat("li"); const ib = yarat("span", "tanishuv-ik"); ib.innerHTML = ikonka(belgi, 16); li.append(ib, yarat("b", "", t(matn))); qadamlar.appendChild(li);
   });
   b.append(yop,
     yarat("p", "tanishuv-kichik", "sitata.uz"),
@@ -49,7 +49,7 @@ function sovgaYozuviniChiz() {
   let x = $("sovgaYozuv");
   if (!holat.sovga || holat.tugadi) { if (x) x.remove(); return; }
   if (!x) { x = yarat("p", "sovga-yozuv"); x.id = "sovgaYozuv"; $("ism").after(x); }
-  x.textContent = t("🎁 Birinchi o'yiningiz uchun sovg'a: bitta harf ochib qo'yildi");
+  x.textContent = t("Birinchi o'yiningiz uchun sovg'a: bitta harf ochib qo'yildi");
 }
 
 // ---------- 3. O'yindan keyin: eslatma va kirish ----------
@@ -69,12 +69,12 @@ async function eslatmaKartasi() {
       const { data } = await m.from("telegram_ulanishlar").select("profil_id").eq("profil_id", mening.id).maybeSingle();
       if (data) { k.remove(); return; }
     } catch (e) { k.remove(); return; }
-    k.append(yarat("b", "eslatma-karta-sar", t("🔔 Ertangi iqtibosni o'tkazib yubormang")),
+    k.append(yarat("b", "eslatma-karta-sar", t("Ertangi iqtibosni o'tkazib yubormang")),
       yarat("p", "", t("Telegram'ni ulang — o'ynamagan kuningiz bot kechqurun eslatib qo'yadi.")));
     if (typeof telegramQutisi === "function") k.appendChild(telegramQutisi());
     return;
   }
-  k.append(yarat("b", "eslatma-karta-sar", holat.yutdi ? t("🔥 Zo'r boshlanish! Natijangiz saqlansinmi?") : t("🔔 Ertaga yangi iqtibos — yana urinib ko'ring!")),
+  k.append(yarat("b", "eslatma-karta-sar", holat.yutdi ? t("Zo'r boshlanish! Natijangiz saqlansinmi?") : t("Ertaga yangi iqtibos — yana urinib ko'ring!")),
     yarat("p", "", t("Telegram orqali kiring: natijalaringiz va ketma-ket kunlaringiz saqlanadi, bot esa yangi iqtibos haqida eslatib turadi.")));
   if (typeof telegramKirishTugmasi === "function") k.appendChild(telegramKirishTugmasi(t("Telegram orqali kirish")));
   if (typeof googleKirishTugmasi === "function") {

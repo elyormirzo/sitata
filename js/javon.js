@@ -50,9 +50,9 @@ function rejaMatni(soni, maqsad) {
   const bugun = new Date(toshkentSana() + "T00:00:00Z");
   const yilBoshi = Date.UTC(bugun.getUTCFullYear(), 0, 1), yilOxiri = Date.UTC(bugun.getUTCFullYear() + 1, 0, 1);
   const kutilgan = Math.floor(maqsad * ((bugun - yilBoshi) / 86400000 + 1) / ((yilOxiri - yilBoshi) / 86400000));
-  if (soni >= maqsad) return "🎉 Maqsadga yetdingiz! Barakalla!";
+  if (soni >= maqsad) return "Maqsadga yetdingiz! Barakalla!";
   const farq = soni - kutilgan;
-  if (farq > 0) return `Rejadan ${farq} kitob oldindasiz 👏`;
+  if (farq > 0) return `Rejadan ${farq} kitob oldindasiz`;
   if (farq === 0) return "Rejaga mos ketyapsiz.";
   return `Rejadan ${-farq} kitob ortdasiz — hali ulgurasiz!`;
 }
@@ -121,7 +121,7 @@ async function javonChiz() {
 function maqsadFormasi(ch, m, d) {
   ch.innerHTML = "";
   const matn = yarat("div", "challenge-matn");
-  matn.append(yarat("b", "", `🎯 ${d.yil}-yilda nechta kitob o'qiysiz?`), yarat("span", "", "Maqsad qo'ying — yil davomida jarayoningizni kuzatib boramiz."));
+  matn.append(yarat("b", "", `${d.yil}-yilda nechta kitob o'qiysiz?`), yarat("span", "", "Maqsad qo'ying — yil davomida jarayoningizni kuzatib boramiz."));
   const q = yarat("div", "profil-forma");
   const kirit = yarat("input"); kirit.type = "number"; kirit.min = 1; kirit.max = 365; kirit.value = d.maqsad || 12; kirit.inputMode = "numeric";
   const saqla = yarat("button", "kichik", "Saqlash"); saqla.type = "button";
@@ -165,7 +165,7 @@ function kitobQoshishFormasi(m) {
   sahifaMaydon.inputMode = "numeric"; sahifaMaydon.placeholder = "Sahifalar soni (ixtiyoriy)";
   const faylQuti = yarat("label", "fayl-tanlash");
   const fayl = yarat("input"); fayl.type = "file"; fayl.multiple = true;
-  const faylMatn = yarat("span", "", "📎 Kitob fayli (ixtiyoriy) — PDF, EPUB, FB2, TXT, DOCX, audio yoki sahifalar surati (JPEG, PNG — bir nechtasini birdan tanlang), 300 MB gacha");
+  const faylMatn = yarat("span", "", "Kitob fayli (ixtiyoriy) — PDF, EPUB, FB2, TXT, DOCX, audio yoki sahifalar surati (JPEG, PNG — bir nechtasini birdan tanlang), 300 MB gacha");
   faylQuti.append(fayl, faylMatn);
   // Kitob tili — skanerlangan sahifalar va suratlarni matnga aylantirish uchun
   const tilQuti = yarat("label", "kitob-tili yashirin");
@@ -181,7 +181,7 @@ function kitobQoshishFormasi(m) {
   const muqChiz = () => {
     muqQuti.innerHTML = "";
     const t = yarat("div", "");
-    const tanla = yarat("button", "matn-tugma", muqova ? "boshqa rasm tanlash" : "🖼 Muqova rasmini yuklash (ixtiyoriy)"); tanla.type = "button";
+    const tanla = yarat("button", "matn-tugma", muqova ? "boshqa rasm tanlash" : "Muqova rasmini yuklash (ixtiyoriy)"); tanla.type = "button";
     tanla.addEventListener("click", () => muqKirit.click());
     if (muqova) {
       const ol = yarat("button", "matn-tugma", "muqovani olib tashlash"); ol.type = "button";
@@ -201,12 +201,12 @@ function kitobQoshishFormasi(m) {
     const tanlangan = fayl.files;
     if (!tanlangan.length) return;
     let f;
-    try { f = await fayllarniTayyorla(tanlangan, (x) => { faylMatn.textContent = "📎 " + x; }); }
-    catch (e) { faylMatn.textContent = "📎 " + faylXatosi(e); return; }
+    try { f = await fayllarniTayyorla(tanlangan, (x) => { faylMatn.textContent = "" + x; }); }
+    catch (e) { faylMatn.textContent = "" + faylXatosi(e); return; }
     if (fayl.files !== tanlangan) return;
     tayyorFayl = f;
     tilQuti.classList.toggle("yashirin", faylTuri(f.name) !== "pdf");
-    faylMatn.textContent = `📎 ${f.name} · ${hajmMatni(f.size)} — ma'lumotlar aniqlanmoqda…`;
+    faylMatn.textContent = `${f.name} · ${hajmMatni(f.size)} — ma'lumotlar aniqlanmoqda…`;
     const ozimTanlagan = muqManba === "o'zim" || muqManba === "olindi";
     const [d, mq] = await Promise.all([faylMalumoti(f), ozimTanlagan ? null : faylMuqovasi(f)]);
     if (tayyorFayl !== f) return;
@@ -214,7 +214,7 @@ function kitobQoshishFormasi(m) {
     if (!kitob.value.trim() || kitob.value === avtoKitob) { kitob.value = d.kitob; avtoKitob = d.kitob; }
     if (!muallif.value.trim() || muallif.value === avtoMuallif) { muallif.value = d.muallif; avtoMuallif = d.muallif; }
     if (d.sahifalar && (!sahifaMaydon.value || sahifaMaydon.value === avtoSahifa)) { sahifaMaydon.value = avtoSahifa = String(d.sahifalar); }
-    faylMatn.textContent = `📎 ${f.name} · ${hajmMatni(f.size)}` +
+    faylMatn.textContent = `${f.name} · ${hajmMatni(f.size)}` +
       (d.manba === "fayl" ? " — nomi va muallifi fayldan olindi ✓" : " — fayl nomidan to'ldirildi, tekshirib ko'ring") +
       (d.sahifalar ? ` · ${d.sahifalar} sahifa hisoblandi` : "") +
       (tanlangan.length > 1 ? ` · ${tanlangan.length} ta surat bitta kitobga yig'ildi` : "");
@@ -291,7 +291,7 @@ function kitobKartasi(m, k) {
     const jamiI = S ? null : raqam(20000, "Kitobda necha sahifa bor");
     const guruh = (...b) => { const g = yarat("span", "progress-guruh"); g.append(...b); return g; };
     const foizG = guruh(foizI, " %");
-    if (S) kirit.append(guruh("📖 ", sahifaI, ` / ${S} sahifa`), yarat("span", "progress-ayir", "·"), foizG);
+    if (S) kirit.append(guruh("", sahifaI, ` / ${S} sahifa`), yarat("span", "progress-ayir", "·"), foizG);
     else { jamiI.min = 1; jamiI.placeholder = "?"; kirit.append(foizG, yarat("span", "progress-ayir", "·"), guruh("Jami sahifa: ", jamiI)); }
     const qiymat = () => { const v = Number(sur.value); return S ? { sahifa: v, foiz: Math.min(100, Math.round((v / S) * 100)) } : { foiz: v }; };
     const korsat = (tashqari) => {
@@ -347,7 +347,7 @@ function kitobKartasi(m, k) {
     ong.appendChild(muqOl);
   }
   ong.appendChild(havola("#birga/yangi/kitob-" + k.id, "matn-tugma birga-havola",
-    k.fayl_yoli && faylTuri(k.fayl_nomi || k.fayl_yoli) !== "yuklab" ? "👥 Kitobdoshlar bilan birga o'qish (fayl bilan)" : "👥 Kitobdoshlar bilan birga o'qish"));
+    k.fayl_yoli && faylTuri(k.fayl_nomi || k.fayl_yoli) !== "yuklab" ? "Kitobdoshlar bilan birga o'qish (fayl bilan)" : "Kitobdoshlar bilan birga o'qish"));
   const ochir = yarat("button", "kitob-ochir", "×"); ochir.type = "button"; ochir.setAttribute("aria-label", "Javondan olib tashlash");
   ochir.addEventListener("click", async () => {
     if (!confirm(`«${k.kitob}»ni javondan olib tashlaysizmi?` + (k.fayl_yoli ? " Biriktirilgan fayl ham o'chiriladi." : ""))) return;
@@ -367,10 +367,10 @@ function javonQismi(profil, ozimniki) {
       const m = await mijozOl();
       const d = await javonMalumoti(m, profil.id);
       if (!d.kitoblar.length && !d.maqsad) {
-        if (ozimniki) { quti.append(yarat("b", "", "📚 Kitob javoni"), havola("#javon", "matn-tugma", "Javoningizni to'ldiring va yillik maqsad qo'ying →")); }
+        if (ozimniki) { quti.append(yarat("b", "", "Kitob javoni"), havola("#javon", "matn-tugma", "Javoningizni to'ldiring va yillik maqsad qo'ying →")); }
         return;
       }
-      quti.appendChild(yarat("b", "", "📚 Kitob javoni"));
+      quti.appendChild(yarat("b", "", "Kitob javoni"));
       if (d.maqsad) {
         const ch = yarat("div", "challenge-quti kichik");
         ch.appendChild(challengeHalqa(d.yildaOqilgan, d.maqsad, 64));

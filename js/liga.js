@@ -63,7 +63,7 @@ async function ligaChiz() {
   // O'tgan hafta natijasi
   if (tarix && tarix[0]) {
     const t = tarix[0];
-    const matn = t.natija === "kotarildi" ? `🏆 O'tgan hafta ${t.orin}-o'rin bilan «${LIGALAR[t.liga + 1].nom}» ligasiga ko'tarildingiz!`
+    const matn = t.natija === "kotarildi" ? `O'tgan hafta ${t.orin}-o'rin bilan «${LIGALAR[t.liga + 1].nom}» ligasiga ko'tarildingiz!`
       : t.natija === "tushdi" ? `O'tgan hafta «${LIGALAR[t.liga - 1].nom}» ligasiga tushdingiz. Bu hafta qaytib chiqing!`
       : `O'tgan hafta ${t.orin}-o'rinni egalladingiz (${t.xp} ball).`;
     s.appendChild(yarat("p", "liga-tarix " + t.natija, matn));
@@ -80,7 +80,7 @@ async function ligaChiz() {
   const rasmlar = await rasmlarniOl(m, qatorlar.map((r) => r.kod));
   const royxat = yarat("ol", "reyting-royxat liga-royxat");
   qatorlar.forEach((r, i) => {
-    if (i === yuqori && yuqori > 0 && i < n) royxat.appendChild(yarat("li", "liga-chegara kotarilish", "⬆ Ko'tarilish chegarasi"));
+    if (i === yuqori && yuqori > 0 && i < n) royxat.appendChild(yarat("li", "liga-chegara kotarilish", "Ko'tarilish chegarasi"));
     if (quyi && i === n - quyi) royxat.appendChild(yarat("li", "liga-chegara tushish", "⬇ Tushish chegarasi"));
     const li = yarat("li", "reyting-qator" + (r.meniki ? " meniki" : "") + (i < yuqori ? " zona-yuqori" : "") + ((quyi && i >= n - quyi) || (liga > 0 && r.xp === 0) ? " zona-quyi" : ""));
     li.appendChild(orinEl(i, r.xp > 0, "orin", r.orin));

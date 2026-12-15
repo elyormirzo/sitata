@@ -49,7 +49,7 @@ function ilovaBanneri() {
   if (ILOVA_REJIMI || xotiradanOl("sitataBannerYopildi", false)) return b;
   if (IOS) b.classList.remove("yashirin");
   const matn = yarat("div", "ilova-banner-matn");
-  matn.append(yarat("b", "", "📲 sitata'ni telefoningizga o'rnating"),
+  matn.append(yarat("b", "", "sitata'ni telefoningizga o'rnating"),
     yarat("span", "", "Ekranda belgi paydo bo'ladi, ilova kabi ochiladi va eslatmalar keladi."));
   const ornat = yarat("button", "kichik", "O'rnatish"); ornat.type = "button";
   const yop = yarat("button", "banner-yop", "×"); yop.type = "button"; yop.setAttribute("aria-label", "Yopish");
@@ -122,7 +122,7 @@ async function sinovXabari() {
 // O'z profilidagi «Eslatmalar» qutisi
 function eslatmaQutisi() {
   const quti = yarat("div", "eslatma-quti");
-  quti.appendChild(yarat("b", "", "🔔 Eslatmalar"));
+  quti.appendChild(yarat("b", "", "Eslatmalar"));
   const ichi = yarat("div", "eslatma-ichi");
   quti.appendChild(ichi);
   const xabar = yarat("p", "kichik-matn");

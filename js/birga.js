@@ -193,7 +193,7 @@ async function kitobdoshlarOqiyapti(m, s, idlar, profillar) {
     .in("profil_id", idlar).in("holat", ["oqiyapman", "oqidim"]).gt("yangilangan", oyOldin)
     .order("yangilangan", { ascending: false }).limit(30);
   if (error) return;
-  const q = bolim(s, "📖 Kitobdoshlar nima o'qiyapti");
+  const q = bolim(s, "Kitobdoshlar nima o'qiyapti");
   if (!data.length) { q.appendChild(yarat("p", "bosh-holat", "Kitobdoshlaringiz hozircha hech narsa o'qimayapti. Birga o'qishni taklif qiling!")); return; }
   data.forEach((k) => {
     const p = profillar[k.profil_id];
@@ -258,7 +258,7 @@ function kitobdoshTugmasi(profil) {
       quti.innerHTML = "";
       if (data && data.holat === "qabul") {
         quti.append(yarat("p", "kichik-matn", "✓ Kitobdoshingiz"), havola("#birga/yangi/" + profil.id, "ikkilamchi havola-tugma", "Birga o'qishga taklif qilish"),
-          havola("#duellar/yangi/" + profil.id, "ikkilamchi havola-tugma", "⚔️ Duelga chaqirish"));
+          havola("#duellar/yangi/" + profil.id, "ikkilamchi havola-tugma", "Duelga chaqirish"));
       } else if (data && data.kimdan === mening.id) {
         quti.appendChild(yarat("p", "kichik-matn", "Kitobdoshlik taklifi yuborilgan — javob kutilmoqda."));
       } else if (data) {
@@ -386,7 +386,7 @@ async function yangiOqishChiz(param) {
   const oqiladigan = (fayllilar || []).filter((f) => faylTuri(f.fayl_nomi || f.fayl_yoli) !== "yuklab");
   const faylTanla = yarat("select", "tanlash");
   [["", oqiladigan.length ? "— Fayl ulashmayman —" : "— Javoningizda saytda o'qiladigan fayl yo'q —"],
-   ...oqiladigan.map((f) => [String(f.id), `📄 ${f.kitob} (${(kengaytma(f.fayl_nomi) || "").toUpperCase()})`])]
+   ...oqiladigan.map((f) => [String(f.id), `${f.kitob} (${(kengaytma(f.fayl_nomi) || "").toUpperCase()})`])]
     .forEach(([v, t]) => { const o = yarat("option", "", t); o.value = v; faylTanla.appendChild(o); });
   faylTanla.disabled = !oqiladigan.length;
   // Javondan kelgan bo'lsa — kitob va (bo'lsa) faylni oldindan to'ldiramiz
@@ -477,10 +477,10 @@ async function oqishChiz(id) {
       const fq = yarat("div", "ulashilgan-fayl");
       fq.append(muqovaEl(fk.kitob, false, fk.muqova), yarat("div", ""));
       const ich = fq.lastChild;
-      ich.append(yarat("b", "", "📖 Kitob fayli ulashilgan"), yarat("span", "kichik-matn", `${(kengaytma(fk.fayl_nomi) || "").toUpperCase()} · faqat saytda o'qiladi`));
+      ich.append(yarat("b", "", "Kitob fayli ulashilgan"), yarat("span", "kichik-matn", `${(kengaytma(fk.fayl_nomi) || "").toUpperCase()} · faqat saytda o'qiladi`));
       const ozi = fk.profil_id === mening.id;
       if (ozi || (men && men.holat === "qabul")) {
-        const b = yarat("button", "kichik", ozi ? "O'qish" : "🔒 O'qish"); b.type = "button";
+        const b = yarat("button", "kichik", ozi ? "O'qish" : "O'qish"); b.type = "button";
         // O'qiyotganda: ishtirokchi sifatidagi joyim avtomatik yoziladi (egasida — javondagi kitobi ham)
         const javonYoz = ozi ? oqishJoyiniYozgich(m, fk) : null;
         let kech = null;

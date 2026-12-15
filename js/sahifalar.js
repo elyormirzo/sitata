@@ -581,7 +581,7 @@ function viktorinaBoshi() {
   panjara.appendChild(iq);
   if (typeof adabiyotKataklari === "function" && TIL === "uz") adabiyotKataklari(panjara);   // maktab dasturi — o'zbek adabiyoti
   s.appendChild(panjara);
-  if (BAZA_YOQIQ) s.appendChild(havola("#duellar", "duel-havola", t("⚔️ Do'stingiz bilan duel — kim ko'p topadi?")));
+  if (BAZA_YOQIQ) s.appendChild(havola("#duellar", "duel-havola", t("Do'stingiz bilan duel — kim ko'p topadi?")));
 }
 
 function viktorinaniBoshla() {
@@ -957,7 +957,7 @@ const REYTING_TURLARI = {
   topilgan: { nom: "Ko'p topganlar", sozla: (q) => q.gt("topilgan", 0).order("topilgan", { ascending: false }).order("ortacha_xato", { ascending: true, nullsFirst: false }),
     asosiy: (r) => `${r.topilgan} ta`, izoh: (r) => `${r.oyinlar} o'yin · o'rtacha ${r.ortacha_xato ?? 0} xato` },
   seriya: { nom: "Seriya", sozla: (q) => q.gt("joriy_seriya", 0).order("joriy_seriya", { ascending: false }).order("eng_uzun_seriya", { ascending: false }),
-    asosiy: (r) => `🔥 ${r.joriy_seriya}`, izoh: (r) => `eng uzun seriya: ${r.eng_uzun_seriya} kun` },
+    asosiy: (r) => `${r.joriy_seriya}`, izoh: (r) => `eng uzun seriya: ${r.eng_uzun_seriya} kun` },
 };
 let reytingTuri = "ball";
 
@@ -1086,7 +1086,7 @@ async function adminniChiz() {
     ]);
     const jami = {};
     (baholar || []).forEach((b) => { const j = (jami[b.yol] = jami[b.yol] || [0, 0]); j[b.baho === 1 ? 0 : 1]++; });
-    fikrQuti.appendChild(yarat("summary", "", `💬 Fikrlar (${(fikrlar || []).length}) · 👍/👎 baholar`));
+    fikrQuti.appendChild(yarat("summary", "", `Fikrlar (${(fikrlar || []).length}) va baholar`));
     const bq = Object.entries(jami).sort((a, b) => b[1][0] + b[1][1] - a[1][0] - a[1][1]).slice(0, 15);
     if (bq.length) fikrQuti.appendChild(yarat("p", "kichik-matn", bq.map(([y, [h, y2]]) => `${y}: 👍${h} 👎${y2}`).join(" · ")));
     (fikrlar || []).forEach((f) => {

@@ -355,7 +355,7 @@ function avatarTanlash(profil, saqlandi) {
     return true;
   };
 
-  const TABLAR = [["telefon", "📷 Telefondan"], ["mualliflar", "✒ Mualliflar"], ["asar", "📚 Asar qahramonlari"], ["futbol", "⚽ Futbolchilar"], ["kino", "🎬 Kino qahramonlari"], ["tarix", "⚔ Tarixiy qahramonlar"], ["jadidlar", "📜 Jadidlar"], ["super", "🦸 Superqahramonlar"]];
+  const TABLAR = [["telefon", "Telefondan"], ["mualliflar", "Mualliflar"], ["asar", "Asar qahramonlari"], ["futbol", "Futbolchilar"], ["kino", "Kino qahramonlari"], ["tarix", "Tarixiy qahramonlar"], ["jadidlar", "Jadidlar"], ["super", "Superqahramonlar"]];
   let joriy = "asar";
   const katak = (kalit, nom, izoh, el) => {
     const b = yarat("button", "avatar-katak" + (profil.rasm === "q:" + kalit ? " tanlangan" : "")); b.type = "button";
@@ -373,8 +373,8 @@ function avatarTanlash(profil, saqlandi) {
       const t = yarat("div", "avatar-telefon");
       const kamera = yarat("input"); kamera.type = "file"; kamera.accept = "image/*"; kamera.setAttribute("capture", "user"); kamera.className = "yashirin";
       const gal = yarat("input"); gal.type = "file"; gal.accept = "image/*"; gal.className = "yashirin";
-      const b1 = yarat("button", "asosiy", "🖼 Galereyadan tanlash"); b1.type = "button"; b1.addEventListener("click", () => gal.click());
-      const b2 = yarat("button", "ikkilamchi", "🤳 Suratga olish"); b2.type = "button"; b2.addEventListener("click", () => kamera.click());
+      const b1 = yarat("button", "asosiy", "Galereyadan tanlash"); b1.type = "button"; b1.addEventListener("click", () => gal.click());
+      const b2 = yarat("button", "ikkilamchi", "Suratga olish"); b2.type = "button"; b2.addEventListener("click", () => kamera.click());
       [kamera, gal].forEach((i) => i.addEventListener("change", async () => {
         const f = i.files[0]; i.value = ""; if (!f) return;
         oyna.classList.add("yashirin");

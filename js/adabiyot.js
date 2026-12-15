@@ -408,8 +408,7 @@ function adabiyotSavoli() {
   const sv = adab.savollar[adab.i];
   s.innerHTML = "";
   const yuqori = yarat("div", "vik-yuqori");
-  const belgi = adab.belgi || (ADABIYOT_MAVZULARI[adab.k] || {}).belgi || "❓";
-  yuqori.append(yarat("span", "", `${belgi} Savol ${adab.i + 1} / ${adab.savollar.length}`), yarat("span", "", `${adab.ball} ball`));
+  yuqori.append(yarat("span", "", `Savol ${adab.i + 1} / ${adab.savollar.length}`), yarat("span", "", `${adab.ball} ball`));
   const chiziq = yarat("div", "vik-vaqt"); const tolgan = yarat("span"); chiziq.appendChild(tolgan);
   const k = yarat("article", "iqtibos-karta adabiyot-savol");
   k.appendChild(yarat("p", "", sv.savol));
@@ -460,7 +459,7 @@ function adabiyotYakuni() {
   if (rekord) xotiragaYoz(kalit, adab.togri);
   const n = adab.savollar.length, foiz = adab.togri / n;
   const quti = yarat("div", "vik-quti markaz");
-  quti.append(yarat("p", "katta-belgi", foiz === 1 ? "🏆" : foiz >= 0.7 ? "🎉" : foiz >= 0.4 ? "👍" : "📖"),
+  quti.append(kattaBelgi(foiz === 1 ? "🏆" : foiz >= 0.7 ? "🎉" : foiz >= 0.4 ? "👍" : "📖"),
     yarat("p", "katta-son", `${adab.togri} / ${n}`), yarat("p", "", "to'g'ri javob"),
     yarat("p", "", foiz === 1 ? "A'lo! Asarni juda yaxshi bilasiz." : foiz >= 0.7 ? "Yaxshi natija!" : foiz >= 0.4 ? "Yomon emas — yana bir bor urinib ko'ring." : "Asarni qayta o'qib chiqishni tavsiya qilamiz."),
     yarat("p", "eng-yaxshi", rekord && avvalgi !== null ? "Yangi rekord! ★" : avvalgi !== null ? `Eng yaxshi natijangiz: ${avvalgi} / ${n}` : `${adab.ball} ball`));

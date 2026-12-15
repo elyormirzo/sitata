@@ -381,7 +381,7 @@ function ulashMatni() {
   const hisob = holat.yutdi
     ? (xatolarSoni() === 0 ? t("xatosiz topdim! 🎯") : t("topdim — {x} ta xato bilan", { x: xatolarSoni() }))
     : t("bugun topa olmadim 😔");
-  const seriya = oyinSeriyasi > 1 ? "\n" + t("🔥 {n} kun ketma-ket", { n: oyinSeriyasi }) : "";
+  const seriya = oyinSeriyasi > 1 ? "\n" + t("{n} kun ketma-ket", { n: oyinSeriyasi }) : "";
   return `${t("Kim aytgan?")} #${oyinRaqami()} 📚\n${qatorlar.join("\n")}\n${hisob}${seriya}\n\n${t("Siz topa olasizmi? 👉 sitata.uz")}`;
 }
 

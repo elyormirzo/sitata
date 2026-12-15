@@ -70,7 +70,7 @@ const MANBA_NOMLARI = { togri: "To'g'ridan-to'g'ri", telegram: "Telegram", googl
 
 function statistikaPaneli(m) {
   const q = yarat("section", "stat-panel");
-  q.appendChild(yarat("h3", "bolim-sarlavha", "📊 Statistika"));
+  q.appendChild(yarat("h3", "bolim-sarlavha", "Statistika"));
   const davrlar = yarat("div", "filtrlar markaz-flex");
   const ichi = yarat("div", "");
   q.append(davrlar, ichi);
