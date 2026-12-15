@@ -16,24 +16,21 @@ const DARAJALAR = [
 ];
 const darajaIndeksi = (ball) => { let i = 0; DARAJALAR.forEach((d, j) => { if (ball >= d.min) i = j; }); return i; };
 
-// Daraja belgisi — saytning plitka uslubida (js/belgilar.js): daraja rangidagi yumaloq kvadrat, ichida oq belgi
-// (oddiy darajalar — ochiq kitob, yuqori uchtasi — toj). Qulflangan daraja — kulrang.
-const DARAJA_RANGLARI = ["#A3A3AB|#76767F", "#E0915A|#A4561F", "#C9CED6|#858B95", "#FFC83D|#DC9200", "#5ED6C0|#1C977F", "#4CD67A|#1B9446",
-  "#6CB8FF|#2C78DA", "#B58AF0|#7342D0", "#FF7A6B|#CF3527", "#48484A|#1C1C1E"].map((x) => x.split("|"));
-let nishonId = 0;
+// Daraja belgisi — Apple uslubida tekis halqa, markazida daraja raqami (1–10). Gradient, soya va bezak yo'q.
+// Halqa daraja rangida; qulflangan daraja — kulrang iz.
+const DARAJA_RANGLARI = ["#8E8E93", "#B0652E", "#8A9099", "#C99A06", "#1C977F", "#1B9446", "#2C78DA", "#7342D0", "#CF3527", "#B8860B"];
 function nishonSVG(i, olcham, qulf) {
-  const d = DARAJALAR[i], [a, b] = DARAJA_RANGLARI[i] || DARAJA_RANGLARI[0], id = "dn" + (++nishonId);
-  const belgiYoli = B[d.shakl === "toj" ? "toj" : "ochiqKitob"];
-  const rang = i === DARAJALAR.length - 1 ? "#FFD25E" : "#fff";
+  const d = DARAJALAR[i], rang = qulf ? "var(--chegara)" : DARAJA_RANGLARI[i] || DARAJA_RANGLARI[0];
+  const qalin = olcham >= 90 ? 6 : olcham >= 50 ? 7 : 9;
   return `<svg viewBox="0 0 100 100" width="${olcham}" height="${olcham}" role="img" aria-label="${d.nom}"${qulf ? ' class="qulf"' : ""}>
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
-    <linearGradient id="${id}y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-    <rect x="4" y="4" width="92" height="92" rx="26" fill="url(#${id})"/><rect x="4" y="4" width="92" height="92" rx="26" fill="url(#${id}y)"/>
-    <g transform="translate(24 24) scale(2.17)" fill="none" stroke="${rang}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${belgiYoli}</g></svg>`;
+    ${qulf ? "" : `<circle cx="50" cy="50" r="${46 - qalin / 2}" fill="${rang}" fill-opacity=".1"/>`}
+    <circle cx="50" cy="50" r="${46 - qalin / 2}" fill="none" stroke="${rang}" stroke-width="${qalin}"/>
+    <text x="50" y="50" dy=".35em" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif" font-weight="700" font-size="${olcham >= 50 ? 40 : 46}" letter-spacing="-1"
+      fill="${qulf ? "var(--kulrang)" : rang}">${i + 1}</text></svg>`;
 }
 // Ro'yxatlar uchun ixcham yorliq: rangli nuqta + daraja nomi
 function darajaChip(i) {
-  const s = yarat("span", "daraja-chip"); s.style.setProperty("--dr", (DARAJA_RANGLARI[i] || DARAJA_RANGLARI[0])[1]);
+  const s = yarat("span", "daraja-chip"); s.style.setProperty("--dr", DARAJA_RANGLARI[i] || DARAJA_RANGLARI[0]);
   s.textContent = t(DARAJALAR[i].nom); return s;
 }
 

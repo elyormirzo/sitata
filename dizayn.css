@@ -543,3 +543,7 @@ body.panel-mobil.panel-ochiq .yon-panel:not(.pastda) .yon-panel-tugma.yuqoriga {
 .nishon-halqa em { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 15px var(--sans); font-style: normal; letter-spacing: -.02em; color: var(--kulrang); font-variant-numeric: tabular-nums; }
 .nishon-k.olingan .nishon-halqa em { color: var(--teri); }
 .nishon-k.olingan .nishon-halqa .iz { stroke: color-mix(in srgb, var(--teri) 18%, transparent); }
+
+/* ===== Daraja belgilari — tekis halqa + raqam ===== */
+.nishon-svg svg, .nishon-svg svg.qulf { filter: none !important; opacity: 1 !important; }
+.nishon-karusel .nishon-tugma:not(.tanlangan) .nishon-svg svg.qulf { opacity: .7 !important; }
