@@ -212,9 +212,9 @@ async function guruhniChiz(param) {
   document.title = g.nom + " — sitata.uz";
 
   const bosh = yarat("div", "guruh-bosh");
-  const t = yarat("div", "");
-  t.append(yarat("h2", "", g.nom), yarat("span", "kichik-matn", `${GURUH_TURLARI[g.tur]} · ${g.azolar} a'zo`));
-  bosh.appendChild(t);
+  const bm = yarat("div", "guruh-bosh-matn");
+  bm.append(yarat("h2", "", g.nom), yarat("span", "kichik-matn", [GURUH_TURLARI[g.tur], `${g.azolar} a'zo`].filter(Boolean).join(" · ")));
+  bosh.append(guruhBelgisi(g.nom), bm);
   s.appendChild(bosh);
 
   // Profil faqat shu brauzerda (Google'ga bog'lanmagan) bo'lsa — eslatma
@@ -241,10 +241,12 @@ async function guruhniChiz(param) {
     const matn = `«${g.nom}» guruhiga qo'shiling — sitata.uz'da birga kitob o'qiymiz! Kod: ${g.kod}`;
     try { if (navigator.share) { await navigator.share({ title: g.nom, text: matn, url }); return; } } catch (e) { return; }
     const ok = await nusxaOl(matn + "\n" + url);
-    ulash.textContent = ok ? "Nusxalandi ✓" : "Nusxa olinmadi";
+    ulash.textContent = ok ? t("Nusxalandi") : t("Nusxa olinmadi");
     setTimeout(() => (ulash.textContent = "Taklif qilish"), 1600);
   });
-  taklif.append(yarat("span", "kichik-matn", "Guruh kodi:"), kodEl, ulash);
+  const kodQism = yarat("div", "guruh-kod-qism");
+  kodQism.append(yarat("span", "kichik-matn", "Guruh kodi"), kodEl);
+  taklif.append(kodQism, ulash);
   s.appendChild(taklif);
 
   // Tablar
@@ -281,7 +283,7 @@ const DAVRLAR = { hafta: "Shu hafta", oy: "Shu oy", hammasi: "Hammasi" };
 
 async function guruhReytingi(m, g, tana) {
   const filtr = (obyekt, kalit, chiz) => {
-    const q = yarat("div", "filtrlar markaz-flex");
+    const q = yarat("div", "filtrlar lenta-filtrlar guruh-filtr");
     Object.entries(obyekt).forEach(([k, v]) => {
       const b = yarat("button", "filtr" + (guruhHolati[kalit] === k ? " faol" : ""), Array.isArray(v) ? v[0] : v); b.type = "button";
       b.addEventListener("click", () => { guruhHolati[kalit] = k; chiz(); });
@@ -292,7 +294,7 @@ async function guruhReytingi(m, g, tana) {
   const chiz = async () => {
     tana.innerHTML = "";
     tana.append(filtr(DAVRLAR, "davr", chiz), filtr(OLCHOVLAR, "olchov", chiz));
-    const royxat = yarat("ol", "reyting-royxat");
+    const royxat = yarat("ol", "reyting-royxat guruh-reyting");
     const holat = yarat("p", "bosh-holat", "Yuklanmoqda…");
     tana.append(holat, royxat);
     const { davr, olchov } = guruhHolati;
@@ -304,23 +306,27 @@ async function guruhReytingi(m, g, tana) {
     data.sort((a, b) => b[olchov] - a[olchov] || b.sahifalar - a.sahifalar || a.ism.localeCompare(b.ism)).forEach((r, i) => {
       const li = yarat("li", "reyting-qator" + (r.profil_id === mening.id ? " meniki" : ""));
       const bor = r[olchov] > 0;
-      li.appendChild(orinEl(i, bor));
+      li.appendChild(orinEl(i, false));
       li.appendChild(avatarEl(r, 38, "jadval"));
       const nom = yarat("div", "reyting-nom");
       nom.append(havola(profilIchkiHavola(r), "", r.ism + (r.profil_id === mening.id ? " (siz)" : "")),
         yarat("small", "", [r.taxallus ? "@" + r.taxallus : "", olchov !== "sahifalar" ? `${r.sahifalar} sahifa` : `${r.kitoblar} kitob`].filter(Boolean).join(" · ")));
-      li.append(nom, yarat("b", "reyting-ball", `${r[olchov]} ${birlik}`));
+      const ball = yarat("b", "reyting-ball", String(r[olchov])); ball.append(" ", yarat("small", "", birlik));
+      li.append(nom, ball);
       royxat.appendChild(li);
     });
-    tana.appendChild(yarat("p", "kichik-matn markaz", "Sahifalar javondagi «O'qiyapman» kitoblarida belgilaganingizda hisoblanadi."));
+    tana.appendChild(yarat("p", "kichik-matn guruh-izoh", "Sahifalar javondagi «O'qiyapman» kitoblarida belgilaganingizda hisoblanadi."));
   };
   chiz();
 }
 
 async function guruhTopshiriqlari(m, g, tana, egasi) {
   if (egasi) {
-    const forma = yarat("details", "kitob-qoshish");
-    forma.appendChild(yarat("summary", "", "+ Topshiriq berish"));
+    const forma = yarat("details", "kitob-qoshish guruh-qoshish");
+    const sum = yarat("summary", "guruh-qator");
+    const sumIk = yarat("span", "guruh-qator-ik"); sumIk.innerHTML = ikonka("plyus", 20);
+    sum.append(sumIk, yarat("b", "guruh-qator-matn", t("Topshiriq berish")));
+    forma.appendChild(sum);
     const ichi = yarat("div", "karta-sozlama");
     const kitob = yarat("input", "matn-maydon bir-qator"); kitob.placeholder = "Kitob nomi"; kitob.maxLength = 120;
     const royxatId = "guruhKitoblar"; kitob.setAttribute("list", royxatId);
@@ -391,7 +397,7 @@ async function topshiriqJarayoni(m, t, quti) {
   const tugatgan = data.filter((r) => r.holat === "oqidim").length;
   const boshlagan = data.filter((r) => r.holat === "oqiyapman").length;
   const men = data.find((r) => r.profil_id === mening.id);
-  const xulosa = yarat("p", "kichik-matn", `✓ ${tugatgan} tugatdi · 📖 ${boshlagan} o'qiyapti · ${data.length - tugatgan - boshlagan} boshlamagan`);
+  const xulosa = yarat("p", "kichik-matn topshiriq-xulosa", `${tugatgan} tugatdi · ${boshlagan} o'qiyapti · ${data.length - tugatgan - boshlagan} boshlamagan`);
   quti.appendChild(xulosa);
   if (!men || !men.holat) {
     const b = yarat("button", "kichik", "Javonimga qo'shish"); b.type = "button";
@@ -410,7 +416,7 @@ async function topshiriqJarayoni(m, t, quti) {
     const q = yarat("div", "odam-qator");
     q.appendChild(avatarEl(r, 30, "kichik"));
     const n = yarat("div", "odam-nom"); n.appendChild(havola(profilIchkiHavola(r), "", r.ism));
-    const holat = r.holat === "oqidim" ? "✓ tugatdi" : r.holat === "oqiyapman" ? (r.sahifalar && r.sahifa != null ? `${r.sahifa}/${r.sahifalar} · ${r.foiz}%` : `${r.foiz || 0}%`) : r.holat === "oqimoqchi" ? "rejada" : "—";
+    const holat = r.holat === "oqidim" ? "tugatdi" : r.holat === "oqiyapman" ? (r.sahifalar && r.sahifa != null ? `${r.sahifa}/${r.sahifalar} · ${r.foiz}%` : `${r.foiz || 0}%`) : r.holat === "oqimoqchi" ? "rejada" : "—";
     q.append(n, yarat("span", "topshiriq-holat" + (r.holat === "oqidim" ? " tugadi" : ""), holat));
     det.appendChild(q);
   });
@@ -418,7 +424,7 @@ async function topshiriqJarayoni(m, t, quti) {
 }
 
 async function guruhAzolari(m, g, tana, egasi) {
-  const royxat = yarat("div", "royxat");
+  const royxat = yarat("div", "royxat guruh-azolar");
   royxat.appendChild(yarat("p", "bosh-holat", "Yuklanmoqda…"));
   tana.appendChild(royxat);
   const { data, error } = await m.from("guruh_azolari").select("profil_id,qoshilgan").eq("guruh_id", g.id).order("qoshilgan");
@@ -431,7 +437,7 @@ async function guruhAzolari(m, g, tana, egasi) {
     q.appendChild(profilHavola(p));
     if (a.profil_id === g.egasi) q.appendChild(yarat("span", "kichik-matn", "egasi"));
     else if (egasi) {
-      const ch = yarat("button", "amal", "Chiqarish"); ch.type = "button";
+      const ch = yarat("button", "amal kichik-amal", "Chiqarish"); ch.type = "button";
       ch.addEventListener("click", async () => {
         if (!confirm(`${p.ism}ni guruhdan chiqarasizmi?`)) return;
         await m.from("guruh_azolari").delete().eq("guruh_id", g.id).eq("profil_id", a.profil_id); q.remove();

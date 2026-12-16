@@ -141,7 +141,7 @@ async function guruhMashqi(m, g, tana, egasi) {
       och.addEventListener("click", () => oquvchiniOch(m, { id: "g" + mt.id, kitob: mt.nom, fayl_yoli: mt.fayl_yoli, fayl_nomi: mt.fayl_nomi }, { bucket: "guruh-fayllar" }));
       q.appendChild(och);
       if (egasi) {
-        const o = yarat("button", "matn-tugma xavfli", "✕"); o.type = "button"; o.setAttribute("aria-label", "Materialni o'chirish");
+        const o = typeof yopishTugmasi === "function" ? yopishTugmasi(t("Materialni o'chirish")) : yarat("button", "matn-tugma xavfli", "×"); o.type = "button"; o.setAttribute("aria-label", t("Materialni o'chirish"));
         o.addEventListener("click", async () => {
           if (!confirm(`«${mt.nom}» materialini o'chirasizmi?`)) return;
           await m.from("guruh_materiallari").delete().eq("id", mt.id);
@@ -176,7 +176,7 @@ async function guruhMashqi(m, g, tana, egasi) {
       b.addEventListener("click", fn); rejimlar.appendChild(b);
     };
     const xatolar = S.filter((s) => { const n = N.get(s.id); return n && n.quti < 2 && n.xato > 0; });
-    rejim("🃏", "Kartochkalar", "Savol → o'ylang → javobni ko'ring", () => kartochkalar(m, g, S, N, tana, egasi));
+    rejim("karta", "Kartochkalar", "Savol → o'ylang → javobni ko'ring", () => kartochkalar(m, g, S, N, tana, egasi));
     rejim("royxat", "Test", "20 ta aralash savol, variantlar bilan", () => mashqTesti(m, g, S, N, tana, egasi, 20), testUchunSavollar(S).length >= 4);
     rejim("orqaga", "Xatolarim", xatolar.length ? `${xatolar.length} ta bilmagan savolingiz` : "Hozircha xato yo'q", () => kartochkalar(m, g, xatolar, N, tana, egasi), xatolar.length > 0);
     rejim("soat", "Sinov imtihoni", "50 ta savol, har biriga 45 soniya", () => mashqTesti(m, g, S, N, tana, egasi, 50, 45), testUchunSavollar(S).length >= 10);
@@ -221,7 +221,9 @@ async function guruhMashqi(m, g, tana, egasi) {
 function materialYuklash(m, g, tayyor) {
   const label = yarat("label", "kichik material-yukla");
   const kirit = yarat("input", "yashirin"); kirit.type = "file"; kirit.accept = MATERIAL_TURLARI.map((k) => "." + k).join(",");
-  label.append("+ Material yuklash (PDF, Word, TXT, EPUB)", kirit);
+  const lIk = yarat("span", "guruh-qator-ik"); lIk.innerHTML = ikonka("plyus", 20);
+  const lM = yarat("span", "guruh-qator-matn"); lM.append(yarat("b", "", t("Material yuklash")), yarat("small", "", "PDF, Word, TXT, EPUB"));
+  label.append(lIk, lM, kirit);
   const xabar = yarat("p", "kichik-matn");
   kirit.addEventListener("change", async () => {
     const f = kirit.files[0];
@@ -244,7 +246,10 @@ function materialYuklash(m, g, tayyor) {
 // ---------- Savollarni qo'shish (fayl yoki matn) ----------
 function savolQoshish(m, g, borSoni, tayyor) {
   const det = yarat("details", "kitob-qoshish savol-qoshish");
-  det.appendChild(yarat("summary", "", "+ Savollar qo'shish"));
+  const sum = yarat("summary", "guruh-qator");
+  const sIk = yarat("span", "guruh-qator-ik"); sIk.innerHTML = ikonka("plyus", 20);
+  sum.append(sIk, yarat("b", "guruh-qator-matn", t("Savollar qo'shish")));
+  det.appendChild(sum);
   const ichi = yarat("div", "karta-sozlama");
   const faylLabel = yarat("label", "kichik");
   const fayl = yarat("input", "yashirin"); fayl.type = "file"; fayl.accept = ".docx,.pdf,.txt,.xlsx,.xls,.csv";

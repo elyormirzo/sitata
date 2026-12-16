@@ -1320,7 +1320,13 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Bugungi o'yin": "Сегодняшняя игра",
   "Profilingiz": "Ваш профиль",
   "Kutish zerikarli bo'lmasin": "Пока ждёте",
-  "Hozir — do'stingizga xabar boradi, 90 soniya ichida qabul qilsa, birga o'ynaysiz. Keyinroq — siz hozir o'ynaysiz, u saytga kirganda xuddi shu savollarga javob beradi.": "Сейчас — другу придёт сообщение; если он примет вызов за 90 секунд, сыграете вместе. Позже — вы играете сейчас, а он ответит на те же вопросы, когда зайдёт на сайт."
+  "Hozir — do'stingizga xabar boradi, 90 soniya ichida qabul qilsa, birga o'ynaysiz. Keyinroq — siz hozir o'ynaysiz, u saytga kirganda xuddi shu savollarga javob beradi.": "Сейчас — другу придёт сообщение; если он примет вызов за 90 секунд, сыграете вместе. Позже — вы играете сейчас, а он ответит на те же вопросы, когда зайдёт на сайт.",
+  "Nusxalandi": "Скопировано",
+  "Material yuklash": "Загрузить материал",
+  "Savollar qo'shish": "Добавить вопросы",
+  "Guruh kodi": "Код группы",
+  "{0} tugatdi · {1} o'qiyapti · {2} boshlamagan": "{0} закончили · {1} читают · {2} не начали",
+  "tugatdi": "закончил(а)"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2633,5 +2639,11 @@ Object.assign(TARJIMA.en, Object.assign({
   "Bugungi o'yin": "Today's game",
   "Profilingiz": "Your profile",
   "Kutish zerikarli bo'lmasin": "While you wait",
-  "Hozir — do'stingizga xabar boradi, 90 soniya ichida qabul qilsa, birga o'ynaysiz. Keyinroq — siz hozir o'ynaysiz, u saytga kirganda xuddi shu savollarga javob beradi.": "Now — your friend gets a message; if they accept within 90 seconds, you play together. Later — you play now, and they answer the same questions on their next visit."
+  "Hozir — do'stingizga xabar boradi, 90 soniya ichida qabul qilsa, birga o'ynaysiz. Keyinroq — siz hozir o'ynaysiz, u saytga kirganda xuddi shu savollarga javob beradi.": "Now — your friend gets a message; if they accept within 90 seconds, you play together. Later — you play now, and they answer the same questions on their next visit.",
+  "Nusxalandi": "Copied",
+  "Material yuklash": "Upload material",
+  "Savollar qo'shish": "Add questions",
+  "Guruh kodi": "Group code",
+  "{0} tugatdi · {1} o'qiyapti · {2} boshlamagan": "{0} finished · {1} reading · {2} not started",
+  "tugatdi": "finished"
 }, TARJIMA.en));

@@ -332,10 +332,12 @@ async function oqishlarRoyxati() {
   const s = $("birgaSahifa");
   s.innerHTML = "";
   s.appendChild(yarat("h2", "sahifa-sarlavha", "Birga o'qiymiz"));
-  s.appendChild(yarat("p", "kichik-matn markaz", "Kitob tanlang, kitobdoshlaringizni taklif qiling va bir-biringizning qayergacha o'qiganingizni kuzating."));
+  s.appendChild(yarat("p", "sahifa-izoh", "Kitob tanlang, kitobdoshlaringizni taklif qiling va bir-biringizning qayergacha o'qiganingizni kuzating."));
   const m = await profilniTekshir(s);
   if (!m) return;
-  s.appendChild(havola("#birga/yangi", "asosiy", "+ Yangi birga o'qish"));
+  const yangi = havola("#birga/yangi", "asosiy birga-yangi", "");
+  yangi.innerHTML = ikonka("plyus", 18); yangi.appendChild(yarat("span", "", t("Yangi birga o'qish")));
+  s.appendChild(yangi);
 
   const { data: azoliklar, error } = await m.from("oqish_azolari").select("oqish_id,holat,foiz").eq("profil_id", mening.id);
   if (error) { s.appendChild(yarat("p", "bosh-holat", "Yuklab bo'lmadi.")); return; }
@@ -356,7 +358,7 @@ async function oqishlarRoyxati() {
     takliflar.forEach((o) => {
       const k = havola("#birga/" + o.id, "iqtibos-karta oqish-karta");
       k.append(yarat("b", "oqish-kitob", "«" + o.kitob + "»"), yarat("span", "kichik-matn", (o.muallif ? o.muallif + " · " : "") + "taklif qildi: " + (profillar[o.yaratuvchi] || {}).ism),
-        yarat("span", "tugmacha", "Ko'rish va javob berish →"));
+        yarat("span", "tugmacha", "Ko'rish va javob berish"));
       q.appendChild(k);
     });
   }
