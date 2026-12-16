@@ -152,7 +152,7 @@ function iqtibosJoylashFormasi(m, s) {
   asboblar.append(ikTugma("Suratga olish", "kamera", () => kamera.click()), ikTugma("Galereyadan", "rasm", () => galereya.click()), kamera, galereya);
   // Manba qatori (matn ostida): kitob belgisi · manba tanlovi · sahifa
   const manbaQator = yarat("div", "yozish-manba-qator");
-  const kitobIk = yarat("span", "yozish-manba-ik"); kitobIk.innerHTML = ikonka("kitob", 16);
+  const kitobIk = yarat("span", "yozish-manba-ik", "©"); kitobIk.setAttribute("aria-hidden", "true");
   manbaQator.append(kitobIk, manba, manbaRoyxat, sahifa);
   // Kim ko'radi (X'dagi «Hamma javob bera oladi» kabi)
   const korinish = yarat("div", "yozish-korinish");

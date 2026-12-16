@@ -1804,3 +1804,4 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--qora); }
 .iqtibos-joylash input.yozish-manba-matn { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; height: 34px !important; box-shadow: none !important; }
 .iqtibos-joylash input.yozish-manba-matn::-webkit-calendar-picker-indicator { display: none !important; }
 .iqtibos-joylash input.yozish-manba-matn::placeholder { color: var(--kulrang) !important; opacity: .55 !important; font-weight: 400 !important; }
+.yozish-manba-ik { width: 16px; justify-content: center; font: 500 17px/1 var(--sans); color: var(--kulrang); opacity: .8; }
