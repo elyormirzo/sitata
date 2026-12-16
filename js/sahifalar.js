@@ -424,15 +424,22 @@ function lentaYozishQatori() {
 // ---------- Iqtiboslar lentasi (asosiy sahifa) ----------
 const lentaKitobdoshlarmi = (param) => param === "kitobdoshlar" || (!param && !!mening && BAZA_YOQIQ);
 
-// Lenta tepasidagi ixcham qator: bugungi «Kim aytgan?» o'yini
+// Lenta tepasidagi bugungi «Kim aytgan?» kartasi — postlardan ajralib turadi:
+// kulrang fonli ichki karta, serif iqtibos parchasi, qora «O'ynash» tugmasi
 function kunlikOyinQatori() {
-  const a = havola("#kim-aytgan", "kunlik-qator");
-  const matn = holat.tugadi
+  const a = havola("#kim-aytgan", "kunlik-qator kunlik-karta");
+  const holatMatn = holat.tugadi
     ? (holat.yutdi ? `Bugun topdingiz ✓ · ${xatolarSoni()} xato` : "Bugun topilmadi — ertaga yangisi")
     : (holat.urinishlar.length ? "O'yin tugamagan — davom eting" : "Bugungi iqtibos muallifini toping");
-  const t = yarat("div", "");
-  t.append(yarat("b", "", "Kim aytgan?"), yarat("span", "", matn));
-  a.append(yarat("span", "kunlik-belgi", "“"), t, yarat("span", "kunlik-tugma", holat.tugadi ? "Natija" : "O'ynash →"));
+  const tepa = yarat("div", "kunlik-tepa");
+  tepa.append(yarat("b", "", "Kim aytgan?"), yarat("span", "kunlik-raqam", typeof oyinRaqami === "function" ? "#" + oyinRaqami() : ""));
+  a.appendChild(tepa);
+  let parcha = "";
+  try { parcha = typeof iqtibosMatni === "function" ? iqtibosMatni(bugungi) : ""; } catch (e) { parcha = ""; }
+  if (parcha) { const q = yarat("p", "kunlik-iqtibos"); q.textContent = "“" + parcha + "”"; q.translate = false; a.appendChild(q); }
+  const past = yarat("div", "kunlik-past");
+  past.append(yarat("span", "kunlik-holat", holatMatn), yarat("span", "kunlik-tugma", holat.tugadi ? "Natija" : "O'ynash"));
+  a.appendChild(past);
   return a;
 }
 
