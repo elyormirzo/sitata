@@ -30,7 +30,7 @@ fs.writeFileSync(path.join(papka, "tirnoq.svg"), `<svg xmlns="http://www.w3.org/
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage();
-  for (const [fayl, s, olcham] of [["favicon-64.png", faviconPng, 64], ["favicon-32.png", faviconPng, 32], ["ikonka-192.png", yumaloq, 192], ["ikonka-512.png", yumaloq, 512],
+  for (const [fayl, s, olcham] of [["favicon-64.png", faviconPng, 64], ["favicon-32.png", faviconPng, 32], ["favicon-16.png", faviconPng, 16], ["favicon-48.png", faviconPng, 48], ["ikonka-192.png", yumaloq, 192], ["ikonka-512.png", yumaloq, 512],
     ["apple-touch-icon.png", toliq, 180], ["ikonka-maskable-512.png", maskali, 512]]) {
     await p.setViewportSize({ width: olcham, height: olcham });
     await p.setContent(`<html><body style="margin:0;background:transparent">${s.replace("<svg ", `<svg width="${olcham}" height="${olcham}" `)}</body></html>`);

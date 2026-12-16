@@ -145,8 +145,8 @@ function qolip({ til, slug, sarlavha, tavsif, rasm, ichi, jsonld }) {
 <meta property="og:type" content="${slug ? "profile" : "website"}"><meta property="og:site_name" content="sitata.uz">
 <meta property="og:title" content="${esc(sarlavha)}"><meta property="og:description" content="${esc(tavsif)}">
 <meta property="og:url" content="${MANZIL}${sahifaManzili(til, slug)}">${rasm ? `<meta property="og:image" content="${MANZIL}/${esc(rasm)}">` : ""}
-<meta name="theme-color" content="#F5F5F7"><link rel="icon" type="image/svg+xml" href="/ikonkalar/favicon.svg"><link rel="apple-touch-icon" href="/ikonkalar/apple-touch-icon.png">
-<link rel="icon" type="image/png" href="/ikonkalar/favicon-32.png" sizes="32x32">
+<meta name="theme-color" content="#F5F5F7"><link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/svg+xml" href="/ikonkalar/favicon.svg?v=2"><link rel="apple-touch-icon" href="/ikonkalar/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/ikonkalar/favicon-32.png?v=2" sizes="32x32">
 ${SHRIFT}
 <style>${USLUB}</style>
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>
