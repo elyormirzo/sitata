@@ -1330,7 +1330,9 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Ochish": "Открыть",
   "Kitob qo'shish": "Добавить книгу",
   "Ko'rish va javob berish": "Посмотреть и ответить",
-  "· {0} ball": "· {0} очк."
+  "· {0} ball": "· {0} очк.",
+  "Iqtibos manbasi": "Источник цитаты",
+  "Bo'sh qolsa — o'z nomingiz bilan joylanadi": "Если пусто — публикуется от вашего имени"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2653,5 +2655,7 @@ Object.assign(TARJIMA.en, Object.assign({
   "Ochish": "Open",
   "Kitob qo'shish": "Add a book",
   "Ko'rish va javob berish": "View and reply",
-  "· {0} ball": "· {0} pts"
+  "· {0} ball": "· {0} pts",
+  "Iqtibos manbasi": "Quote source",
+  "Bo'sh qolsa — o'z nomingiz bilan joylanadi": "Leave empty to post under your own name"
 }, TARJIMA.en));

@@ -85,10 +85,11 @@ function iqtibosJoylashFormasi(m, s) {
   const ichi = yarat("div", "yozish-ichi");
 
   // Manba: bitta ochiluvchi tanlov — javondagi kitoblar, «boshqa kitob», ko'cha, o'zim, manbasiz
-  let tur = "boshqa", kitoblar = [];
-  const manba = yarat("select", "yozish-manba"); manba.setAttribute("aria-label", t("Manba"));
-  const kitob = yarat("input", "yozish-qosh yashirin"); kitob.maxLength = 120;
-  const muallif = yarat("input", "yozish-qosh yashirin"); muallif.placeholder = t("Muallifi (ixtiyoriy)"); muallif.maxLength = 60;
+  // Manba — alohida matn maydoni (javondagi kitoblar taklif qilinadi). Bo'sh qolsa — o'zingizning nomingiz bilan («© Ism»).
+  let tur = "ozim", kitoblar = [];
+  const manba = yarat("input", "yozish-manba-matn"); manba.type = "text"; manba.maxLength = 160; manba.autocomplete = "off";
+  manba.placeholder = t("Iqtibos manbasi"); manba.title = t("Bo'sh qolsa — o'z nomingiz bilan joylanadi"); manba.setAttribute("aria-label", t("Manba"));
+  const manbaRoyxat = yarat("datalist"); manbaRoyxat.id = "yozishManba" + Math.random().toString(36).slice(2, 7); manba.setAttribute("list", manbaRoyxat.id);
   const sahifa = yarat("input", "yozish-sahifa yashirin"); sahifa.type = "number"; sahifa.min = 0; sahifa.max = 20000; sahifa.inputMode = "numeric"; sahifa.placeholder = t("sah.");
   sahifa.setAttribute("aria-label", t("Sahifa (ixtiyoriy)"));
   const matn = yarat("textarea", "yozish-matn"); matn.rows = 2; matn.maxLength = 600;
@@ -99,16 +100,26 @@ function iqtibosJoylashFormasi(m, s) {
   const rasmQuti = yarat("div", "iqtibos-rasm-quti");
   const kamera = yarat("input"); kamera.type = "file"; kamera.accept = "image/*"; kamera.setAttribute("capture", "environment"); kamera.className = "yashirin";
   const galereya = yarat("input"); galereya.type = "file"; galereya.accept = "image/*"; galereya.className = "yashirin";
-  const tanlanganKitob = () => kitoblar.find((x) => "k" + x.id === manba.value);
+  const kitobYozuvi = (k) => "«" + k.kitob + "»" + (k.muallif ? " — " + k.muallif : "");
+  const tanlanganKitob = () => { const v = manba.value.trim(); return kitoblar.find((x) => kitobYozuvi(x) === v || x.kitob === v); };
+  // «Kitob — Muallif» yoki «"Kitob", Muallif» → kitob; bitta nom → muallif/manba sifatida
+  const manbaniAjrat = () => {
+    const v = manba.value.trim().replace(/\s+/g, " ");
+    if (!v) return { tur: "ozim", nom: "", mu: "" };
+    const k = tanlanganKitob();
+    if (k) return { tur: "kitob", k, nom: k.kitob, mu: k.muallif || "" };
+    const b = v.split(/\s+[—–-]\s+|,\s+/);
+    const toza = (x) => (x || "").replace(/^[«"“'„]+|[»"”']+$/g, "").trim();
+    if (b.length >= 2) return { tur: "kitob", nom: toza(b[0]).slice(0, 120), mu: toza(b.slice(1).join(", ")).slice(0, 60) };
+    if (/^[«"“„]/.test(v)) return { tur: "kitob", nom: toza(v).slice(0, 120), mu: "" };
+    return { tur: "boshqa", nom: "", mu: toza(v).slice(0, 60) };
+  };
   const qiymatlar = () => {
-    const k = tur === "kitob" ? tanlanganKitob() : null;
-    if (tur === "kitob") return { k, nom: k ? k.kitob : kitob.value.trim(), mu: k ? k.muallif : muallif.value.trim(), sah: sahifa.value };
-    if (tur === "ozim") return { nom: "", mu: "", sah: "" };
-    return { nom: kitob.value.trim(), mu: tur === "boshqa" ? muallif.value.trim() : "", sah: "" };
+    const a = manbaniAjrat();
+    return { k: a.k || null, nom: a.nom, mu: a.mu, sah: a.tur === "kitob" ? sahifa.value : "" };
   };
   function matnYozuvi() {
-    matn.placeholder = t(rasmBlob ? "Izoh (ixtiyoriy)"
-      : { kitob: "Kitobdagi sizga yoqqan jumla…", kocha: "Devor, peshtaxta yoki e'londagi yozuv…", ozim: "O'z fikringiz, hikmatli so'zingiz…", boshqa: "Iqtibos matni…" }[tur]);
+    matn.placeholder = t(rasmBlob ? "Izoh (ixtiyoriy)" : "Qaysi jumla yoqdi?");
   }
   const sarlavhaOl = () => manbaMatni({ manba_turi: tur, kitob: qiymatlar().nom, muallif: qiymatlar().mu, sahifa: qiymatlar().sah || null }, mening.ism, true);
   const tahrirla = async (f) => {
@@ -142,7 +153,7 @@ function iqtibosJoylashFormasi(m, s) {
   // Manba qatori (matn ostida): kitob belgisi · manba tanlovi · sahifa
   const manbaQator = yarat("div", "yozish-manba-qator");
   const kitobIk = yarat("span", "yozish-manba-ik"); kitobIk.innerHTML = ikonka("kitob", 16);
-  manbaQator.append(kitobIk, manba, sahifa);
+  manbaQator.append(kitobIk, manba, manbaRoyxat, sahifa);
   // Kim ko'radi (X'dagi «Hamma javob bera oladi» kabi)
   const korinish = yarat("div", "yozish-korinish");
   const odamIk = yarat("span", ""); odamIk.innerHTML = ikonka("odamlar", 15);
@@ -156,37 +167,21 @@ function iqtibosJoylashFormasi(m, s) {
   pastki.append(asboblar, yarat("span", "yozish-bosh-joy"), hisob, tugma);
 
   const manbaniQur = () => {
-    manba.innerHTML = "";
-    const opt = (q, nom, g) => { const o = yarat("option", "", nom); o.value = q; (g || manba).appendChild(o); return o; };
-    const guruh = (nom, holat) => {
-      const g = yarat("optgroup"); g.label = t(nom);
-      kitoblar.filter((k) => k.holat === holat).forEach((k) => opt("k" + k.id, "«" + k.kitob + "»" + (k.muallif ? " — " + k.muallif : ""), g));
-      if (g.children.length) manba.appendChild(g);
-    };
-    guruh("O'qiyapman", "oqiyapman"); guruh("O'qiganlarim", "oqidim"); guruh("O'qimoqchiman", "oqimoqchi");
-    const boshqalar = yarat("optgroup"); boshqalar.label = t("Boshqa manba");
-    opt("kitob-yangi", t("Boshqa kitob…"), boshqalar); opt("kocha", t("Ko'chada ko'rdim"), boshqalar);
-    opt("ozim", t("O'zim yozdim"), boshqalar); opt("boshqa", t("Manbasiz"), boshqalar);
-    manba.appendChild(boshqalar);
-    const oqiyotgan = kitoblar.find((k) => k.holat === "oqiyapman");
-    manba.value = oqiyotgan ? "k" + oqiyotgan.id : "boshqa";
+    manbaRoyxat.innerHTML = "";
+    kitoblar.forEach((k) => { const o = yarat("option"); o.value = kitobYozuvi(k); manbaRoyxat.appendChild(o); });
     manbagaQarab();
   };
   const manbagaQarab = () => {
-    const v = manba.value;
-    tur = v.startsWith("k") && v !== "kocha" ? "kitob" : v;
-    const k = tanlanganKitob();
-    const yangiKitob = v === "kitob-yangi";
-    kitob.classList.toggle("yashirin", !(yangiKitob || tur === "kocha"));
-    muallif.classList.toggle("yashirin", !yangiKitob);
-    kitob.placeholder = t(tur === "kocha" ? "Qayerda ko'rdingiz? (ixtiyoriy)" : "Kitob nomi");
+    const a = manbaniAjrat();
+    tur = a.tur;
+    const k = a.k;
     sahifa.classList.toggle("yashirin", tur !== "kitob");
     if (k && k.sahifa != null && !sahifa.dataset.qolda) sahifa.value = k.sahifa;
     if (!k && !sahifa.dataset.qolda) sahifa.value = "";
-    manba.classList.toggle("tanlangan", v !== "boshqa");
+    manba.classList.toggle("tanlangan", tur !== "ozim");
     matnYozuvi();
   };
-  manba.addEventListener("change", manbagaQarab);
+  manba.addEventListener("input", manbagaQarab); manba.addEventListener("change", manbagaQarab);
   sahifa.addEventListener("input", () => { sahifa.dataset.qolda = "1"; });
   matn.addEventListener("input", () => { avtoBoy(); tayyormi(); const n = matn.value.length; hisob.textContent = n > 500 ? `${n} / 600` : ""; });
   matn.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !tugma.disabled) { e.preventDefault(); tugma.click(); } });
@@ -231,7 +226,7 @@ function iqtibosJoylashFormasi(m, s) {
   manbaniQur(); matnYozuvi(); tayyormi();
   // Oyna doim ochiq (X kabi): yopilmaydi, sarlavha qatori yashirin, avatar matn yonida
   const ustun = yarat("div", "yozish-ustun");
-  ustun.append(matn, rasmQuti, kitob, muallif, manbaQator, korinish, xabar);
+  ustun.append(matn, rasmQuti, manbaQator, korinish, xabar);
   if (typeof avatarEl === "function") ichi.appendChild(avatarEl(mening, 40, "kichik yozish-avatar"));
   ichi.append(ustun, pastki);
   quti.appendChild(ichi);

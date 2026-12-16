@@ -1794,3 +1794,13 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--qora); }
 .iqtibos-joylash.doim-ochiq .yozish-joylash { height: 36px; padding: 0 20px; }
 .iqtibos-joylash.doim-ochiq .yozish-joylash:disabled { opacity: .35; }
 .iqtibos-joylash.doim-ochiq[open] { padding-bottom: 0 !important; }
+/* Manba — alohida matn maydoni */
+.yozish-manba-qator { padding-top: 10px; border-top: .5px solid var(--chegara); }
+.yozish-manba-matn { flex: 1; min-width: 0; height: 34px; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important;
+  font: 500 14.5px var(--sans) !important; color: var(--qora); outline: none; }
+.yozish-manba-matn::placeholder { color: var(--kulrang); font-weight: 400; }
+.yozish-manba-matn::-webkit-calendar-picker-indicator { opacity: .4; }
+.yozish-manba-qator .yozish-sahifa { flex: none; }
+.iqtibos-joylash input.yozish-manba-matn { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; height: 34px !important; box-shadow: none !important; }
+.iqtibos-joylash input.yozish-manba-matn::-webkit-calendar-picker-indicator { display: none !important; }
+.iqtibos-joylash input.yozish-manba-matn::placeholder { color: var(--kulrang) !important; opacity: .55 !important; font-weight: 400 !important; }
