@@ -1,0 +1,3 @@
+# GitHub Pages (Jekyll): Android loyihasi saytga chiqmaydi, .well-known esa chiqadi (Digital Asset Links uchun)
+include: [".well-known"]
+exclude: ["android"]

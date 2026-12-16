@@ -1,0 +1,67 @@
+# sitata Android ilovasi (TWA) — APK va AAB yig'ish.
+# Imzo kaliti GitHub Secrets'da saqlanadi (repo → Settings → Secrets and variables → Actions):
+#   ANDROID_KEYSTORE_BASE64  — sitata.keystore faylining base64 ko'rinishi
+#   ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_PASSWORD — parollar (alias: sitata)
+# Kalit qo'shilmagan bo'lsa — faqat sinash uchun vaqtinchalik kalit bilan imzolanadi (Play Store'ga yaramaydi).
+name: Android ilova
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/android.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  yigish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Gradle bilan yig'ish
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease bundleRelease
+      - name: Imzolash
+        working-directory: android
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -e
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > sitata.keystore
+            TUR="doimiy kalit"
+          else
+            KS_PASS=sinov123; KEY_PASS=sinov123
+            keytool -genkeypair -keystore sitata.keystore -alias sitata -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$KS_PASS" -keypass "$KEY_PASS" -dname "CN=sitata sinov"
+            TUR="VAQTINCHALIK sinov kaliti (Play Store'ga yaramaydi)"
+          fi
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          mkdir -p ../chiqish
+          "$BT/zipalign" -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app-aligned.apk
+          "$BT/apksigner" sign --ks sitata.keystore --ks-key-alias sitata --ks-pass "pass:$KS_PASS" --key-pass "pass:$KEY_PASS" \
+            --out ../chiqish/sitata.apk app-aligned.apk
+          jarsigner -keystore sitata.keystore -storepass "$KS_PASS" -keypass "$KEY_PASS" \
+            -signedjar ../chiqish/sitata.aab app/build/outputs/bundle/release/app-release.aab sitata
+          FP=$(keytool -list -v -keystore sitata.keystore -alias sitata -storepass "$KS_PASS" | grep -m1 "SHA256:" | sed 's/.*SHA256: //')
+          rm -f sitata.keystore
+          {
+            echo "## sitata Android"
+            echo "- Imzo: $TUR"
+            echo "- SHA-256 barmoq izi (assetlinks.json uchun): \`$FP\`"
+            echo "- Yuklab olish: pastdagi **sitata-android** artefakti (sitata.apk — telefonga o'rnatish, sitata.aab — Play Store)"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sitata-android
+          path: chiqish/
+          retention-days: 30
