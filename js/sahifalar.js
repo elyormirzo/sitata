@@ -464,7 +464,17 @@ function lentaniChiz(param) {
   const varaq = yarat("div", "lenta-varaq");
   s.appendChild(varaq);
   if (BAZA_YOQIQ) s.appendChild(lentaPlyus());
-  if (!kitobdosh && BAZA_YOQIQ) varaq.appendChild(lentaYozishQatori());
+  // «Hammasi» bo'limida ham joylash oynasi ochiq turadi (profil bo'lsa); yo'q bo'lsa — kirishga olib boruvchi qator
+  if (!kitobdosh && BAZA_YOQIQ) {
+    const joy = lentaYozishQatori();
+    varaq.appendChild(joy);
+    if (mening && typeof iqtibosJoylashFormasi === "function") {
+      (async () => {
+        const m = await profilniTekshir(yarat("div"));
+        if (m && joy.isConnected) joy.replaceWith(iqtibosJoylashFormasi(m, varaq));
+      })();
+    }
+  }
   varaq.appendChild(kunlikOyinQatori());
   if (kitobdosh) { kitobdoshIqtiboslariniChiz(varaq); return; }
 

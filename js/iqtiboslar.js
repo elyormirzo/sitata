@@ -220,13 +220,21 @@ function iqtibosJoylashFormasi(m, s) {
     tugma.disabled = false;
     if (error && rasmYoli) m.storage.from("iqtibos-rasmlar").remove([rasmYoli]).then(() => {});
     if (error) { xabar.textContent = t(/row-level|policy/i.test(error.message || "") ? "Bugun juda ko'p iqtibos joyladingiz — ertaga davom eting." : "Joylab bo'lmadi — qayta urinib ko'ring."); return; }
-    lentaniChiz("kitobdoshlar");
+    // Yangi iqtibos lentaning tepasida darhol ko'rinadi
+    if (location.hash !== "#lenta/kitobdoshlar" && location.hash !== "#lenta" && location.hash !== "") location.hash = "#lenta/kitobdoshlar";
+    else lentaniChiz("kitobdoshlar");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (typeof qisqaXabar === "function") qisqaXabar(t("Joylandi"));
   });
 
   manbaniQur(); matnYozuvi(); tayyormi();
   // Oyna doim ochiq (X kabi): yopilmaydi, sarlavha qatori yashirin, avatar matn yonida
   const ustun = yarat("div", "yozish-ustun");
-  ustun.append(matn, rasmQuti, manbaQator, korinish, xabar);
+  // Matn oldida sitata belgisi (logodagi qo'shtirnoq) — xira, «©» kabi
+  const matnQator = yarat("div", "yozish-matn-qator");
+  const logoIk = yarat("span", "yozish-logo-ik"); logoIk.setAttribute("aria-hidden", "true");
+  matnQator.append(logoIk, matn);
+  ustun.append(matnQator, rasmQuti, manbaQator, korinish, xabar);
   if (typeof avatarEl === "function") ichi.appendChild(avatarEl(mening, 40, "kichik yozish-avatar"));
   ichi.append(ustun, pastki);
   quti.appendChild(ichi);
@@ -274,7 +282,13 @@ function kitobdoshIqtibosKartasi(m, iq, p, yoqtirdimmi, rasmUrl, q = {}) {
     ramka.append(fon, img);
     tana.appendChild(ramka);
   }
-  tana.appendChild(yarat("p", "post-izoh", manbaMatni(iq, ism)));
+  // Manba — xira qator, oldida © belgisi (joylash oynasidagi kabi)
+  const manbaYozuv = manbaMatni(iq, ism).replace(/^(— |© )/, "");
+  if (manbaYozuv) {
+    const mq = yarat("p", "post-izoh post-manba");
+    mq.append(yarat("span", "post-manba-ik", "©"), yarat("span", "", manbaYozuv));
+    tana.appendChild(mq);
+  }
 
   const amallar = yarat("div", "post-amallar");
   const ozimniki = iq.profil_id === mening.id;

@@ -1805,3 +1805,11 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--qora); }
 .iqtibos-joylash input.yozish-manba-matn::-webkit-calendar-picker-indicator { display: none !important; }
 .iqtibos-joylash input.yozish-manba-matn::placeholder { color: var(--kulrang) !important; opacity: .55 !important; font-weight: 400 !important; }
 .yozish-manba-ik { width: 16px; justify-content: center; font: 500 17px/1 var(--sans); color: var(--kulrang); opacity: .8; }
+/* Post ostidagi manba — xira, © bilan */
+.post-manba { display: flex; align-items: baseline; gap: 6px; color: var(--kulrang) !important; }
+.post-manba-ik { flex: none; font: 500 14px/1 var(--sans); opacity: .8; }
+/* Matn oldidagi sitata belgisi — xira, © bilan bir ustunda */
+.yozish-matn-qator { display: flex; align-items: flex-start; gap: 6px; }
+.yozish-matn-qator .yozish-matn { flex: 1; min-width: 0; }
+.yozish-logo-ik { flex: none; width: 16px; height: 13px; margin-top: 15px; background: var(--kulrang); opacity: .55;
+  -webkit-mask: url(ikonkalar/tirnoq.svg) center / contain no-repeat; mask: url(ikonkalar/tirnoq.svg) center / contain no-repeat; }
