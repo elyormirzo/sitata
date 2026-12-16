@@ -12,7 +12,7 @@ on:
     paths: ["android/**", ".github/workflows/android.yml"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   yigish:
@@ -65,3 +65,15 @@ jobs:
           name: sitata-android
           path: chiqish/
           retention-days: 30
+      - name: To'g'ridan-to'g'ri yuklab olish havolasi (GitHub Release)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          if gh release view android >/dev/null 2>&1; then
+            gh release upload android chiqish/sitata.apk chiqish/sitata.aab --clobber
+          else
+            gh release create android chiqish/sitata.apk chiqish/sitata.aab --title "sitata Android ilovasi" \
+              --notes "Telefonga o'rnatish: sitata.apk. Play Store uchun: sitata.aab." --latest=false
+          fi
+          echo "- To'g'ridan-to'g'ri havola: https://github.com/${{ github.repository }}/releases/download/android/sitata.apk" >> "$GITHUB_STEP_SUMMARY"
