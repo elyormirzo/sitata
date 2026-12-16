@@ -1813,3 +1813,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--qora); }
 .yozish-matn-qator .yozish-matn { flex: 1; min-width: 0; }
 .yozish-logo-ik { flex: none; width: 16px; height: 13px; margin-top: 15px; background: var(--kulrang); opacity: .55;
   -webkit-mask: url(ikonkalar/tirnoq.svg) center / contain no-repeat; mask: url(ikonkalar/tirnoq.svg) center / contain no-repeat; }
+/* Yozila boshlaganda sitata belgisi yo'qoladi */
+.yozish-logo-ik { transition: width .18s ease, margin .18s ease, opacity .15s ease; }
+.yozish-matn-qator:has(.yozish-matn:not(:placeholder-shown)) .yozish-logo-ik { width: 0; margin-right: -6px; opacity: 0; }
