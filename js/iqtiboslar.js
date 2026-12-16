@@ -138,16 +138,22 @@ function iqtibosJoylashFormasi(m, s) {
   // Asboblar qatori: kamera · galereya · manba · sahifa
   const asboblar = yarat("div", "yozish-asboblar");
   const ikTugma = (nom, ik, fn) => { const b = yarat("button", "yozish-ik"); b.type = "button"; b.innerHTML = ikonka(ik, 20); b.title = t(nom); b.setAttribute("aria-label", t(nom)); b.addEventListener("click", fn); return b; };
-  asboblar.append(ikTugma("Suratga olish", "kamera", () => kamera.click()), ikTugma("Galereyadan", "rasm", () => galereya.click()), manba, sahifa, kamera, galereya);
+  asboblar.append(ikTugma("Suratga olish", "kamera", () => kamera.click()), ikTugma("Galereyadan", "rasm", () => galereya.click()), kamera, galereya);
+  // Manba qatori (matn ostida): kitob belgisi · manba tanlovi · sahifa
+  const manbaQator = yarat("div", "yozish-manba-qator");
+  const kitobIk = yarat("span", "yozish-manba-ik"); kitobIk.innerHTML = ikonka("kitob", 16);
+  manbaQator.append(kitobIk, manba, sahifa);
+  // Kim ko'radi (X'dagi «Hamma javob bera oladi» kabi)
+  const korinish = yarat("div", "yozish-korinish");
+  const odamIk = yarat("span", ""); odamIk.innerHTML = ikonka("odamlar", 15);
+  korinish.append(odamIk, yarat("span", "", "Kitobdoshlaringiz ko'radi"));
 
   const hisob = yarat("small", "yozish-hisob");
   const tugma = yarat("button", "yozish-joylash", "Joylash"); tugma.type = "button";
-  const bekor = yarat("button", "yozish-bekor", "Bekor qilish"); bekor.type = "button";
-  bekor.addEventListener("click", () => { quti.open = false; });
   const xabar = yarat("p", "yozish-xabar");
   const tayyormi = () => { tugma.disabled = !rasmBlob && matn.value.trim().length < 3; };
   const pastki = yarat("div", "yozish-pastki");
-  pastki.append(yarat("span", "yozish-izoh", "Kitobdoshlaringiz ko'radi"), hisob, bekor, tugma);
+  pastki.append(asboblar, yarat("span", "yozish-bosh-joy"), hisob, tugma);
 
   const manbaniQur = () => {
     manba.innerHTML = "";
@@ -188,7 +194,6 @@ function iqtibosJoylashFormasi(m, s) {
   // Ochilganda: javondagi kitoblar (o'qiyotgan — oldindan tanlanadi) va matnga fokus
   quti.addEventListener("toggle", async () => {
     if (!quti.open) return;
-    setTimeout(() => matn.focus({ preventScroll: true }), 30);
     if (manba.dataset.yuklandi) return;
     manba.dataset.yuklandi = "1";
     try {
@@ -224,8 +229,18 @@ function iqtibosJoylashFormasi(m, s) {
   });
 
   manbaniQur(); matnYozuvi(); tayyormi();
-  ichi.append(matn, rasmQuti, kitob, muallif, asboblar, xabar, pastki);
+  // Oyna doim ochiq (X kabi): yopilmaydi, sarlavha qatori yashirin, avatar matn yonida
+  const ustun = yarat("div", "yozish-ustun");
+  ustun.append(matn, rasmQuti, kitob, muallif, manbaQator, korinish, xabar);
+  if (typeof avatarEl === "function") ichi.appendChild(avatarEl(mening, 40, "kichik yozish-avatar"));
+  ichi.append(ustun, pastki);
   quti.appendChild(ichi);
+  quti.classList.add("doim-ochiq");
+  sarlavha.addEventListener("click", (e) => { e.preventDefault(); matn.focus(); });
+  quti.addEventListener("toggle", () => { if (!quti.open) quti.open = true; });
+  quti.open = true;
+  // Joylangandan keyin matn va rasmni tozalash uchun «Bekor» o'rniga Esc
+  matn.addEventListener("keydown", (e) => { if (e.key === "Escape") { matn.value = ""; avtoBoy(); tayyormi(); matn.blur(); } });
   return quti;
 }
 
