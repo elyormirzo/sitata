@@ -1319,7 +1319,8 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Topa olmasangiz ham": "Даже если не угадали",
   "Bugungi o'yin": "Сегодняшняя игра",
   "Profilingiz": "Ваш профиль",
-  "Kutish zerikarli bo'lmasin": "Пока ждёте"
+  "Kutish zerikarli bo'lmasin": "Пока ждёте",
+  "Hozir — do'stingizga xabar boradi, 90 soniya ichida qabul qilsa, birga o'ynaysiz. Keyinroq — siz hozir o'ynaysiz, u saytga kirganda xuddi shu savollarga javob beradi.": "Сейчас — другу придёт сообщение; если он примет вызов за 90 секунд, сыграете вместе. Позже — вы играете сейчас, а он ответит на те же вопросы, когда зайдёт на сайт."
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2631,5 +2632,6 @@ Object.assign(TARJIMA.en, Object.assign({
   "Topa olmasangiz ham": "Even if not solved",
   "Bugungi o'yin": "Today's game",
   "Profilingiz": "Your profile",
-  "Kutish zerikarli bo'lmasin": "While you wait"
+  "Kutish zerikarli bo'lmasin": "While you wait",
+  "Hozir — do'stingizga xabar boradi, 90 soniya ichida qabul qilsa, birga o'ynaysiz. Keyinroq — siz hozir o'ynaysiz, u saytga kirganda xuddi shu savollarga javob beradi.": "Now — your friend gets a message; if they accept within 90 seconds, you play together. Later — you play now, and they answer the same questions on their next visit."
 }, TARJIMA.en));
