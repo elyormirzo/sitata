@@ -85,9 +85,12 @@ async function natijaJonliQismi() {
     const ib = yarat("span", "jonli-ik"); ib.innerHTML = ikonka(belgi, 20); a.append(ib, yarat("b", "", t(nom)), yarat("small", "", t(izoh)));
     kartalar.appendChild(a);
   });
-  q.append(yarat("p", "jonli-sarlavha", t("Kutish zerikarli bo'lmasin:")), kartalar);
+  q.append(yarat("h3", "jonli-sarlavha", t("Kutish zerikarli bo'lmasin")), kartalar);
   // Telegram guruhiga «Kunning savoli»
   const tgk = havola("#guruhlar", "jonli-tg", "");
-  tgk.append(yarat("b", "", t("Guruhingizda ham o'ynang!")), yarat("small", "", t("Botni Telegram guruhiga qo'shing — har kuni 10:00 da yangi savol, kim birinchi topadi?")));
+  const tgIk = yarat("span", "jonli-ik"); tgIk.innerHTML = ikonka("tgSamolyot", 20);
+  const tgMatn = yarat("span", "jonli-tg-matn");
+  tgk.append(tgIk, tgMatn);
+  tgMatn.append(yarat("b", "", t("Guruhingizda ham o'ynang!")), yarat("small", "", t("Botni Telegram guruhiga qo'shing — har kuni 10:00 da yangi savol, kim birinchi topadi?")));
   q.appendChild(tgk);
 }

@@ -200,26 +200,22 @@ function profilQutiniChiz() {
   quti.classList.remove("yashirin");
   quti.innerHTML = "";
   if (mening) {
-    const p = document.createElement("p");
-    p.textContent = "Profilingiz — do'stlaringiz kirib natijalaringizni ko'radi:";
-    const a = document.createElement("a");
-    a.href = profilIchkiHavola(mening);
-    a.textContent = profilManzili(mening).replace(/^https?:\/\//, "");
-    quti.append(p, a);
+    quti.classList.add("natija-royxat");
+    const qator = (href, nom, qiymat) => {
+      const r = havola(href, "natija-qator", "");
+      r.append(yarat("span", "natija-qator-nom", nom), yarat("span", "natija-qator-son", qiymat));
+      quti.appendChild(r);
+    };
     if (!SINOV && holat.tugadi) {
-      const b = document.createElement("p");
       const ball = holat.yutdi ? Math.max(25, 50 - 5 * xatolarSoni()) : 10;
-      b.innerHTML = `Bugungi o'yin: <b>+${ball} ball</b> — <a href="#profilim/daraja">darajangizni ko'ring</a>`;
-      quti.appendChild(b);
+      qator("#profilim/daraja", t("Bugungi o'yin"), `+${ball} ball`);
     }
-    if (SINOV) {
-      const s = document.createElement("p");
-      s.textContent = "Sinov rejimi: bu o'yin natijasi profilga yozilmaydi.";
-      quti.appendChild(s);
-    }
+    qator(profilIchkiHavola(mening), t("Profilingiz"), profilManzili(mening).replace(/^https?:\/\//, ""));
+    if (SINOV) quti.appendChild(yarat("p", "kichik-matn", "Sinov rejimi: bu o'yin natijasi profilga yozilmaydi."));
     return;
   }
   // Profil yo'q: kirish taklifi «eslatma kartasida» (js/kutibol.js) — Telegram va Google bilan
+  quti.classList.remove("natija-royxat");
   if (typeof eslatmaKartasi === "function") { quti.classList.add("yashirin"); return; }
   const p = document.createElement("p");
   p.textContent = t("Natijangiz saqlanishi, reytingga kirish va do'stlaringizga ulashish uchun Google bilan profil oching — bir bosishda:");

@@ -415,93 +415,92 @@ let natijaFayli = null; // tayyor PNG (Blob)
 async function natijaRasminiChiz() {
   try {
     await Promise.all([
-      document.fonts.load('500 48px "Lora"'), document.fonts.load('italic 500 32px "Lora"'),
-      document.fonts.load('600 56px "Lora"'),
+      document.fonts.load('500 48px "Literata"'), document.fonts.load('600 40px "Inter"'), document.fonts.load('500 28px "Inter"'),
     ]);
   } catch (e) { /* shriftsiz ham chizamiz */ }
 
   const W = 1080, H = 1350, c = document.createElement("canvas");
   c.width = W; c.height = H;
   const ctx = c.getContext("2d");
-  const serif = '"Lora", Georgia, serif';
+  const serif = '"Literata", "Lora", Georgia, serif';
+  const sans = '"Inter", -apple-system, "Segoe UI", Roboto, sans-serif';
+  const QORA = "#0A0A0A", KULRANG = "#737373", CHEGARA = "#E5E5E5", QIZIL = "#E5484D";
+  const tortburchak = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
 
-  // Fon: zig'ir mato va kitob sahifasi
-  ctx.fillStyle = "#E9DFCA"; ctx.fillRect(0, 0, W, H);
-  const X = 60, Y = 60, PW = W - 120, PH = H - 120;
-  ctx.fillStyle = "#D5C095"; ctx.fillRect(X + 14, Y + 14, PW, PH);   // orqadagi varaqlar
-  ctx.fillStyle = "#EADBB9"; ctx.fillRect(X + 7, Y + 7, PW, PH);
-  let g = ctx.createRadialGradient(W / 2, H * .4, 100, W / 2, H * .4, 900);
-  g.addColorStop(0, "#FBF4E3"); g.addColorStop(1, "#EBDDBE");
-  ctx.fillStyle = g; ctx.fillRect(X, Y, PW, PH);
-  g = ctx.createLinearGradient(X, 0, X + 50, 0);                     // kitob umurtqasi soyasi
-  g.addColorStop(0, "rgba(110,70,30,.25)"); g.addColorStop(1, "rgba(110,70,30,0)");
-  ctx.fillStyle = g; ctx.fillRect(X, Y, 50, PH);
-  ctx.strokeStyle = "#D8C7A3"; ctx.lineWidth = 2; ctx.strokeRect(X, Y, PW, PH);
+  // Fon: oq
+  ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
+  const M = 88;                                                    // chetdan masofa
 
-  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-  let y = Y + 90;
-  ctx.fillStyle = "#8C5A2B"; ctx.font = `italic 500 32px ${serif}`;
-  ctx.fillText(t("— Kim aytgan? —"), W / 2, y);
+  // Yuqori qator: «Kim aytgan? #N» va sayt nomi
+  ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+  let y = M + 30;
+  ctx.fillStyle = QORA; ctx.font = `700 34px ${sans}`;
+  ctx.fillText(t("Kim aytgan?"), M, y);
+  const sarlavhaEni = ctx.measureText(t("Kim aytgan?")).width;
+  ctx.fillStyle = KULRANG; ctx.font = `500 34px ${sans}`;
+  ctx.fillText(`  #${oyinRaqami()}`, M + sarlavhaEni, y);
+  ctx.textAlign = "right"; ctx.fillText("sitata.uz", W - M, y);
+  ctx.textAlign = "left";
 
   // Iqtibos: sig'guncha shrift kichrayadi
-  let olcham = 50, qatorlar;
+  let olcham = 52, qatorlar;
   do {
     ctx.font = `500 ${olcham}px ${serif}`;
-    qatorlar = qatorlargaBol(ctx, "“" + iqtibosMatni(bugungi) + "”", PW - 160);
+    qatorlar = qatorlargaBol(ctx, "“" + iqtibosMatni(bugungi) + "”", W - 2 * M);
     olcham -= 2;
-  } while (qatorlar.length * olcham * 1.4 > 300 && olcham > 28);
+  } while (qatorlar.length * olcham * 1.38 > 300 && olcham > 28);
   olcham += 2;
-  const qatorBalandligi = olcham * 1.4;
-  y += 50 + olcham;
-  ctx.fillStyle = "#3B2A1A";
-  qatorlar.forEach((q) => { ctx.fillText(q, W / 2, y); y += qatorBalandligi; });
+  const qatorBalandligi = olcham * 1.38;
+  y += 64 + olcham;
+  ctx.fillStyle = QORA;
+  qatorlar.forEach((q) => { ctx.fillText(q, M, y); y += qatorBalandligi; });
 
-  // Portret ramkada
-  // Portret balandligi qolgan joyga moslashadi (uzun iqtibosda kichrayadi)
-  const pastkiQism = 330;                                   // ism, ma'lumot, natija, sayt manzili
-  const ph = Math.max(300, Math.min(500, (Y + PH) - pastkiQism - (y + 10) - 14));
-  const pw = Math.round(ph * 0.8), px = (W - pw) / 2, py = y + 10;
-  ctx.save();
-  ctx.shadowColor = "rgba(80,50,20,.3)"; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
-  ctx.fillStyle = "#FBF5E6"; ctx.fillRect(px - 14, py - 14, pw + 28, ph + 28);
-  ctx.restore();
-  ctx.strokeStyle = "#CDB68A"; ctx.lineWidth = 2; ctx.strokeRect(px - 14, py - 14, pw + 28, ph + 28);
+  // Portret: yumaloq burchakli, ramkasiz
+  const pastkiQism = 300;                                   // ism, ma'lumot, natija, havola
+  const ph = Math.max(300, Math.min(540, H - M - pastkiQism - (y + 10)));
+  const pw = Math.round(ph * 0.8), px = M, py = y + 10;
+  ctx.save(); tortburchak(px, py, pw, ph, 28); ctx.clip();
   const img = await rasmYukla(muallif.rasm);
   if (img) {
     const k = Math.max(pw / img.width, ph / img.height);             // "cover", yuqori qismi
     const sw = pw / k, sh = ph / k;
     ctx.drawImage(img, (img.width - sw) / 2, 0, sw, sh, px, py, pw, ph);
   } else {
-    g = ctx.createLinearGradient(px, py, px + pw, py + ph);
-    g.addColorStop(0, "#8C4A2F"); g.addColorStop(1, "#4A2A18");
-    ctx.fillStyle = g; ctx.fillRect(px, py, pw, ph);
-    ctx.fillStyle = "#FBF5E6"; ctx.font = `600 150px ${serif}`;
-    ctx.fillText(MUALLIF_ISMI.split(/[\s-]+/).filter((s) => /^\p{Lu}/u.test(s)).map((s) => s[0]).join("").slice(0, 3), W / 2, py + ph / 2 + 55);
+    ctx.fillStyle = "#F2F2F2"; ctx.fillRect(px, py, pw, ph);
+    ctx.fillStyle = KULRANG; ctx.font = `600 150px ${sans}`; ctx.textAlign = "center";
+    ctx.fillText(MUALLIF_ISMI.split(/[\s-]+/).filter((s) => /^\p{Lu}/u.test(s)).map((s) => s[0]).join("").slice(0, 3), px + pw / 2, py + ph / 2 + 55);
+    ctx.textAlign = "left";
   }
-  y = py + ph + 86;
+  ctx.restore();
+  ctx.strokeStyle = CHEGARA; ctx.lineWidth = 2; tortburchak(px, py, pw, ph, 28); ctx.stroke();
+
+  // Portret yonida: natija kvadratlari
+  const n = holat.urinishlar.length, kv = 34, oraliq = 10;
+  const ox = px + pw + 48, kenglik = W - M - ox;
+  const qatordaSoni = Math.max(1, Math.floor((kenglik + oraliq) / (kv + oraliq)));
+  let ky = py + ph - kv - Math.floor((n - 1) / qatordaSoni) * (kv + oraliq);
+  holat.urinishlar.forEach((to, i) => {
+    const qx = ox + (i % qatordaSoni) * (kv + oraliq), qy = ky + Math.floor(i / qatordaSoni) * (kv + oraliq);
+    ctx.fillStyle = to ? QORA : QIZIL; tortburchak(qx, qy, kv, kv, 8); ctx.fill();
+  });
+  y = py + ph + 88;
 
   // Muallif va ma'lumot
-  ctx.fillStyle = "#3B2A1A"; ctx.font = `600 54px ${serif}`;
-  ctx.fillText(MUALLIF_ISMI, W / 2, y);
-  y += 48;
-  ctx.fillStyle = "#7A6448"; ctx.font = `italic 500 30px ${serif}`;
-  ctx.fillText(`${t(muallif.kasb)} · ${davrMatni(muallif.davr)} · ${t(muallif.yurt)}`, W / 2, y);
-
-  // Natija: kvadratchalar va matn
+  ctx.fillStyle = QORA; ctx.font = `700 56px ${sans}`;
+  ctx.fillText(MUALLIF_ISMI, M, y);
   y += 50;
-  const n = holat.urinishlar.length, oraliq = 8, kv = Math.min(30, Math.floor((PW - 120 - (n - 1) * oraliq) / n));
-  let kx = (W - (n * kv + (n - 1) * oraliq)) / 2;
-  holat.urinishlar.forEach((t) => {
-    ctx.fillStyle = t ? "#4F5B3A" : "#B5502A";
-    ctx.fillRect(kx, y, kv, kv); kx += kv + oraliq;
-  });
-  y += kv + 46;
-  ctx.fillStyle = holat.yutdi ? "#4F5B3A" : "#8C4A2F"; ctx.font = `600 34px ${serif}`;
-  ctx.fillText(holat.yutdi ? t("Topdim — {x} ta xato bilan", { x: xatolarSoni() }) : t("Bu safar topa olmadim"), W / 2, y);
+  ctx.fillStyle = KULRANG; ctx.font = `500 30px ${sans}`;
+  ctx.fillText(`${t(muallif.kasb)} · ${davrMatni(muallif.davr)} · ${t(muallif.yurt)}`, M, y);
 
-  // Pastki qism: sayt manzili
-  ctx.fillStyle = "#9A8466"; ctx.font = `italic 500 26px ${serif}`;
-  ctx.fillText((mening ? t("Profilim: ") : "") + ulashHavolasi().replace(/^https?:\/\//, "").replace(/\/$/, ""), W / 2, Y + PH - 36);
+  // Natija matni
+  y += 66;
+  ctx.fillStyle = holat.yutdi ? QORA : QIZIL; ctx.font = `600 36px ${sans}`;
+  ctx.fillText(holat.yutdi ? t("Topdim — {x} ta xato bilan", { x: xatolarSoni() }) : t("Bu safar topa olmadim"), M, y);
+
+  // Pastki chiziq va havola
+  ctx.fillStyle = CHEGARA; ctx.fillRect(M, H - M - 52, W - 2 * M, 2);
+  ctx.fillStyle = KULRANG; ctx.font = `500 26px ${sans}`;
+  ctx.fillText((mening ? t("Profilim: ") : "") + ulashHavolasi().replace(/^https?:\/\//, "").replace(/\/$/, ""), M, H - M);
 
   return new Promise((ok) => c.toBlob(ok, "image/png"));
 }

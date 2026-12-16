@@ -1316,7 +1316,10 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Ball 0 dan pastga tushmaydi; topganda kamida +25 beriladi.": "Очки не опускаются ниже 0; за угаданное — минимум +25.",
   "To'ldirilgan — o'ynagan kunlar, punktir — muzlatish ishlatilgan kunlar. O'ngda — haftalik ball.": "Закрашено — дни игры, пунктир — дни с заморозкой. Справа — очки за неделю.",
   "Har bir xato uchun": "За каждую ошибку",
-  "Topa olmasangiz ham": "Даже если не угадали"
+  "Topa olmasangiz ham": "Даже если не угадали",
+  "Bugungi o'yin": "Сегодняшняя игра",
+  "Profilingiz": "Ваш профиль",
+  "Kutish zerikarli bo'lmasin": "Пока ждёте"
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2625,5 +2628,8 @@ Object.assign(TARJIMA.en, Object.assign({
   "Ball 0 dan pastga tushmaydi; topganda kamida +25 beriladi.": "Points never drop below 0; a solved game gives at least +25.",
   "To'ldirilgan — o'ynagan kunlar, punktir — muzlatish ishlatilgan kunlar. O'ngda — haftalik ball.": "Filled — days played, dashed — freeze used. Right — weekly points.",
   "Har bir xato uchun": "Per mistake",
-  "Topa olmasangiz ham": "Even if not solved"
+  "Topa olmasangiz ham": "Even if not solved",
+  "Bugungi o'yin": "Today's game",
+  "Profilingiz": "Your profile",
+  "Kutish zerikarli bo'lmasin": "While you wait"
 }, TARJIMA.en));
