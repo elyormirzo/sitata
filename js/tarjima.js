@@ -1326,7 +1326,11 @@ Object.assign(TARJIMA.ru, Object.assign({
   "Savollar qo'shish": "Добавить вопросы",
   "Guruh kodi": "Код группы",
   "{0} tugatdi · {1} o'qiyapti · {2} boshlamagan": "{0} закончили · {1} читают · {2} не начали",
-  "tugatdi": "закончил(а)"
+  "tugatdi": "закончил(а)",
+  "Ochish": "Открыть",
+  "Kitob qo'shish": "Добавить книгу",
+  "Ko'rish va javob berish": "Посмотреть и ответить",
+  "· {0} ball": "· {0} очк."
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2645,5 +2649,9 @@ Object.assign(TARJIMA.en, Object.assign({
   "Savollar qo'shish": "Add questions",
   "Guruh kodi": "Group code",
   "{0} tugatdi · {1} o'qiyapti · {2} boshlamagan": "{0} finished · {1} reading · {2} not started",
-  "tugatdi": "finished"
+  "tugatdi": "finished",
+  "Ochish": "Open",
+  "Kitob qo'shish": "Add a book",
+  "Ko'rish va javob berish": "View and reply",
+  "· {0} ball": "· {0} pts"
 }, TARJIMA.en));
