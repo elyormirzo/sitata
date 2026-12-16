@@ -16,14 +16,21 @@ const yumaloq = svg(`<rect width="1024" height="1024" rx="230" fill="${FON}"/>${
 const toliq = svg(`<rect width="1024" height="1024" fill="${FON}"/>${juft()}`);                      // iOS o'zi yumaloqlaydi
 const maskali = svg(`<rect width="1024" height="1024" fill="${FON}"/><g transform="translate(512 512) scale(.78) translate(-512 -512)">${juft()}</g>`); // Android xavfsiz zona
 
+// Favicon: sarlavhadagi logo — faqat qo'shtirnoq, plitkasiz, butun maydonni egallaydi (16px da ham aniq ko'rinadi).
+// Qorong'i brauzer mavzusida qo'shtirnoq oq bo'ladi.
+const katta = (rang) => `<g transform="translate(512 512) scale(1.78) translate(-530 -497)">${juft().replace('fill="#fff"', `fill="${rang}"`)}</g>`;
+const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><style>g{fill:${FON}}@media (prefers-color-scheme:dark){g{fill:#fff}}</style>${katta("currentColor").replace(' fill="currentColor"', "")}</svg>`;
+const faviconPng = svg(katta(FON));
+
 const papka = path.join(__dirname, "..", "ikonkalar");
+fs.writeFileSync(path.join(papka, "favicon.svg"), favicon);
 fs.writeFileSync(path.join(papka, "belgi.svg"), yumaloq);
 fs.writeFileSync(path.join(papka, "tirnoq.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="250 262 560 470">${juft().replace('fill="#fff"', 'fill="#000"')}</svg>`);
 
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage();
-  for (const [fayl, s, olcham] of [["favicon-64.png", yumaloq, 64], ["ikonka-192.png", yumaloq, 192], ["ikonka-512.png", yumaloq, 512],
+  for (const [fayl, s, olcham] of [["favicon-64.png", faviconPng, 64], ["favicon-32.png", faviconPng, 32], ["ikonka-192.png", yumaloq, 192], ["ikonka-512.png", yumaloq, 512],
     ["apple-touch-icon.png", toliq, 180], ["ikonka-maskable-512.png", maskali, 512]]) {
     await p.setViewportSize({ width: olcham, height: olcham });
     await p.setContent(`<html><body style="margin:0;background:transparent">${s.replace("<svg ", `<svg width="${olcham}" height="${olcham}" `)}</body></html>`);
