@@ -1,4 +1,4 @@
-// sitata belgisi: tekis grafit (#1D1D1F) yumaloq kvadrat ichida oq qo'shtirnoq «“» — gradient va soyasiz.
+// sitata belgisi: oq fonda katta grafit (#1D1D1F) qo'shtirnoq «“» — sarlavhadagi logo bilan bir xil, gradient va soyasiz.
 // Sayt sarlavhasidagi logotip — faqat qo'shtirnoq (ikonkalar/tirnoq.svg, CSS mask orqali matn rangida).
 // Ishlatish: node asboblar/ikonkalar.js  → ikonkalar/belgi.svg + PNG ikonkalar (Playwright bilan chiziladi)
 const fs = require("fs"), path = require("path");
@@ -12,9 +12,12 @@ const GRAD = "";
 const FON = "#1D1D1F";
 
 const svg = (ichi) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">${GRAD}${ichi}</svg>`;
-const yumaloq = svg(`<rect width="1024" height="1024" rx="230" fill="${FON}"/>${juft()}`);
-const toliq = svg(`<rect width="1024" height="1024" fill="${FON}"/>${juft()}`);                      // iOS o'zi yumaloqlaydi
-const maskali = svg(`<rect width="1024" height="1024" fill="${FON}"/><g transform="translate(512 512) scale(.78) translate(-512 -512)">${juft()}</g>`); // Android xavfsiz zona
+// Ilova ikonkalari ham logo ko'rinishida: oq fon, katta grafit qo'shtirnoq
+const OQ = "#FFFFFF";
+const logo = (s) => `<g transform="translate(512 512) scale(${s}) translate(-530 -497)">${juft().replace('fill="#fff"', `fill="${FON}"`)}</g>`;
+const yumaloq = svg(`<rect width="1024" height="1024" rx="230" fill="${OQ}"/>${logo(1.25)}`);
+const toliq = svg(`<rect width="1024" height="1024" fill="${OQ}"/>${logo(1.25)}`);                      // iOS o'zi yumaloqlaydi
+const maskali = svg(`<rect width="1024" height="1024" fill="${OQ}"/>${logo(1.0)}`); // Android xavfsiz zona (markaziy 80%)
 
 // Favicon: sarlavhadagi logo — faqat qo'shtirnoq, plitkasiz, butun maydonni egallaydi (16px da ham aniq ko'rinadi).
 // Qorong'i brauzer mavzusida qo'shtirnoq oq bo'ladi.
