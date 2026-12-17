@@ -1831,3 +1831,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--qora); }
 .lenta-varaq .kunlik-ixcham-matn span { font: 13.5px var(--sans) !important; color: var(--kulrang) !important; overflow: hidden; text-overflow: ellipsis; }
 .kunlik-ixcham-tugma { flex: none; font: 600 13.5px var(--sans); color: var(--qora); display: inline-flex; align-items: center; gap: 2px; }
 .kunlik-ixcham-tugma::after { content: "›"; font-size: 17px; line-height: 1; color: var(--kulrang); margin-left: 3px; }
+/* «Kim aytgan?» qatori — yengil terrakota fon bilan ajralib turadi */
+.lenta-varaq .kunlik-ixcham { background: color-mix(in srgb, var(--teri) 7%, var(--qogoz)) !important; }
+.lenta-varaq .kunlik-ixcham:hover { background: color-mix(in srgb, var(--teri) 12%, var(--qogoz)) !important; }
+.kunlik-ixcham .kunlik-ixcham-belgi { background: var(--teri); opacity: 1; }
+.kunlik-ixcham .kunlik-ixcham-tugma, .kunlik-ixcham .kunlik-ixcham-tugma::after { color: var(--teri); }
+html[data-mavzu="tun"] .lenta-varaq .kunlik-ixcham { background: color-mix(in srgb, var(--teri) 14%, var(--qogoz)) !important; }
+html[data-mavzu="tun"] .lenta-varaq .kunlik-ixcham:hover { background: color-mix(in srgb, var(--teri) 20%, var(--qogoz)) !important; }
