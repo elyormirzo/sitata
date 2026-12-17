@@ -1816,3 +1816,18 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--qora); }
 /* Yozila boshlaganda sitata belgisi yo'qoladi */
 .yozish-logo-ik { transition: width .18s ease, margin .18s ease, opacity .15s ease; }
 .yozish-matn-qator:has(.yozish-matn:not(:placeholder-shown)) .yozish-logo-ik { width: 0; margin-right: -6px; opacity: 0; }
+
+/* Lenta: «Kim aytgan?» — ixcham bir qator */
+.lenta-varaq .kunlik-ixcham { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 10px !important;
+  margin: 0 !important; padding: 10px 16px !important; border: 0 !important; border-bottom: .5px solid var(--chegara) !important;
+  border-radius: 0 !important; background: none !important; box-shadow: none !important; min-height: 0 !important; }
+.lenta-varaq .kunlik-ixcham:hover { background: var(--to-ldir) !important; }
+@media (min-width: 700px) { .lenta-varaq .kunlik-ixcham { padding: 10px 22px !important; } }
+.kunlik-ixcham-belgi { flex: none; width: 15px; height: 12px; background: var(--kulrang); opacity: .6;
+  -webkit-mask: url(ikonkalar/tirnoq.svg) center / contain no-repeat; mask: url(ikonkalar/tirnoq.svg) center / contain no-repeat; }
+.kunlik-ixcham-matn { flex: 1; min-width: 0; display: flex !important; flex-direction: row !important; align-items: baseline; gap: 6px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lenta-varaq .kunlik-ixcham-matn b { font: 600 14px var(--sans) !important; color: var(--qora); flex: none; }
+.lenta-varaq .kunlik-ixcham-matn span { font: 13.5px var(--sans) !important; color: var(--kulrang) !important; overflow: hidden; text-overflow: ellipsis; }
+.kunlik-ixcham-tugma { flex: none; font: 600 13.5px var(--sans); color: var(--qora); display: inline-flex; align-items: center; gap: 2px; }
+.kunlik-ixcham-tugma::after { content: "›"; font-size: 17px; line-height: 1; color: var(--kulrang); margin-left: 3px; }

@@ -424,22 +424,15 @@ function lentaYozishQatori() {
 // ---------- Iqtiboslar lentasi (asosiy sahifa) ----------
 const lentaKitobdoshlarmi = (param) => param === "kitobdoshlar" || (!param && !!mening && BAZA_YOQIQ);
 
-// Lenta tepasidagi bugungi «Kim aytgan?» kartasi — postlardan ajralib turadi:
-// kulrang fonli ichki karta, serif iqtibos parchasi, qora «O'ynash» tugmasi
+// Lenta tepasidagi bugungi «Kim aytgan?» — ixcham bir qator (lentaga xalaqit bermasin).
+// Bugungi o'yin tugagan bo'lsa — umuman ko'rsatilmaydi.
 function kunlikOyinQatori() {
-  const a = havola("#kim-aytgan", "kunlik-qator kunlik-karta");
-  const holatMatn = holat.tugadi
-    ? (holat.yutdi ? `Bugun topdingiz ✓ · ${xatolarSoni()} xato` : "Bugun topilmadi — ertaga yangisi")
-    : (holat.urinishlar.length ? "O'yin tugamagan — davom eting" : "Bugungi iqtibos muallifini toping");
-  const tepa = yarat("div", "kunlik-tepa");
-  tepa.append(yarat("b", "", "Kim aytgan?"), yarat("span", "kunlik-raqam", typeof oyinRaqami === "function" ? "#" + oyinRaqami() : ""));
-  a.appendChild(tepa);
-  let parcha = "";
-  try { parcha = typeof iqtibosMatni === "function" ? iqtibosMatni(bugungi) : ""; } catch (e) { parcha = ""; }
-  if (parcha) { const q = yarat("p", "kunlik-iqtibos"); q.textContent = "“" + parcha + "”"; q.translate = false; a.appendChild(q); }
-  const past = yarat("div", "kunlik-past");
-  past.append(yarat("span", "kunlik-holat", holatMatn), yarat("span", "kunlik-tugma", holat.tugadi ? "Natija" : "O'ynash"));
-  a.appendChild(past);
+  if (holat.tugadi) return document.createDocumentFragment();
+  const a = havola("#kim-aytgan", "kunlik-qator kunlik-ixcham");
+  const belgi = yarat("span", "kunlik-ixcham-belgi"); belgi.setAttribute("aria-hidden", "true");
+  const matn = yarat("span", "kunlik-ixcham-matn");
+  matn.append(yarat("b", "", "Kim aytgan?"), yarat("span", "", holat.urinishlar.length ? "O'yin tugamagan — davom eting" : "Bugungi iqtibos muallifini toping"));
+  a.append(belgi, matn, yarat("span", "kunlik-ixcham-tugma", holat.urinishlar.length ? "Davom etish" : "O'ynash"));
   return a;
 }
 
