@@ -1838,3 +1838,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--qora); }
 .kunlik-ixcham .kunlik-ixcham-tugma, .kunlik-ixcham .kunlik-ixcham-tugma::after { color: var(--teri); }
 html[data-mavzu="tun"] .lenta-varaq .kunlik-ixcham { background: color-mix(in srgb, var(--teri) 14%, var(--qogoz)) !important; }
 html[data-mavzu="tun"] .lenta-varaq .kunlik-ixcham:hover { background: color-mix(in srgb, var(--teri) 20%, var(--qogoz)) !important; }
+/* «Kitobdoshlar» — Joylash yonida kichik xira yozuv */
+.yozish-pastki .yozish-korinish { font: 500 13px var(--sans) !important; color: var(--kulrang) !important; gap: 5px; white-space: nowrap; }
+.yozish-pastki .yozish-korinish span:first-child { color: var(--kulrang) !important; }

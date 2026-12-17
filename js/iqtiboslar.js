@@ -157,14 +157,14 @@ function iqtibosJoylashFormasi(m, s) {
   // Kim ko'radi (X'dagi «Hamma javob bera oladi» kabi)
   const korinish = yarat("div", "yozish-korinish");
   const odamIk = yarat("span", ""); odamIk.innerHTML = ikonka("odamlar", 15);
-  korinish.append(odamIk, yarat("span", "", "Kitobdoshlaringiz ko'radi"));
+  korinish.append(odamIk, yarat("span", "", "Kitobdoshlar")); korinish.title = t("Kitobdoshlaringiz ko'radi");
 
   const hisob = yarat("small", "yozish-hisob");
   const tugma = yarat("button", "yozish-joylash", "Joylash"); tugma.type = "button";
   const xabar = yarat("p", "yozish-xabar");
   const tayyormi = () => { tugma.disabled = !rasmBlob && matn.value.trim().length < 3; };
   const pastki = yarat("div", "yozish-pastki");
-  pastki.append(asboblar, yarat("span", "yozish-bosh-joy"), hisob, tugma);
+  pastki.append(asboblar, yarat("span", "yozish-bosh-joy"), hisob, korinish, tugma);
 
   const manbaniQur = () => {
     manbaRoyxat.innerHTML = "";
@@ -234,7 +234,7 @@ function iqtibosJoylashFormasi(m, s) {
   const matnQator = yarat("div", "yozish-matn-qator");
   const logoIk = yarat("span", "yozish-logo-ik"); logoIk.setAttribute("aria-hidden", "true");
   matnQator.append(logoIk, matn);
-  ustun.append(matnQator, rasmQuti, manbaQator, korinish, xabar);
+  ustun.append(matnQator, rasmQuti, manbaQator, xabar);
   if (typeof avatarEl === "function") ichi.appendChild(avatarEl(mening, 40, "kichik yozish-avatar"));
   ichi.append(ustun, pastki);
   quti.appendChild(ichi);
