@@ -57,8 +57,8 @@ def dekl(m):
 # :root blokini o'zgartirmaymiz
 i = s.index(":root {"); j = s.index("}", i) + 1
 s = s[:j] + DEKL.sub(dekl, s[j:])
-ROOT = {"--fon": "#000000", "--qogoz": "#1C1C1E", "--qora": "#F5F5F7", "--kulrang": "#98989D", "--teri": "#E2794C",
-        "--teri-toq": "#F29A72", "--zaytun": "#4FB37E", "--zaytun-och": "#1D2B23", "--qizil-och": "#3A231A", "--chegara": "#38383A"}
+ROOT = {"--fon": "#12100E", "--qogoz": "#1F1C19", "--qora": "#F7F1E8", "--kulrang": "#A8A5A0", "--teri": "#E2794C",
+        "--teri-toq": "#F29A72", "--zaytun": "#4FB37E", "--zaytun-och": "#1D2B23", "--qizil-och": "#3A231A", "--chegara": "#3A352F"}
 blok = "html[data-mavzu=\"tun\"] {\n  color-scheme: dark;\n" + "".join("  %s: %s;\n" % kv for kv in list(ROOT.items()) + sorted(tun.items())) + "}\n"
 blok += "html[data-mavzu=\"tun\"] img:not([src$=\".svg\"]) { filter: brightness(.92); }\n"
 s += "\n" + BOSH + "\n" + blok + OXIR + "\n"

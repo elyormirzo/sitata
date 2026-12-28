@@ -126,7 +126,7 @@ function mavzuTugmasi() {
     b.setAttribute("aria-label", t(nom)); b.title = t(nom);
     b.setAttribute("aria-pressed", String(tun));
     const r = document.querySelector('meta[name="theme-color"]');
-    if (r) r.setAttribute("content", tun ? "#000000" : "#F5F5F7");
+    if (r) r.setAttribute("content", tun ? "#12100E" : "#F7F1E8");
   };
   b.addEventListener("click", () => {
     const yangi = document.documentElement.getAttribute("data-mavzu") === "tun" ? "kun" : "tun";
