@@ -623,6 +623,34 @@ const MUALLIFLAR = {
     bio_ru: "Узбекский поэт, автор касыды «Узбегим» и поэмы «Бунт душ», Герой Узбекистана.",
     bio_en: "Uzbek poet, author of the ode \"O'zbegim\" and the poem \"Rebellion of Spirits\", Hero of Uzbekistan.",
   },
+  "Yuliy Sezar": {
+    ism_ru: "Юлий Цезарь", ism_en: "Julius Caesar",
+    davr: -1, kasb: "Davlat arbobi", yurt: "Qadimgi Rim", yillar: "mil. av. 100–44", rasm: "rasmlar/chizma/sezar.jpg",
+    bio: "Rim sarkardasi va davlat arbobi. Galliyani zabt etgan, Rim respublikasining so'nggi yillarida yakka hokim bo'lgan; «Gall urushi haqida xotiralar» muallifi.",
+    bio_ru: "Римский полководец и государственный деятель. Завоевал Галлию и стал единоличным правителем в последние годы Римской республики; автор «Записок о Галльской войне».",
+    bio_en: "Roman general and statesman. He conquered Gaul and became sole ruler in the final years of the Roman Republic; author of the «Commentaries on the Gallic War».",
+  },
+  "Uorren Baffet": {
+    ism_ru: "Уоррен Баффет", ism_en: "Warren Buffett",
+    davr: 21, kasb: "Tadbirkor", yurt: "AQSh", yillar: "1930-yilda tug'ilgan", rasm: "rasmlar/chizma/baffet.jpg",
+    bio: "Amerikalik investor va tadbirkor, Berkshire Hathaway kompaniyasi rahbari. Dunyoning eng muvaffaqiyatli investorlaridan biri, boyligining katta qismini xayriyaga bergan.",
+    bio_ru: "Американский инвестор и предприниматель, глава компании Berkshire Hathaway. Один из самых успешных инвесторов мира, отдавший большую часть состояния на благотворительность.",
+    bio_en: "American investor and businessman, head of Berkshire Hathaway. One of the most successful investors in the world, who has given most of his fortune to charity.",
+  },
+  "Chingizxon": {
+    ism_ru: "Чингисхан", ism_en: "Genghis Khan",
+    davr: 13, kasb: "Davlat arbobi", yurt: "Mo'g'uliston", yillar: "1162–1227", rasm: "rasmlar/chizma/chingizxon.jpg",
+    bio: "Mo'g'ul qabilalarini birlashtirgan hukmdor va sarkarda, Mo'g'ullar imperiyasining asoschisi. Uning yurishlari Osiyo va Sharqiy Yevropa tarixini tubdan o'zgartirgan.",
+    bio_ru: "Правитель и полководец, объединивший монгольские племена, основатель Монгольской империи. Его походы коренным образом изменили историю Азии и Восточной Европы.",
+    bio_en: "Ruler and general who united the Mongol tribes and founded the Mongol Empire. His campaigns profoundly changed the history of Asia and Eastern Europe.",
+  },
+  "Bodo Shefer": {
+    ism_ru: "Бодо Шефер", ism_en: "Bodo Schäfer",
+    davr: 21, kasb: "Yozuvchi", yurt: "Germaniya", yillar: "1960-yilda tug'ilgan", rasm: "rasmlar/chizma/shefer.jpg",
+    bio: "Nemis yozuvchisi va murabbiy, shaxsiy moliya haqidagi kitoblar muallifi. «Moliyaviy erkinlik sari yo'l» va bolalar uchun «Mani ismli it» kitoblari ko'p tillarga tarjima qilingan.",
+    bio_ru: "Немецкий писатель и коуч, автор книг о личных финансах. Его «Путь к финансовой свободе» и детская книга «Пёс по имени Мани» переведены на многие языки.",
+    bio_en: "German author and coach who writes about personal finance. His «The Road to Financial Freedom» and the children's book «A Dog Called Money» have been translated into many languages.",
+  },
 };
 
 // Iqtiboslar. «Kim aytgan?» o'yinida har kuni ro'yxatdan navbatdagisi chiqadi.
@@ -733,6 +761,12 @@ const IQTIBOSLAR = [
   { matn: "Inson — bu g'urur bilan yangraydi!", ru: "Человек — это звучит гордо!", en: "Man — that has a proud sound!", muallif: "Maksim Gorkiy", asar: "«Tubda», 1902", asar_ru: "«На дне», 1902", asar_en: "\"The Lower Depths\", 1902" },
   { matn: "Sen yetim emassan, tinchlan, jigarim.", ru: "Ты не сирота, успокойся, родной.", en: "You are not an orphan — be calm, my dear.", muallif: "G'afur G'ulom", asar: "«Sen yetim emassan», 1942", asar_ru: "«Ты не сирота», 1942", asar_en: "\"You Are Not an Orphan\", 1942" },
   { matn: "Tarixingdir ming asrlar ichra pinhon, O'zbegim.", ru: "История твоя сокрыта в тысячелетиях, мой узбек.", en: "Your history lies hidden in a thousand centuries, my Uzbek people.", muallif: "Erkin Vohidov", asar: "«O'zbegim», 1968", asar_ru: "«Узбегим», 1968", asar_en: "\"O'zbegim\", 1968" },
+  { matn: "Keldim, ko'rdim, g'alaba qozondim.", ru: "Пришёл, увидел, победил.", en: "I came, I saw, I conquered.", muallif: "Yuliy Sezar", asar: "Zela jangidan keyingi xabar, mil. av. 47-yil", asar_ru: "Донесение после битвы при Зеле, 47 г. до н. э.", asar_en: "Message after the Battle of Zela, 47 BC" },
+  { matn: "Har doim o'zingizdan kuchlilar orasida bo'ling! Qiynalasiz, ammo rivojlanasiz.", ru: "Всегда будьте среди тех, кто сильнее вас! Будет трудно, но вы будете расти.", en: "Always surround yourself with people stronger than you! It will be hard, but you will grow.", muallif: "Uorren Baffet", asar: "Mashhur iqtibos (manbasi aniqlanmagan)", asar_ru: "Популярная цитата (источник не установлен)", asar_en: "Popular quote (source unverified)" },
+  { matn: "Bilguvchilar amal qilsin, tushunganlar saboq bersin.", ru: "Пусть знающие действуют, а понимающие учат.", en: "Let those who know act, and those who understand teach.", muallif: "Konfutsiy", asar: "Mashhur iqtibos (manbasi aniqlanmagan)", asar_ru: "Популярная цитата (источник не установлен)", asar_en: "Popular quote (source unverified)" },
+  { matn: "Sekin harakat qilishdan qo'rqmang, qotib qolishdan qo'rqing.", ru: "Не бойтесь двигаться медленно — бойтесь стоять на месте.", en: "Do not fear moving slowly; fear standing still.", muallif: "Bryus Li", asar: "Mashhur iqtibos (manbasi aniqlanmagan)", asar_ru: "Популярная цитата (источник не установлен)", asar_en: "Popular quote (source unverified)" },
+  { matn: "Imkoniyat muzqaymoqqa o'xshaydi: erib ketmasidan oldin yeb qolish kerak.", ru: "Возможность похожа на мороженое: её нужно успеть съесть, пока она не растаяла.", en: "Opportunity is like ice cream: you have to eat it before it melts.", muallif: "Bodo Shefer", asar: "Mashhur iqtibos (manbasi aniqlanmagan)", asar_ru: "Популярная цитата (источник не установлен)", asar_en: "Popular quote (source unverified)" },
+  { matn: "Qo'rqsang — bajarma, bajaryapsanmi — qo'rqma, bajardingmi — achinma!", ru: "Боишься — не делай, делаешь — не бойся, сделал — не сожалей!", en: "If you are afraid, don't do it; if you are doing it, don't be afraid; once it's done, don't regret it!", muallif: "Chingizxon", asar: "Mashhur iqtibos (manbasi aniqlanmagan)", asar_ru: "Популярная цитата (источник не установлен)", asar_en: "Popular quote (source unverified)" },
 ];
 
 // Muallif sahifasi manzili uchun qisqa nom: "Mirzo Ulug'bek" → "mirzo-ulugbek"

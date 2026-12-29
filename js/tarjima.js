@@ -1333,7 +1333,9 @@ Object.assign(TARJIMA.ru, Object.assign({
   "· {0} ball": "· {0} очк.",
   "Iqtibos manbasi": "Источник цитаты",
   "Bo'sh qolsa — o'z nomingiz bilan joylanadi": "Если пусто — публикуется от вашего имени",
-  "Joylandi": "Опубликовано"
+  "Joylandi": "Опубликовано",
+  "Mo'g'uliston": "Монголия",
+  "Mashhur iqtibos (manbasi aniqlanmagan)": "Популярная цитата (источник не установлен)",
 }, TARJIMA.ru));
 Object.assign(TARJIMA.en, Object.assign({
   "Ulashish oynasi ochilmadi — rasmni bosib turib saqlang.": "Couldn't open the share sheet — press and hold the image to save it.",
@@ -2659,5 +2661,7 @@ Object.assign(TARJIMA.en, Object.assign({
   "· {0} ball": "· {0} pts",
   "Iqtibos manbasi": "Quote source",
   "Bo'sh qolsa — o'z nomingiz bilan joylanadi": "Leave empty to post under your own name",
-  "Joylandi": "Posted"
+  "Joylandi": "Posted",
+  "Mo'g'uliston": "Mongolia",
+  "Mashhur iqtibos (manbasi aniqlanmagan)": "Popular quote (source unverified)",
 }, TARJIMA.en));
