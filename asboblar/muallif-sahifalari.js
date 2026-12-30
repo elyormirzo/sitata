@@ -239,6 +239,8 @@ function kunSkripti() {
   r.forEach((iq) => { if (!guruh.has(iq.muallif)) guruh.set(iq.muallif, []); guruh.get(iq.muallif).push(iq); });
   const tartib = [];
   for (let qoldi = true; qoldi;) { qoldi = false; guruh.forEach((x) => { if (x.length) { tartib.push(IQTIBOSLAR.indexOf(x.shift())); qoldi = true; } }); }
+  // 3-kengaytirish (js/oyin.js: TOPLAM3_ALMASHDI, TOPLAM3) — o'sha kundan boshlab qo'shimcha iqtiboslar navbatga kiradi
+  const A3 = son("TOPLAM3_ALMASHDI"), T3 = JSON.parse((oyin.match(/TOPLAM3\s*=\s*(\[[\d,\s]*\])/) || [, "[]"])[1]);
   const profil = oqi("js/profil.js");
   const URL_ = (profil.match(/SUPABASE_URL = "([^"]+)"/) || [])[1], KALIT = (profil.match(/SUPABASE_KALIT = "([^"]+)"/) || [])[1];
   if (!URL_ || !KALIT) throw new Error("js/profil.js dan Supabase manzili o'qilmadi");
@@ -265,10 +267,13 @@ function kunSkripti() {
   yoz("muallif-sahifa");
 })();
 (function () {
-  var T = ${JSON.stringify(tartib)}, A = ${ALMASHDI};
+  var T = ${JSON.stringify(tartib)}, A = ${ALMASHDI}, A3 = ${A3 || 0}, T3 = ${JSON.stringify(T3)};
   var kun = Math.floor((Date.now() + 5 * 3600 * 1000) / 86400000);
   if (kun < A) return;
-  var el = document.querySelector('.iq[data-i="' + T[(kun - A) % T.length] + '"]');
+  var i;
+  if (!A3 || kun < A3) i = T[(kun - A) % T.length];
+  else { var p = (A3 - A) % T.length, R = T.slice(0, p).concat(T3, T.slice(p)); i = R[(kun - A3 + p) % R.length]; }
+  var el = document.querySelector('.iq[data-i="' + i + '"]');
   if (!el) return;
   // O'yinni bugun o'ynab bo'lganlarga — yashirmaymiz (js/oyin.js: OYIN_KALITI)
   var til = document.documentElement.lang;

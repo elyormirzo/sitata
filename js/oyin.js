@@ -38,11 +38,22 @@ const KUNLIK_TOPLAM = (() => {
   }
   return natija;
 })();
+// 3-kengaytirish: TOPLAM3 dagi iqtiboslar (IQTIBOSLAR indekslari) TOPLAM3_ALMASHDI kunidan boshlab navbatga qo'shiladi.
+// Ular shu kungi o'ringa qo'yiladi, keyingi kunlar avvalgi tartibni uzmasdan davom ettiradi.
+// asboblar/muallif-sahifalari.js shu ikki qiymatni o'qiydi — o'zgartirgach, uni qayta ishga tushiring.
+const TOPLAM3_ALMASHDI = 20818, TOPLAM3 = [105];
+const kunlikIqtibos = (kun) => {
+  const L = KUNLIK_TOPLAM.length;
+  if (kun < TOPLAM3_ALMASHDI) return KUNLIK_TOPLAM[(kun - TOPLAM2_ALMASHDI) % L];
+  const p = (TOPLAM3_ALMASHDI - TOPLAM2_ALMASHDI) % L;
+  const r = [...KUNLIK_TOPLAM.slice(0, p), ...TOPLAM3.map((i) => IQTIBOSLAR[i]), ...KUNLIK_TOPLAM.slice(p)];
+  return r[(kun - TOPLAM3_ALMASHDI + p) % r.length];
+};
 const bugungi = bugungiKun < TOPLAM_ALMASHDI
   ? IQTIBOSLAR[bugungiKun % ESKI_TOPLAM]
   : bugungiKun < TOPLAM2_ALMASHDI
     ? IQTIBOSLAR[(bugungiKun - TOPLAM_ALMASHDI) % ESKI_TOPLAM2]
-    : KUNLIK_TOPLAM[(bugungiKun - TOPLAM2_ALMASHDI) % KUNLIK_TOPLAM.length];
+    : kunlikIqtibos(bugungiKun);
 const muallif = MUALLIFLAR[bugungi.muallif];
 const MUALLIF_ISMI = muallifNomi(bugungi.muallif);   // tanlangan tildagi ism
 const ISM = MUALLIF_ISMI.toUpperCase();
